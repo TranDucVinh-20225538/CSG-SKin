@@ -11,7 +11,7 @@ print(torch.cuda.get_device_name(0), flush=True)
 data = R.load_data()
 ds = SkinDataset(data["val"], transform=build_val_transform_robust())
 net = fin.load_csg(A.ITEM4_CKPT / tag / "last.ckpt", dev)
-ref = np.load(str(R.RES / "r5/t1last/features_last/%s/isic_val.npz" % tag))
+ref = np.load(str(R.RES) + "/r5/t1last/features_last/%s/isic_val.npz" % tag)
 for variant in ("default", "no_tf32", "workers0"):
     if variant == "no_tf32":
         torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False

@@ -82,6 +82,7 @@ def parse():
     ap.add_argument("--tag_prefix", default="", help="e.g. r7_t1_")
     ap.add_argument("--ckpt_subdir", default="", help="checkpoints/<subdir>/<tag>; empty = r5_<item>/<stage>")
     ap.add_argument("--num_workers", type=int, default=6)
+    ap.add_argument("--skip_bestval", action="store_true", help="WO-17 stage 2: last checkpoint only")
     ap.add_argument("--bottleneck", type=int, required=True, help="WO-17 bottleneck width K (16 or 64)")
     ap.add_argument("--dry_run", action="store_true")
     ap.add_argument("--resume", action="store_true")
@@ -244,7 +245,7 @@ def main():
 
     # Primary = last.ckpt (decisions/paperB_r5_p8.md, deviation 2026-10-15 21:57); best-val is secondary.
     summ = evaluate(last, run_dir)
-    if a.eval_mode != "d1":
+    if a.eval_mode != "d1" and not a.skip_bestval:
         sec = evaluate(best, run_dir / "bestval")
         summ["secondary_bestval"] = {"checkpoint": str(best), "epoch": ckpt_epoch(best),
                                      "out_dir": str(run_dir / "bestval"),
@@ -263,7 +264,7 @@ def main():
                  "best_checkpoint": str(best), "recipe": a.recipe,
                  "gate": adversary_gate(rows, M.LN2, a.lambda_adv, leakage_bal=leak_bal, floor=0.5),
                  "gpu_hours": (time.time() - t0) / 3600.0, "commit": R.git_head()})
-    if a.eval_mode == "d1":
+    if True:  # WO-17: V1 for both eval modes (the repo script computes it only for d1)
         import r5_p9v2 as V  # noqa: WPS433
         probe = V.heldout_probe(run_dir)
         summ["v1"] = probe["V1"]["bal_acc_mean"]
