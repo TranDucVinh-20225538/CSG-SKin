@@ -2,7 +2,7 @@
 #SBATCH --job-name=wo17-screen
 #SBATCH --array=0-9%2
 #SBATCH --gres=gpu:1
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=2
 #SBATCH --mem=32G
 #SBATCH --time=04:00:00
 #SBATCH --output=/data2/cmdir/home/toandq/midl_rev/wo17/logs/screen_%A_%a.out
@@ -18,5 +18,5 @@ echo "=== WO-17 screen task=${SLURM_ARRAY_TASK_ID} cfg=${CFG} K=${K} recipe=${RE
 "${ROOT}/.venv/bin/python" -c "import torch; print('CUDA', torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 "${ROOT}/.venv/bin/python" ${W}/code/train_wo17.py --item wo17 --stage screen --backbone effb3 --config "${CFG}" \
   --bottleneck "${K}" --recipe "${REC}" --lambda_adv 2 --seed 42 --results_dir ${W}/runs --ckpt_subdir screen \
-  --eval_mode d1 --skip_done --num_workers 4
+  --eval_mode d1 --skip_done --num_workers 2
 echo "=== done $(date) ==="

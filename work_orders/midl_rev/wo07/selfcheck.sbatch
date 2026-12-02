@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=wo07-chk
 #SBATCH --gres=gpu:1
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=2
 #SBATCH --mem=24G
 #SBATCH --time=00:20:00
 #SBATCH --exclude=node002
