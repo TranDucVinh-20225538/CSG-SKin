@@ -4,9 +4,9 @@ Soạn 3/12/2026 (Asia/Saigon). Branch này (`paperb/midl-rev-wo`) tách từ `p
 
 Hạn nộp bài 12/12 18:59 ICT. Kết quả cần về **muộn nhất tối 8/12**, giờ Asia/Saigon.
 
-Quy tắc chung: `RULES.md` (cũng được gắn cuối mỗi WO). Đi thẳng vào việc. Dùng env có sẵn (`.venv` của repo này) và checkpoint, split, file `.npz`/JSON đã có trên cluster. Không tạo env mới, không tải lại data. Đọc file kết quả đã lưu trước; chỉ tính lại số chưa có. In mọi sbatch. Job CPU: in rồi được submit. Job GPU: in sbatch rồi chờ "yes" của Vinh. Không force-push.
+Quy tắc chung: `RULES.md` (cũng được gắn cuối mỗi WO). Đi thẳng vào việc. Dùng env có sẵn (`.venv` của repo này) và checkpoint, split, file `.npz`/JSON đã có trên cluster. Không tạo env mới, không tải lại data. Đọc file kết quả đã lưu trước; chỉ tính lại số chưa có. In mọi sbatch. Job CPU: in rồi được submit. Job GPU: submit luôn; in sbatch và job id vào STATUS.md. Không force-push.
 
-Loại: **R** = chỉ đọc file đã lưu; **G** = cần GPU (chờ "yes").
+Loại: **R** = chỉ đọc file đã lưu; **G** = cần GPU (submit luôn, in sbatch và job id vào STATUS).
 
 | WO | Việc | Điểm reviewer | Loại | Thời gian | Ưu tiên |
 |---|---|---|---|---|---|
@@ -15,11 +15,11 @@ Loại: **R** = chỉ đọc file đã lưu; **G** = cần GPU (chờ "yes").
 | 08 | Hiệu cặp theo seed của label shift (0.361/0.243/0.372), hồi quy trên 6 ô, độ nhiễu giữa 2 lần train (0.368 vs 0.381) | R3, R2 | R | 2 giờ | P2 |
 | 09 | λ=0.25 và checkpoint: giá trị từng seed, epoch chọn, ngày commit quy tắc | R3 (Q4), R2 (Q6), R1 (Q6) | R | 1 giờ | P2 |
 | 17 | Single-encoder DANN có bottleneck 16/64 chiều (chưa từng thử) để thử luận điểm ở tiêu đề. **Rủi ro cao.** | cả 3 reviewer (tiêu đề chưa được chứng minh) | **G** | ~16–20 GPU-giờ, 2–3 ngày | **P1** (tác động), có thể thất bại |
-| 18 | (tùy chọn) refit riêng head phân loại trên latent đã đóng băng xem có chạm ngưỡng competent 0.528 không | R1, R2, R3 | G ngắn | ~1.5 GPU-giờ | P3 |
+| 18 | Refit riêng head phân loại trên latent đã đóng băng xem có chạm ngưỡng competent 0.528 không | R1, R2, R3 | G ngắn | ~1.5 GPU-giờ | P3 (vẫn chạy) |
 
 ## Thứ tự chạy
 - Phần A (rẻ, vài giờ): 02, 07, 08, 09. Làm 02 trước.
-- Phần C (GPU): WO-17 chỉ sau khi Vinh nói "yes" với sbatch đã in. WO-17 có hai điểm dừng: sau màn hình screen, và trước stage 2. WO-18 là tùy chọn; bỏ qua nếu 17 đang dùng GPU, hoặc nếu Vinh không hỏi.
+- Phần C (GPU): chạy cả WO-17 và WO-18. Submit GPU luôn; in sbatch và job id vào STATUS.md. Sau màn hình screen của WO-17, nếu có config qua cổng thì submit stage 2 luôn. WO-18 xếp hàng nếu 17 đang chiếm đủ 2 GPU, không bỏ.
 
 Ghi chú (cần xác nhận ở WO-08): các độ chênh 0.361, 0.243, 0.372 có vẻ là hiệu cặp theo seed trên 4 seed (bỏ seed 52 hỏng), còn hiệu của bảng lấy trung bình shift 100% trên 5 seed. Nếu file trên cluster khớp thì chỉ cần ghi rõ "paired, 4 seeds".
 
