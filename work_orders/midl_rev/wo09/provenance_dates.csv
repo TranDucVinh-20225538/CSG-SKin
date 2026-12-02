@@ -1,0 +1,14 @@
+item,file,commit,commit_date_ICT
+"file that makes last.ckpt primary (P9, with checkpoint audit of Table 1 selected epochs)","decisions/paperB_r5_p9.md, decisions/paperB_r5_p8.md, results/paperB/r5/ckpt_audit/table1_selected_epochs.csv",8a8e2b1,2026-10-15 22:02:11 +0700
+"t1last decision file (Table 1 at last.ckpt, predictions written before any last.ckpt Table 1 number)",decisions/paperB_r5_t1last.md,0d57cb7,2026-10-15 22:07:27 +0700
+first t1last result committed,"results/paperB/r5/t1last/{summary.csv,per_run,BOOTSTRAP.json}",f06f590,"2026-10-17 10:16:19 +0700 (commit date; file mtimes: per_run/runB_orth1_ladv0_s42.json 2026-10-16 08:42:29, summary.csv 2026-10-16 22:19:40)"
+first file with best-val OOD AUROC of lambda 0.25 (lesion-level sweep complete),"results/paperB/r2/item4/sweep_results.json, SWEEP_REPORT.md",d0d105b,2026-10-10 03:20:18 +0700
+lesion Table 1 at n=5 for all lambda (best-val),results/paperB/r2/item4/sweep_results.json,d55bf02,2026-10-12 06:06:20 +0700
+best-val and last values of lambda 0.25 side by side (Table 10 source),results/paperB/r5/t1last/summary.csv,f06f590,2026-10-17 10:16:19 +0700
+majority-class-share statistic (pred_maj_frac_excess): first mention in a decision file,"decisions (prepared, not run)",f9c1a2f,2026-10-15 08:30:16 +0700
+majority-class-share statistic: decisions-first commit of the two-tier warning signal,decisions/paperB_r5_warning.md,ecda1b0,2026-10-16 09:46:49 +0700
+majority-class-share statistic: script,scripts/r5_warning_signal.py,a34dab9,2026-10-16 09:49:20 +0700
+"majority-class-share statistic: first result files (correlations.csv, summary.csv)",results/paperB/r5/warning/,f1eef8e,"2026-10-16 10:21:18 +0700 (mtime of correlations.csv now: 2026-10-16 22:27:55, after re-run in 6b86aef 2026-10-16 22:28:05)"
+OOD AUROC for the 35 old-recipe runs of the 64 (first commit),results/paperB/r2/item4/sweep_results.json,d0d105b,2026-10-10 03:20:18 +0700
+OOD AUROC for the 15 A4 (P8) runs of the 64: first commit with p8 run features/results,results/paperB/r5/p8/main,f1eef8e,"2026-10-16 10:21:18 +0700 (first P8 result of any kind, lambda 0 seed 42 val-bal-acc: a9bd352 2026-10-15 23:26:00; summary.csv/cells.json: f06f590 2026-10-17 10:16:19)"
+OOD AUROC for the 14 R1 shift runs of the 64: first commit,results/paperB/r6/r1/cur/summary.csv,f06f590,2026-10-17 10:16:19 +0700
