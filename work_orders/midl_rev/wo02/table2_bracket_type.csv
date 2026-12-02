@@ -1,0 +1,16 @@
+recipe,set,mean,sd,printed_lo,printed_hi,bracket_is,source
+main,pad_heldout,0.3805,0.0229,0.358,0.404,"resampling interval of the seed mean, unit: patient | ALSO equals mean -/+ seed s.d. at 3 decimals",r5/t1last/BOOTSTRAP.json 2|last|pad_heldout
+main,fitzpatrick17k,0.4049,0.0306,0.392,0.419,"resampling interval of the seed mean, unit: P13 cluster_union",r5/t1last/BOOTSTRAP.json 2|last|fitzpatrick17k
+main,mednode,0.2882,0.0271,0.263,0.315,"resampling interval of the seed mean, unit: image | also equals unit: group(=image)",r5/t1last/UNSEEN_bootstrap.csv; r5/t1last/UNSEEN_bootstrap.csv
+main,sd198,0.3755,0.0256,0.362,0.388,"resampling interval of the seed mean, unit: cluster_union",r5/t1last/UNSEEN_bootstrap.csv
+main,scin,0.5510,0.0390,0.538,0.564,"resampling interval of the seed mean, unit: image | also equals unit: case",r5/t1last/UNSEEN_bootstrap.csv; r5/t1last/UNSEEN_bootstrap.csv
+A4,pad_heldout,0.4518,0.0143,0.425,0.478,"resampling interval of the seed mean, unit: patient",r10b/B3_a4_ci.json
+A4,fitzpatrick17k,0.4578,0.0612,0.445,0.471,"resampling interval of the seed mean, unit: P13 cluster_union",r10b/B3_a4_ci.json
+A4,mednode,0.2981,0.0380,0.271,0.326,"resampling interval of the seed mean, unit: P7a group column",r10b/B3_a4_ci.json
+A4,sd198,0.4301,0.0608,0.419,0.441,"resampling interval of the seed mean, unit: P7a group column",r10b/B3_a4_ci.json
+A4,scin,0.6586,0.0734,0.648,0.67,"resampling interval of the seed mean, unit: P7a group column",r10b/B3_a4_ci.json
+DINOv2,pad_heldout,0.4477,0.0445,0.425,0.471,"resampling interval of the seed mean, unit: pooled (r7 bootstrap)",r7/t1/BOOTSTRAP.json dual dinov2_vits14|lam2
+DINOv2,fitzpatrick17k,0.4719,0.0672,0.459,0.486,"resampling interval of the seed mean, unit: pooled (r7 bootstrap)",r7/t1/BOOTSTRAP.json dual dinov2_vits14|lam2
+DINOv2,mednode,0.3626,0.0448,0.335,0.389,"resampling interval of the seed mean, unit: pooled (r7 bootstrap)",r7/t1/BOOTSTRAP.json dual dinov2_vits14|lam2
+DINOv2,sd198,0.4610,0.0661,0.449,0.474,"resampling interval of the seed mean, unit: pooled (r7 bootstrap)",r7/t1/BOOTSTRAP.json dual dinov2_vits14|lam2
+DINOv2,scin,0.5514,0.0637,0.538,0.565,"resampling interval of the seed mean, unit: pooled (r7 bootstrap)",r7/t1/BOOTSTRAP.json dual dinov2_vits14|lam2
