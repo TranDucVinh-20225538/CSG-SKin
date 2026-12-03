@@ -15,8 +15,21 @@ for name, cfg, k, rec in PLAN:
             hit = s
     if hit is None:
         rows.append(dict(name=name, config=cfg, K=k, recipe=rec, status="NOT RUN / no summary")); continue
-    pca = json.load(open(W + "/runs/screen/%s/heldout_probe.json" % hit["tag"]))
-    rows.append(dict(name=name, config=cfg, K=k, recipe=rec, status="ok", tag=hit["tag"], v1=hit["v1"], v1_sd=hit["v1_sd"], v1_pca16=pca["V1_pca16"]["bal_acc_mean"],
+    tg = hit["tag"]
+    mx = max(float(np.abs(np.load(W + "/runs/screen/%s/features/%s.npz" % (tg, n))["z"]).max()) for n in ("isic_train", "isic_val", "isic_test", "pad_heldout"))
+    rj = W + "/runs_reeval/screen/%s/summary_reeval.json" % tg
+    src = "original"
+    if mx > 1000.0:
+        if not os.path.exists(rj):
+            rows.append(dict(name=name, config=cfg, K=k, recipe=rec, status="CORRUPT features (max|z|=%.3g), not re-evaluated" % mx, tag=tg)); continue
+        rv = json.load(open(rj))
+        if max(rv["max_abs_z"].values()) > 1000.0:
+            rows.append(dict(name=name, config=cfg, K=k, recipe=rec, status="CORRUPT also in re-evaluation", tag=tg)); continue
+        hit = dict(hit, v1=rv["v1"], v1_sd=rv["v1_sd"], id_balanced_acc=rv["id_bal"], val_balanced_acc=rv["val_bal"], id_ece=rv["id_ece"]); src = "re-evaluated on %s" % rv["node"]
+        pca = json.load(open(W + "/runs_reeval/screen/%s/heldout_probe.json" % tg))
+    else:
+        pca = json.load(open(W + "/runs/screen/%s/heldout_probe.json" % tg))
+    rows.append(dict(name=name, config=cfg, K=k, recipe=rec, status="ok", source=src, tag=hit["tag"], v1=hit["v1"], v1_sd=hit["v1_sd"], v1_pca16=pca["V1_pca16"]["bal_acc_mean"],
                      id_bal=hit["id_balanced_acc"], val_bal=hit["val_balanced_acc"], ece=hit["id_ece"], degraded=hit["degraded"], gpu_h=hit["gpu_hours"],
                      last_epoch=hit["primary_epoch"], adv_gate=json.dumps(hit.get("gate", {}))[:200]))
 df = pd.DataFrame(rows)
@@ -42,11 +55,11 @@ plan = dict(screen_mean_gpu_h_as_run=screen_mean_h, n_screen_ok=int(ok.sum()), n
 json.dump(plan, open(W + "/stage2_plan.json", "w"), indent=1)
 best = df[ok].sort_values("v1").head(1)
 L = ["# WO-17 screen gate (auto-generated)\n", "Gate: V1 <= %.2f and ID bal acc >= %.3f and ID bal acc >= %.2f (not degraded). Looser Appendix-O ID floor %.3f shown as a second column.\n" % (V1_MAX, ID_MIN, DEG, ID_LOOSE),
-     "| run | config | K | recipe | V1 (heldout, 3 probe seeds) | V1 pca16 | ID bal acc | val bal acc | ID ECE | GPU-h | pass strict | pass ID>=0.508 |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+     "| run | config | K | recipe | source | V1 (heldout, 3 probe seeds) | V1 pca16 | ID bal acc | val bal acc | ID ECE | GPU-h | pass strict | pass ID>=0.508 |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for _, r in df.iterrows():
     if r.status != "ok":
-        L.append("| %s | %s | %d | %s | NOT RUN | | | | | | | |" % (r["name"], r.config, r.K, r.recipe)); continue
-    L.append("| %s | %s | %d | %s | %.4f +/- %.4f | %.4f | %.4f | %.4f | %.4f | %.2f | %s | %s |" % (r["name"], r.config, r.K, r.recipe, r.v1, r.v1_sd, r.v1_pca16, r.id_bal, r.val_bal, r.ece, r.gpu_h,
+        L.append("| %s | %s | %d | %s | %s | | | | | | | | |" % (r["name"], r.config, r.K, r.recipe, r.status)); continue
+    L.append("| %s | %s | %d | %s | %s | %.4f +/- %.4f | %.4f | %.4f | %.4f | %.4f | %.2f | %s | %s |" % (r["name"], r.config, r.K, r.recipe, r.source, r.v1, r.v1_sd, r.v1_pca16, r.id_bal, r.val_bal, r.ece, r.gpu_h,
                                                                                   "YES" if r.pass_strict else "no", "YES" if r.pass_loose_id508 else "no"))
 L.append("")
 if len(passing):

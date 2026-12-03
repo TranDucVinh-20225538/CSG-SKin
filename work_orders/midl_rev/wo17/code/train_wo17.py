@@ -245,6 +245,13 @@ def main():
 
     # Primary = last.ckpt (decisions/paperB_r5_p8.md, deviation 2026-10-15 21:57); best-val is secondary.
     summ = evaluate(last, run_dir)
+    # WO-17: node002 GPUs produced corrupt activations (rows with |z| up to 1e10, exponent-bit-flip like). Refuse to write a summary for such a run.
+    import numpy as _np
+    mx = {n: float(_np.abs(_np.load(str(run_dir / "features" / (n + ".npz")))["z"]).max()) for n in ("isic_train", "isic_val", "isic_test", "pad_heldout")}
+    if max(mx.values()) > 1000.0:
+        (run_dir / "CORRUPT_FEATURES.json").write_text(json.dumps({"max_abs_z": mx, "node": __import__("socket").gethostname()}, indent=1) + "\n")
+        print("CORRUPT FEATURES", mx, flush=True)
+        raise SystemExit(3)
     if a.eval_mode != "d1" and not a.skip_bestval:
         sec = evaluate(best, run_dir / "bestval")
         summ["secondary_bestval"] = {"checkpoint": str(best), "epoch": ckpt_epoch(best),

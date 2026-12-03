@@ -4,10 +4,11 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
-#SBATCH --time=04:00:00
+#SBATCH --time=06:00:00
+#SBATCH --exclude=node002
 #SBATCH --output=/data2/cmdir/home/toandq/midl_rev/wo17/logs/screen_%A_%a.out
 #SBATCH --error=/data2/cmdir/home/toandq/midl_rev/wo17/logs/screen_%A_%a.err
-# Re-submission of tasks 4-9 with 4 CPUs (tasks 0-3 ran as job 81549 with 2 CPUs; tasks 0-3 only, see STATUS.md).
+# Re-submission of tasks 4-9 with 4 CPUs, not on node002 (corrupt activations there, see STATUS.md).
 # WO-17 screen: 10 bottleneck single-encoder configs, lambda 2, seed 42, EffB3, eval_mode d1 (V1 + ID bal acc only).
 set -euo pipefail
 ROOT="/data2/cmdir/home/toandq/CSG-Skin-paperB"; W="/data2/cmdir/home/toandq/midl_rev/wo17"
