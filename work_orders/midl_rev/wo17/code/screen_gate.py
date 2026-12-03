@@ -30,13 +30,14 @@ df.loc[ok, "pass_strict"] = df.loc[ok, ["G1_v1", "G2_id", "G3_not_degraded"]].al
 df.loc[ok, "pass_loose_id508"] = (df.loc[ok, "v1"] <= V1_MAX) & (df.loc[ok, "id_bal"] >= ID_LOOSE) & (df.loc[ok, "id_bal"] >= DEG)
 df.to_csv(W + "/screen.csv", index=False, float_format="%.4f")
 passing = df[ok & (df.pass_strict == True)].sort_values(["v1", "id_bal"], ascending=[True, False])
-mean_h = float(df.loc[ok, "gpu_h"].mean()) if ok.any() else 0.75
+mean_h = 0.75  # AMENDMENT 1 (AMENDMENTS.md): per-run estimate = R8 benchmark with 6-8 CPUs, not the CPU-starved screen mean
+screen_mean_h = float(df.loc[ok, "gpu_h"].mean()) if ok.any() else float("nan")
 n_cfg = 0
 if len(passing):
     n_cfg = 2 if (min(len(passing), 2) * 10 * mean_h <= CAP_H) else 1
     n_cfg = min(n_cfg, len(passing))
 chosen = passing.head(n_cfg)
-plan = dict(n_screen_ok=int(ok.sum()), n_pass=int(len(passing)), mean_screen_gpu_h=mean_h, est_stage2_gpu_h=float(n_cfg * 10 * mean_h), cap_gpu_h=CAP_H,
+plan = dict(screen_mean_gpu_h_as_run=screen_mean_h, n_screen_ok=int(ok.sum()), n_pass=int(len(passing)), mean_screen_gpu_h=mean_h, est_stage2_gpu_h=float(n_cfg * 10 * mean_h), cap_gpu_h=CAP_H,
             configs=[dict(name=r["name"], config=r["config"], K=int(r["K"]), recipe=r["recipe"], v1=float(r["v1"]), id_bal=float(r["id_bal"])) for _, r in chosen.iterrows()])
 json.dump(plan, open(W + "/stage2_plan.json", "w"), indent=1)
 best = df[ok].sort_values("v1").head(1)
