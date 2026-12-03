@@ -1,4 +1,4 @@
-# WO-21 pre-commitment (written 2026-12-03 15:20 ICT, before any within-class leakage was computed for the r12 cells and before any AUROC of a new run exists)
+# WO-21 pre-commitment (written 2026-12-03 15:07 ICT, before any within-class leakage was computed for the r12 cells and before any AUROC of a new run exists)
 
 Context seen before writing: the class-aware held-out probe report `results/paperB/r6/class_aware_heldout/REPORT.md` (R1 shift cells, R2 cells) and the r12 `REPORT.md`
 pooled AUROC table. The numbers below (band, grid, rules) do not depend on them.
