@@ -24,3 +24,16 @@ Loại: **R** = chỉ đọc file đã lưu; **G** = cần GPU (submit luôn, in
 Ghi chú (cần xác nhận ở WO-08): các độ chênh 0.361, 0.243, 0.372 có vẻ là hiệu cặp theo seed trên 4 seed (bỏ seed 52 hỏng), còn hiệu của bảng lấy trung bình shift 100% trên 5 seed. Nếu file trên cluster khớp thì chỉ cần ghi rõ "paired, 4 seeds".
 
 Sau mỗi WO: viết `~/midl_rev/woNN/REPORT.md`, thêm một dòng vào `work_orders/midl_rev/STATUS.md` (thời gian, WO, kết quả một dòng), commit author `vinhtranduc` (không Co-Authored-By), push nhánh `paperb/midl-rev-wo`. Báo số đúng và đường dẫn file nguồn. Không sửa số cho khớp bài.
+
+## WO bổ sung (3/12 chiều)
+
+Estimand đã khóa. Không mở rộng. WO-02..18 giữ nguyên. WO-17 đang chạy thì không dừng.
+
+| WO | Việc | Loại | Ưu tiên |
+|---|---|---|---|
+| 21 | Hai lát. (1) Prior cố định hỗn hợp ISIC, chỉ đổi λ, ghi leakage trong lớp và AUROC. (2) Giữ leakage trong lớp trong ±0.02 viết trước, prior 100% vs 0%. Probe trên held-out, không all-PAD. Không lấy λ làm độ mạnh, không lấy probe không trọng số làm alignment. AUROC gộp và macro theo lớp. Inverted = khoảng theo seed. Một lưới seed bắt cặp. Ngưỡng 95% chỉ từ validation. | R+C, G chỉ khi ô đã lưu không đủ lát | **P1** |
+| 25 | Cặp source–target thứ hai chỉ khi đã có trên cluster và qua cổng viết trước OOD. Single-encoder đã qua cổng thì chạy trước dual-encoder thứ hai. Cả hai prior. Phải lệch prior rõ. BCN→HAM không tính. Không có thì "no pair" và dừng. Không tải dữ liệu, không train. | R | P3 |
+
+### Thứ tự
+1. Làm trước: WO-21. Không chiếm GPU đang chạy WO-17. Tối đa 2 GPU.
+2. Chỉ sau khi WO-21 xong hoặc bị chặn: WO-25.
