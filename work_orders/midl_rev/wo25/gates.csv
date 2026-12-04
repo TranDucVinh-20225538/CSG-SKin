@@ -1,0 +1,8 @@
+pair,arm,lam,n_seeds,id_mean,comp_threshold,competence_pass,v1_mean,invariance_pass,design_checks,both_gates_pass
+ISIC2019->MILK10k-dermoscopic (R14),prior100,0,5,0.4720743877055291,0.4420743877055291,True,0.9135550395981635,False,"shift clear (NV 0.5083->0.0771, TV 0.557) | priors prior100/50/0 present | last.ckpt | target split lesion-level (no patient id: partial)",False
+ISIC2019->MILK10k-dermoscopic (R14),prior100,2,5,0.47357630238103815,0.4420743877055291,True,0.6039883948696444,False,"shift clear (NV 0.5083->0.0771, TV 0.557) | priors prior100/50/0 present | last.ckpt | target split lesion-level (no patient id: partial)",False
+ISIC2019->MILK10k-dermoscopic (R14),prior50,2,5,0.49411390599993454,0.4420743877055291,True,0.5780626444633736,True,"shift clear (NV 0.5083->0.0771, TV 0.557) | priors prior100/50/0 present | last.ckpt | target split lesion-level (no patient id: partial)",True
+ISIC2019->MILK10k-dermoscopic (R14),prior0,2,5,0.4821390509383505,0.4420743877055291,True,0.7380401558691241,False,"shift clear (NV 0.5083->0.0771, TV 0.557) | priors prior100/50/0 present | last.ckpt | target split lesion-level (no patient id: partial)",False
+DERM12345->MILK10k-clinical (R13),prior100,2.0,4,0.6363,0.51905,True,0.7826,False,FAIL: modality changed (not a dermoscopy pair); prior0 not run (STOPPED); target not patient-disjoint,False
+DERM12345->MILK10k-clinical (R13),prior50,2.0,1,0.6188,0.51905,True,0.9002,False,FAIL: incomplete grid (1/5 seeds); prior0 not run; modality changed,False
+BCN->HAM,shift100,2.0,5,0.36603433991949774,0.3317,True,0.5991062221769926,True,EXCLUDED BY WO-25 TEXT: BCN->HAM does not count (paper limitation pair),excluded
