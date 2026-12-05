@@ -1,0 +1,5 @@
+family,arm0,arm1,seeds,n_seeds,c_arm0,c_arm1,c_diff,band,in_band,status
+r12_fill,prior0 lam=0.05,prior100 lam=0.5,42 52 62 72 82,5,0.5725,0.6175,-0.045,0.02,False,outside band: no AUROC contrast reported
+r12_fill,prior0 lam=0.05,prior100 lam=2.0,42 52 62 72 82,5,0.5725,0.6185,-0.0459,0.02,False,outside band: no AUROC contrast reported
+r12_fill,prior0 lam=0.2,prior100 lam=0.5,42 52 62 72 82,5,0.5556,0.6175,-0.0619,0.02,False,outside band: no AUROC contrast reported
+r12_fill,prior0 lam=0.2,prior100 lam=2.0,42 52 62 72 82,5,0.5556,0.6185,-0.0628,0.02,False,outside band: no AUROC contrast reported
