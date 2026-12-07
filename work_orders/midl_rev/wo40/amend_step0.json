@@ -1,0 +1,44 @@
+{
+ "checks": [
+  {
+   "item": "dual_imgboot_fitzpatrick17k_MEL_lam2",
+   "status": "match",
+   "got_lo": 0.4141176470588236,
+   "got_hi": 0.6095238095238095,
+   "exp_lo": 0.414,
+   "exp_hi": 0.61
+  },
+  {
+   "item": "dual_imgboot_sd198_MEL_lam2",
+   "status": "match",
+   "got_lo": 0.7592920353982301,
+   "got_hi": 0.8654867256637168,
+   "exp_lo": 0.759,
+   "exp_hi": 0.865
+  },
+  {
+   "item": "dual_pad_accept_test95_lam0",
+   "status": "match",
+   "got": 0.9111731843575418,
+   "expected": 0.911
+  },
+  {
+   "item": "dual_pad_accept_test95_lam2",
+   "status": "match",
+   "got": 0.9611731843575418,
+   "expected": 0.961
+  },
+  {
+   "item": "dual_pad_accept_vs_wo07_lam0",
+   "status": "match",
+   "got": 0.9111731843575418,
+   "expected": 0.9112
+  },
+  {
+   "item": "dual_pad_accept_vs_wo07_lam2",
+   "status": "match",
+   "got": 0.9611731843575418,
+   "expected": 0.9612
+  }
+ ]
+}

@@ -31,3 +31,5 @@
 2026-12-07 17:05 ICT | WO-40 | finalize (aggregate+REPORT) submitted job 85567 dependency afterok:85556:85561 | ~/midl_rev/wo40/code/finalize.sbatch
 2026-12-07 17:16 ICT | WO-40 | report-only resubmit job 85575 (85567 failed on dual clinical dict→float; m1/m2/m4 artifacts kept) | ~/midl_rev/wo40/code/finalize_report_only.sbatch
 2026-12-07 17:16 ICT | WO-40 | done: best-val RuleA pad λ2 NOT invert (0.5439 [0.5204,0.5672] k=0); gate λ2 2/5; REPORT | work_orders/midl_rev/wo40/REPORT.md
+2026-12-07 17:21 ICT | WO-40 | amend (imgboot CI + pad-accept + REPORT tables) submitted job 85576 | ~/midl_rev/wo40/code/wo40_amend.sbatch
+2026-12-07 17:22 ICT | WO-40 | amend sau report: imgboot CI match dual [41.4,61.0]/[75.9,86.5]; pad accept 0.9112→0.9612 match; gatepass seeds table | work_orders/midl_rev/wo40/REPORT.md
