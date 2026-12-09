@@ -45,3 +45,5 @@
 2026-12-08 17:08 ICT | WO-41 | no resubmit needed: trial 87265 afterany:85573 (wo34-B3), subC 87266 afterany:87265; wo34 85573_18/19 running + 20-44%2 pending | squeue
 2026-12-09 03:24 ICT | WO-41 | part C submitted job 88882 (2proc); priority first after PRECOMMIT lock | partC*.sbatch
 2026-12-09 20:44 ICT | WO-41 | part C done: s07 last pad_heldout λ2 does NOT invert Rule A (0.4896 [0.4696,0.5089] k=1/5 Rule C); gate 5/5; A/B/D not run; REPORT pushed | work_orders/midl_rev/wo41/REPORT.md
+2026-12-09 22:33 ICT | WO-42 | Step 0 ALL_MATCH (9/9); Mục 1 CPU job 89967 (8CPU, no GPU; reuse saved features) | step0_results.csv m1.sbatch
+2026-12-09 22:39 ICT | WO-42 | Mục 1 done (job 89967, 0 GPU-h); scores in ~/midl_rev/wo42/scores/; REPORT partial+m1; Mục 2 not run | work_orders/midl_rev/wo42/REPORT.md
