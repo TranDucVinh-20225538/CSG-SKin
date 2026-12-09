@@ -15,16 +15,34 @@ evaluated. C07 and C01 (probe $0.511$ and $0.512$) are within the probe's seed-t
 \FloatBarrier
 \section{Per-seed results}\label{app:perseed}
 
-Tables~\ref{tab:s09last}--\ref{tab:s07epoch} list every run used in the main text. Gate: ID balanced
-accuracy $\ge0.528$. Table~\ref{tab:clinseed} gives the five-head calibration and melanoma measurements per
+Table~\ref{tab:epoch} gives the single-head means by epoch and Table~\ref{tab:clinbv} the five-head melanoma measures at best-val. Tables~\ref{tab:s09last}--\ref{tab:s07epoch} list every run used in the main text. Gate: ID balanced
+accuracy $\ge0.528$. Table~\ref{tab:clinseed} gives the calibration and melanoma measurements of both configurations per
 run and Table~\ref{tab:skintype} the melanoma errors on Fitzpatrick17k by skin type.
+
+%%T3
+
+%%T5
 
 %%APP_PERSEED
 
 \FloatBarrier
 \section{Label mapping}\label{app:map}
 
+One rule on condition names is used for Fitzpatrick17k and SD-198. Table~\ref{tab:map} lists the conditions counted as an ISIC class and
+the ambiguous conditions that are left out of both subsets.
+
 %%APP_MAP
+
+\FloatBarrier
+\section{Failure detection, acceptance and label-space split}\label{app:r3}
+
+These measurements were computed from the saved checkpoints (the last checkpoint of both configurations, and the best-val checkpoint of the five-head configuration). To check the
+procedure, nine values that had already been reported (AUROC, melanoma rates) were recomputed from the saved models first and agreed to within $0.0005$.
+Table~\ref{tab:fail} gives the failure-detection results on PAD held-out, Table~\ref{tab:accept} the share of each set that the monitor accepts at the threshold
+that keeps $95\%$ of ISIC validation images, and Table~\ref{tab:split} the AUROC on the subsets of Fitzpatrick17k and SD-198. Gate columns count the runs of each arm that meet the
+accuracy gate. At the best-val checkpoint only three and two runs meet the gate, and the paired change in the confident-error share has an interval that includes zero.
+
+%%APP_R3
 
 \FloatBarrier
 \section{Models below the accuracy gate}\label{app:earlier}
@@ -82,12 +100,18 @@ and 29 these were computed from the saved per-seed values.
 \paragraph{Domain probes.} Logistic regression on frozen $z$, ISIC test versus
 PAD held-out, with patient- and lesion-grouped cross-validation, three probe
 seeds, balanced accuracy. The class-balanced probe reweights both domains to a common class mix; the
-within-class probe is trained and scored separately per class and averaged.
+within-class probe is trained and scored separately per class and averaged. At the last checkpoint of the five-head configuration the class-balanced and within-class probes read $0.564$ and
+$0.619$ at $\lam=2$ (against $0.846$ and $0.797$ at $\lam=0$), while the standard probe reads $0.502$. Some domain information therefore
+remains within classes even when the standard probe is at chance, in line with~\citet{elazar2018}. These probes describe the features; they do not explain
+the change in the monitor. A dual-encoder model that we trained first has no run that meets the accuracy gate; its results (source balanced accuracy
+$0.481$ and $0.472$ in the two arms) are in Appendix~\ref{app:earlier} and are not used for any claim.
 
 \paragraph{Melanoma errors.} The rate in Table~\ref{tab:clin} is the mean of the five per-run rates. Its $95\%$ interval is a percentile
 bootstrap that resamples the five per-run rates, so it reflects variation between seeds and not between
 melanoma images; the range is the minimum and maximum of the per-run rates. The Wilson intervals by skin type
 (Table~\ref{tab:skintype}) use the per-run number of melanomas as $n$.
+
+The single-head rows of Table~\ref{tab:clin} use the same definitions, and their per-run rates are in Table~\ref{tab:clinseed}.
 
 \paragraph{Pooled intervals.} The pooled bootstrap intervals and seed counts that decide Rule A are in Table~\ref{tab:pooled}.
 
@@ -99,7 +123,7 @@ plain accuracy). For the single-head $\lam=0$ runs, the stored last checkpoints 
 \section{Experiments not run}\label{app:notrun}
 
 Three further experiments were planned for the single-head configuration but not run: (A) an ISIC to MILK10k pair, (B) a comparison of
-two class mixes for the adversary with a three-stream design, and (D) the five-head configuration at $\lam=0.5$. ECE, zero-shot transfer and melanoma errors were not computed for
+two class mixes for the adversary with a three-stream design, and (D) the five-head configuration at $\lam=0.5$. Zero-shot transfer accuracy was not computed for
 the single-head configuration. One earlier exploratory experiment used another backbone (DINOv2-S) and another alignment
 method (MK-MMD) in a single-encoder model, five seeds: source balanced accuracy $0.547$ against $0.565$
 for its own standard training, Mahalanobis AUROC $0.704\to0.519$ on Fitzpatrick17k and $0.591\to0.540$

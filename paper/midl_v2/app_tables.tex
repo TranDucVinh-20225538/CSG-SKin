@@ -130,7 +130,7 @@ $\lam$ & seed & epoch & ID bal.\ acc & PAD held-out & Fitz17k & MED-NODE & SD-19
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Five-head configuration: share of melanomas predicted nevus with confidence above $0.9$, ECE and zero-shot balanced accuracy on PAD held-out, per seed. Melanomas: $83$ (Fitzpatrick17k) and $113$ (SD-198) per run.}
+\caption{Share of melanomas predicted nevus with confidence above $0.9$, ECE and zero-shot balanced accuracy on PAD held-out, per seed (zero-shot balanced accuracy was not computed for the single-head configuration). Melanomas: $83$ (Fitzpatrick17k) and $113$ (SD-198) per run.}
 \label{tab:clinseed}
 \begin{tabular}{llrcccccc}
 \toprule
@@ -156,6 +156,16 @@ best-val & 2 & 52 & no & 0.000 & 0.000 & 0.407 & 0.317 \\
 best-val & 2 & 62 & no & 0.000 & 0.000 & 0.336 & 0.312 \\
 best-val & 2 & 72 & yes & 0.458 & 0.469 & 0.666 & 0.288 \\
 best-val & 2 & 82 & yes & 0.012 & 0.018 & 0.431 & 0.346 \\
+single-head last & 0 & 42 & yes & 0.012 & 0.071 & 0.249 & -- \\
+single-head last & 0 & 52 & yes & 0.120 & 0.142 & 0.299 & -- \\
+single-head last & 0 & 62 & yes & 0.000 & 0.000 & 0.090 & -- \\
+single-head last & 0 & 72 & yes & 0.000 & 0.000 & 0.117 & -- \\
+single-head last & 0 & 82 & yes & 0.157 & 0.186 & 0.306 & -- \\
+single-head last & 2 & 42 & yes & 0.084 & 0.168 & 0.503 & -- \\
+single-head last & 2 & 52 & yes & 0.325 & 0.336 & 0.568 & -- \\
+single-head last & 2 & 62 & yes & 0.133 & 0.230 & 0.555 & -- \\
+single-head last & 2 & 72 & yes & 0.386 & 0.434 & 0.604 & -- \\
+single-head last & 2 & 82 & yes & 0.205 & 0.425 & 0.552 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -221,22 +231,23 @@ single-head & last & [0.470, 0.509] (1) & [0.464, 0.489] (2) & [0.349, 0.397] (5
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Conditions counted as an ISIC class, with the number of images (in brackets) in the Fitzpatrick17k subset used here and in SD-198. Conditions not listed count as outside the ISIC classes; for Fitzpatrick17k this includes $60$ images of epidermal nevus, naevus comedonicus and Kaposi sarcoma, which fit no class unambiguously. Labels are those released with each dataset. The two shares in Table~\ref{tab:data} are the totals below.}
+\caption{Conditions counted as an ISIC class under the single rule used for both datasets, with the number of images (in brackets) in the Fitzpatrick17k subset used here and in SD-198. Ambiguous conditions are listed separately and belong to neither subset; every other condition counts as outside the ISIC classes. Labels are those released with each dataset. The shares in Table~\ref{tab:data} are the in-scope totals below.}
 \label{tab:map}
 \begin{tabular}{lp{4.6cm}p{6.2cm}}
 \toprule
 class & Fitzpatrick17k & SD-198 \\
 \midrule
 MEL & melanoma (83) & Lentigo maligna melanoma (53), Malignant melanoma (60) \\
-NV & congenital nevus (2) & Blue nevus (60), Compound nevus (60), Congenital nevus (60), Dysplastic nevus (60), Halo nevus (52), Junction nevus (34), Nail nevus (14), Nevus incipiens (60), Nevus spilus (26) \\
+NV & congenital nevus (2) & Congenital nevus (60), Halo nevus (52) \\
 BCC & basal cell carcinoma (257) & Basal cell carcinoma (60) \\
-SCC & squamous cell carcinoma (212) & Bowen's disease (59), Keratoacanthoma (60) \\
+SCC & squamous cell carcinoma (212) & -- \\
 AK & actinic keratosis (24) & Actinic solar damage (60) \\
-BKL & -- & Seborrheic keratosis (60), Solar lentigo (12) \\
+BKL & -- & Seborrheic keratosis (60) \\
 DF & dermatofibroma (8) & Dermatofibroma (60) \\
-VASC & -- & Angioma (55), Pyogenic granuloma (60), Strawberry hemangioma (11) \\
+VASC & -- & Pyogenic granuloma (60) \\
 \midrule
-in scope & 586 of 3,887 & 1,036 of 6,584 \\
+in scope & 586 of 3,887 & 525 of 6,584 \\
+ambiguous & epidermal nevus (2), kaposi sarcoma (43), naevus comedonicus (15) (60) & Becker's nevus (17), Epidermal nevus (28), Linear epidermal nevus (11), Nevus comedonicus (10), Nevus sebaceous of jadassohn (43) (109) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -270,6 +281,75 @@ single-head & Mahalanobis & 0.819 / 0.490 & 0.784 / 0.477 & 0.571 / 0.372 & 0.77
  & & {\scriptsize $-0.202$ $[-0.245, -0.158]$} & {\scriptsize $-0.147$ $[-0.218, -0.076]$} & {\scriptsize $-0.147$ $[-0.198, -0.097]$} & {\scriptsize $-0.166$ $[-0.242, -0.090]$} & {\scriptsize $-0.139$ $[-0.208, -0.069]$} \\
  & energy & 0.944 / 0.781 & 0.854 / 0.750 & 0.762 / 0.639 & 0.868 / 0.729 & 0.860 / 0.737 \\
  & & {\scriptsize $-0.163$ $[-0.180, -0.146]$} & {\scriptsize $-0.104$ $[-0.127, -0.081]$} & {\scriptsize $-0.124$ $[-0.167, -0.081]$} & {\scriptsize $-0.139$ $[-0.145, -0.132]$} & {\scriptsize $-0.124$ $[-0.154, -0.093]$} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Failure detection on PAD held-out ($716$ images per run; seed means; Mahalanobis score, lower is kept first). Wrong: the highest of the six PAD classes differs from the label. Wrong all: share of all images that are wrong. AURC and E-AURC (excess over the best possible ranking): lower is better. Mis.\ AUROC: AUROC of the score for detecting a wrong image (wrong is positive; $0.5$ is chance). Accepted: share of images at or below the threshold that keeps $95\%$ of ISIC validation images. Wrong acc.: share of accepted images that are wrong. Conf.\ wrong acc.: share of accepted images that are wrong and have a maximum softmax probability over the eight classes above $0.9$. Rows $\Delta$: paired change $\lam=2$ minus $\lam=0$ with a $t$-interval over the five seed differences.}
+\label{tab:fail}
+\resizebox{\textwidth}{!}{\begin{tabular}{llcccccccc}
+\toprule
+config & $\lam$ & gate & wrong all & AURC & E-AURC & mis.\ AUROC & accepted & wrong acc. & conf.\ wrong acc. \\
+\midrule
+five-head, last & 0 & 5/5 & 0.762 & 0.681 & 0.260 & 0.545 & 0.930 & 0.763 & 0.034 \\
+ & 2 & 5/5 & 0.777 & 0.801 & 0.358 & 0.465 & 0.961 & 0.778 & 0.659 \\
+ & $\Delta$ & & & $+0.120$ [0.069, 0.171] & $+0.098$ [0.029, 0.167] & $-0.080$ [-0.167, 0.008] & $+0.031$ [-0.024, 0.086] & $+0.014$ [-0.033, 0.061] & $+0.625$ [0.598, 0.651] \\
+\midrule
+single-head, last & 0 & 5/5 & 0.697 & 0.615 & 0.280 & 0.571 & 0.883 & 0.693 & 0.038 \\
+ & 2 & 5/5 & 0.777 & 0.812 & 0.369 & 0.409 & 0.978 & 0.779 & 0.271 \\
+ & $\Delta$ & & & $+0.197$ [0.124, 0.269] & $+0.089$ [0.069, 0.110] & $-0.162$ [-0.223, -0.100] & $+0.095$ [-0.005, 0.195] & $+0.086$ [0.047, 0.125] & $+0.232$ [0.150, 0.314] \\
+\midrule
+five-head, best-val & 0 & 3/5 & 0.770 & 0.716 & 0.280 & 0.544 & 0.894 & 0.766 & 0.007 \\
+ & 2 & 2/5 & 0.745 & 0.741 & 0.342 & 0.467 & 0.932 & 0.756 & 0.114 \\
+ & $\Delta$ & & & $+0.025$ [0.003, 0.048] & $+0.062$ [0.002, 0.122] & $-0.077$ [-0.166, 0.012] & $+0.038$ [-0.096, 0.173] & $-0.010$ [-0.045, 0.024] & $+0.107$ [-0.181, 0.395] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Share of images accepted by the Mahalanobis monitor at the threshold that keeps $95\%$ of ISIC validation images (seed means). For an OOD set this share is the false-positive rate at $95\%$ ID retained. Rows $\Delta$: paired change $\lam=2$ minus $\lam=0$ with a $t$-interval over the five seed differences.}
+\label{tab:accept}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccccc}
+\toprule
+config & $\lam$ & gate & ISIC test & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+\midrule
+five-head, last & 0 & 5/5 & 0.947 & 0.930 & 0.942 & 0.991 & 0.945 & 0.918 \\
+ & 2 & 5/5 & 0.946 & 0.961 & 0.968 & 0.999 & 0.978 & 0.954 \\
+ & $\Delta$ & & $-0.001$ [-0.008, 0.006] & $+0.031$ [-0.024, 0.086] & $+0.025$ [0.011, 0.040] & $+0.008$ [-0.003, 0.019] & $+0.033$ [0.009, 0.057] & $+0.036$ [0.007, 0.066] \\
+\midrule
+single-head, last & 0 & 5/5 & 0.949 & 0.883 & 0.873 & 0.965 & 0.881 & 0.840 \\
+ & 2 & 5/5 & 0.949 & 0.978 & 0.949 & 0.985 & 0.952 & 0.834 \\
+ & $\Delta$ & & $+0.001$ [-0.006, 0.008] & $+0.095$ [-0.005, 0.195] & $+0.076$ [0.026, 0.126] & $+0.020$ [-0.029, 0.069] & $+0.071$ [0.023, 0.120] & $-0.007$ [-0.135, 0.122] \\
+\midrule
+five-head, best-val & 0 & 3/5 & 0.948 & 0.894 & 0.789 & 0.971 & 0.783 & 0.701 \\
+ & 2 & 2/5 & 0.951 & 0.932 & 0.934 & 0.994 & 0.952 & 0.929 \\
+ & $\Delta$ & & $+0.004$ [-0.001, 0.008] & $+0.038$ [-0.096, 0.173] & $+0.145$ [0.000, 0.290] & $+0.024$ [0.005, 0.042] & $+0.169$ [-0.022, 0.360] & $+0.228$ [-0.048, 0.503] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Mahalanobis AUROC on the images of Fitzpatrick17k and SD-198 inside (in) and outside (out) the ISIC classes (Table~\ref{tab:map}; ID: ISIC test). Fitzpatrick17k: 586 in, 3,241 out, 60 ambiguous; SD-198: 525 in, 5,950 out, 109 ambiguous. Seed means; in brackets the number of the five seeds whose own bootstrap interval lies below $0.5$; bold: inverted under Rule A (pooled interval below $0.5$ and at least three seeds). SD-198 is resampled by image, so its intervals may be too narrow. Rows $\Delta$: paired change $\lam=2$ minus $\lam=0$ with a $t$-interval over the five seed differences.}
+\label{tab:split}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+config & $\lam$ & gate & Fitz17k in & Fitz17k out & SD-198 in & SD-198 out \\
+\midrule
+five-head, last & 0 & 5/5 & 0.764 (0) & 0.727 (0) & 0.740 (0) & 0.726 (0) \\
+ & 2 & 5/5 & 0.504 (0) & \textbf{0.426 (4)} & \textbf{0.380 (5)} & \textbf{0.418 (5)} \\
+ & $\Delta$ & & $-0.259$ [-0.278, -0.241] & $-0.301$ [-0.347, -0.254] & $-0.359$ [-0.420, -0.298] & $-0.308$ [-0.345, -0.270] \\
+\midrule
+single-head, last & 0 & 5/5 & 0.795 (0) & 0.783 (0) & 0.754 (0) & 0.781 (0) \\
+ & 2 & 5/5 & 0.519 (1) & 0.470 (2) & 0.489 (1) & 0.503 (1) \\
+ & $\Delta$ & & $-0.276$ [-0.413, -0.139] & $-0.313$ [-0.472, -0.153] & $-0.264$ [-0.373, -0.156] & $-0.278$ [-0.422, -0.134] \\
+\midrule
+five-head, best-val & 0 & 3/5 & 0.829 (0) & 0.837 (0) & 0.829 (0) & 0.832 (0) \\
+ & 2 & 2/5 & 0.673 (0) & 0.553 (1) & 0.503 (1) & 0.538 (1) \\
+ & $\Delta$ & & $-0.156$ [-0.234, -0.078] & $-0.284$ [-0.384, -0.184] & $-0.326$ [-0.381, -0.270] & $-0.294$ [-0.388, -0.201] \\
 \bottomrule
 \end{tabular}}
 \end{table}

@@ -78,20 +78,39 @@ best-val & 0.589 / 0.582 & 0.827 / 0.522 & 0.776 / 0.569 & $-0.305$ $[-0.367, -0
 %T4
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Five-head configuration only: calibration and accuracy on PAD held-out, confident melanoma errors on two unseen datasets, and what the monitor accepts. ECE: expected calibration error on PAD held-out (six shared classes). Bal.\ acc: zero-shot balanced accuracy there. MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$, mean of the five per-run rates ($83$ melanomas per run in Fitzpatrick17k, $113$ in SD-198), with a $95\%$ percentile interval from resampling the five per-run rates; the range of the per-run rates is given below. MEL acc.: share of all melanomas accepted by the monitor at the threshold that keeps $95\%$ of ISIC \emph{validation} images. PAD acc.: share of PAD held-out images accepted at the threshold that keeps $95\%$ of ISIC \emph{test} images. Not measured for the single-head configuration.}
+\caption{Calibration, confident melanoma errors and acceptance (last checkpoint). ECE and bal.\ acc: expected calibration error and zero-shot balanced accuracy on PAD held-out (six shared classes; bal.\ acc not computed for the single-head configuration). MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ per run in Fitzpatrick17k, $113$ in SD-198); mean of the five per-run rates, with a $95\%$ percentile interval from resampling them (five-head rows only) and the range of the per-run rates below. MEL acc.: share of melanomas accepted at the threshold that keeps $95\%$ of ISIC \emph{validation} images. PAD acc.: share of PAD held-out images accepted at the threshold that keeps $95\%$ of ISIC \emph{test} images.}
 \label{tab:clin}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccccccc}
 \toprule
  & & & \multicolumn{2}{c}{PAD held-out} & \multicolumn{2}{c}{MEL$\to$NV, conf.\ $>0.9$} & \multicolumn{2}{c}{MEL acc.} & PAD acc. \\
-ckpt & $\lam$ & gate & ECE & bal.\ acc & Fitz17k & SD-198 & Fitz17k & SD-198 & \\
+config, ckpt & $\lam$ & gate & ECE & bal.\ acc & Fitz17k & SD-198 & Fitz17k & SD-198 & \\
 \midrule
-last & 0 & 5/5 & 0.236 & 0.313 & 0.080 [0.039, 0.120] & 0.142 [0.124, 0.166] & 0.978 & 0.965 & 0.938 \\
+five-head, last & 0 & 5/5 & 0.236 & 0.313 & 0.080 [0.039, 0.120] & 0.142 [0.124, 0.166] & 0.978 & 0.965 & 0.938 \\
  &  &  &  &  & {\scriptsize seeds 0.024--0.133} & {\scriptsize seeds 0.124--0.186} & & &  \\
  & 2 & 5/5 & 0.718 & 0.300 & 0.472 [0.434, 0.520] & 0.637 [0.618, 0.658] & 0.993 & 0.986 & 0.963 \\
  &  &  &  &  & {\scriptsize seeds 0.422--0.554} & {\scriptsize seeds 0.602--0.673} & & &  \\
 \midrule
-best-val & 0 & 3/5 & 0.104 & 0.256 & 0.019 [0.000, 0.053] & 0.027 [0.004, 0.058] & 0.858 & 0.835 & 0.906 \\
+single-head, last & 0 & 5/5 & 0.212 & -- & 0.058 & 0.080 & 0.913 & 0.917 & 0.889 \\
+ &  &  &  &  & {\scriptsize seeds 0.000--0.157} & {\scriptsize seeds 0.000--0.186} & & &  \\
+ & 2 & 5/5 & 0.556 & -- & 0.227 & 0.319 & 0.976 & 0.947 & 0.978 \\
+ &  &  &  &  & {\scriptsize seeds 0.084--0.386} & {\scriptsize seeds 0.168--0.434} & & &  \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%T5
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Five-head configuration, best-validation checkpoint: the measures of Table~\ref{tab:clin}. Gate: runs of the arm that meet the accuracy gate. Intervals and ranges as in Table~\ref{tab:clin}.}
+\label{tab:clinbv}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccc}
+\toprule
+ & & & \multicolumn{2}{c}{PAD held-out} & \multicolumn{2}{c}{MEL$\to$NV, conf.\ $>0.9$} & \multicolumn{2}{c}{MEL acc.} & PAD acc. \\
+config, ckpt & $\lam$ & gate & ECE & bal.\ acc & Fitz17k & SD-198 & Fitz17k & SD-198 & \\
+\midrule
+five-head, best-val & 0 & 3/5 & 0.104 & 0.256 & 0.019 [0.000, 0.053] & 0.027 [0.004, 0.058] & 0.858 & 0.835 & 0.906 \\
  &  &  &  &  & {\scriptsize seeds 0.000--0.084} & {\scriptsize seeds 0.000--0.088} & & &  \\
  & 2 & 2/5 & 0.439 & 0.315 & 0.094 [0.000, 0.277] & 0.097 [0.000, 0.285] & 0.957 & 0.970 & 0.935 \\
  &  &  &  &  & {\scriptsize seeds 0.000--0.458} & {\scriptsize seeds 0.000--0.469} & & &  \\

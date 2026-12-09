@@ -31,19 +31,21 @@ Feature-Space Out-of-Distribution Monitor in Skin Lesion Classification}
 Domain-adversarial neural networks (DANN) remove site and device information from medical image
 classifiers, and a classifier is often paired with an out-of-distribution (OOD) monitor that reads
 the same features. We align ISIC~2019 dermoscopy to PAD-UFES-20 smartphone photographs with two
-EfficientNet-B3 configurations (five paired seeds per arm) and test a Mahalanobis monitor on held-out
+EfficientNet-B3 configurations (five seeds per arm) and test a Mahalanobis monitor on held-out
 PAD-UFES-20 patients and four external datasets. At the last checkpoint adaptation lowers the AUROC on
-all five sets in both configurations (paired change on held-out PAD-UFES-20 $-0.39$ and $-0.33$). On SCIN,
-which holds almost no ISIC classes, the five-head configuration falls from $0.760$ to $0.507$. The
+all five sets in both configurations (paired change on held-out PAD-UFES-20 $-0.39$ and $-0.33$), including images outside the ISIC classes. On SCIN,
+which holds almost no ISIC classes, the five-head AUROC falls from $0.760$ to $0.507$. The
 change in source balanced accuracy is small but not well determined (lower limits $-0.034$ and $-0.044$). % ledger-ok:FD-id_bal
-Lower AUROC on aligned smartphone images is partly what alignment is for, and at the last checkpoint
-adaptation did not improve zero-shot accuracy there ($0.313$ without, $0.300$ with, five-head
-configuration). The clinical harm we see is on the classifier side: in that configuration calibration
-error on smartphone images rises from $0.236$ to $0.718$, and confident melanoma-to-nevus errors on two
-unseen datasets rise from $8.0\%$ to $47.2\%$ and from $14.2\%$ to $63.7\%$. The monitor accepts almost
-all melanomas both before and after adaptation, so it does not flag these new errors. The AUROC falls
-below chance on held-out PAD-UFES-20 in that configuration only ($0.431$; $0.490$ in the other). Monitors
-that share features with a domain-adapted classifier should be re-tested after adaptation.
+Part of the drop on PAD-UFES-20 is intended, but zero-shot accuracy there did not improve
+($0.313$ without, $0.300$ with adaptation, five-head). The harm is on the
+classifier side: calibration error on smartphone images rises from $0.236$ to $0.718$ (five-head) and $0.212$ to $0.556$
+(single-head), and confident melanoma-to-nevus errors on two unseen datasets rise from $8.0\%$ to $47.2\%$ and $14.2\%$ to
+$63.7\%$ (five-head) and from $5.8\%$ to $22.7\%$ and $8.0\%$ to $31.9\%$ (single-head). The monitor accepts almost
+all melanomas both before and after adaptation, so it does not flag these errors. As a filter for the classifier's
+mistakes on held-out PAD-UFES-20 the score is already weak before adaptation (AUROC $0.54$ and $0.57$ for detecting a wrong
+prediction) and gets worse (AURC $+0.12$ and $+0.20$). The AUROC falls below chance on held-out PAD-UFES-20 in the five-head
+configuration only ($0.431$; $0.490$ in the other). Monitors that share features with a domain-adapted classifier should be
+re-tested after adaptation.
 \end{abstract}
 
 \begin{keywords}
@@ -92,11 +94,11 @@ single-head configuration; Section~\ref{sec:collapse}).
 \item The size of the effect depends on the configuration and on the checkpoint. AUROC falls below chance on four of five sets in the five-head configuration at the last epoch, and only on MED-NODE in the other
 three configuration--checkpoint cells. In the single-head configuration the mean change grows over
 training, with an onset that varies by seed (Section~\ref{sec:depends}).
-\item In the five-head configuration only, where we measured it, adaptation gave no gain in zero-shot
-accuracy on smartphone images at the last checkpoint, calibration there became much worse, and the
-classifier made many more confident melanoma errors on unseen datasets. The monitor already accepted
-almost all melanomas before adaptation and still does, so it does not flag these errors; at the
-best-validation checkpoint most of the melanoma increase comes from one seed (Section~\ref{sec:clinical}).
+\item At the last checkpoint adaptation gave no gain in zero-shot accuracy on smartphone images (five-head configuration, where
+we measured it), calibration there became much worse in both configurations, and the classifier made many more confident
+melanoma errors on unseen datasets. The monitor accepts almost all melanomas before and after adaptation, so it does not flag these errors, and its score is a
+weak filter for the classifier's mistakes that gets worse (Section~\ref{sec:clinical}). At the best-validation checkpoint most of the five-head melanoma increase comes from
+one seed.
 \end{enumerate}
 We do not identify why this happens. The practical point does not depend on the mechanism: after domain adaptation, the OOD
 monitor has to be re-tested on external datasets and on labelled in-scope images.
@@ -160,7 +162,7 @@ released, resized to 256 pixels and centre-cropped to 224. Table~\ref{tab:data} 
 \centering\footnotesize\setlength{\tabcolsep}{2pt}
 \caption{Datasets and their role. In-scope: share of images whose label maps to one of the eight ISIC
 classes. Covariate shift: same classes, other acquisition; semantic OOD: conditions outside the ISIC
-classes (Appendix Table~\ref{tab:map}). The AUROC of the two external sets with mixed content is computed on each set as a whole and is not split by this mapping.}
+classes (Appendix Table~\ref{tab:map}, one rule for both datasets). Both mixed sets are also split by label space (Section~\ref{sec:collapse}).}
 \label{tab:data}
 \begin{tabular}{lllll}
 \toprule
@@ -171,7 +173,7 @@ PAD adversary split & smartphone & 1{,}582 (961 patients) & all & unlabelled, se
 PAD held-out & smartphone & 716 (412 patients) & all & covariate shift, internal \\
 MED-NODE & clinical photo & 170 & all & covariate shift, external \\
 Fitzpatrick17k & clinical atlas & 3{,}887 & $15.1\%$ & mostly semantic OOD, external \\
-SD-198 & clinical atlas & 6{,}584 & $15.7\%$ & mostly semantic OOD, external \\
+SD-198 & clinical atlas & 6{,}584 & $8.0\%$ & mostly semantic OOD, external \\
 SCIN & crowd-sourced photo & 10{,}406 (5{,}033 cases) & $0.6\%$ & semantic OOD, external \\
 \bottomrule
 \end{tabular}
@@ -187,7 +189,8 @@ MED-NODE contains melanomas and nevi as labelled by its providers~\cite{giotis20
 counts as in-scope only when its top weighted dermatologist label has weight at least $0.5$ and maps to
 an ISIC class~\cite{ward2024scin}. The melanoma analysis (Section~\ref{sec:clinical}) uses
 the Fitzpatrick17k and SD-198 labels as released; Appendix Table~\ref{tab:map} lists which conditions of
-the two datasets count as which ISIC class.
+the two datasets count as which ISIC class. The same rule is used for both, and a few conditions that fit no class unambiguously are
+left out of both subsets.
 
 \paragraph{Internal and external testing.} The ISIC test split is an internal test: same source as
 training, but no lesion in common with it. PAD held-out contains new patients
@@ -285,14 +288,22 @@ lesion, averaged over three probe seeds and scored by balanced accuracy (chance 
 a class-balanced probe, which reweights both domains to the same class mix, and a within-class probe
 averaged over classes.
 
-\paragraph{Calibration and melanoma errors (five-head configuration only).} Expected calibration error (ECE, 15 bins) on
+\paragraph{Calibration and melanoma errors.} Expected calibration error (ECE, 15 bins) on
 ISIC test and on PAD held-out over the six shared classes, and zero-shot balanced
 accuracy on PAD held-out. For melanomas in Fitzpatrick17k (83 per run) and SD-198
 (113 per run) we count the share predicted as nevus with softmax confidence above $0.9$. We also report the
 share of melanomas that the monitor accepts at the threshold that keeps $95\%$ of ISIC validation
 images, and the share of PAD held-out images accepted at the threshold that keeps $95\%$ of ISIC test
-images; the two shares use different thresholds. These quantities were not computed for the
-single-head configuration.
+images; the two shares use different thresholds. Zero-shot balanced accuracy was computed for the five-head configuration only. Acceptance of every set at the
+ISIC-validation threshold is in Appendix Table~\ref{tab:accept}.
+
+\paragraph{Failure detection.} On PAD held-out a prediction is wrong when the highest of the six PAD classes differs from the
+label. Images are ranked by the Mahalanobis score, most familiar first, and we report AURC (area under the risk--coverage curve, lower is better), its excess over the best possible
+ranking (E-AURC), the AUROC of the score for detecting a wrong prediction and the share of accepted images that are confident errors (wrong, with a maximum softmax probability
+over the eight classes above $0.9$; the denominator is all accepted images, at the threshold that keeps $95\%$ of ISIC validation images).
+
+\paragraph{Subsets by label space.} One rule on condition names splits Fitzpatrick17k and SD-198 into images inside the ISIC
+classes, outside them, and ambiguous (Appendix Table~\ref{tab:map}); ambiguous images are in neither. Each subset is scored against ISIC test images as above.
 
 \section{Results}
 
@@ -355,6 +366,11 @@ entirely (Table~\ref{tab:data}), and on all three the AUROC also falls. SCIN is 
 semantic OOD detection, since it is almost purely semantic OOD: the five-head configuration falls there from $0.760$ to chance ($0.507$), and all five scores end between
 $0.444$ and $0.549$ (Appendix Table~\ref{tab:detectors}).
 
+The fall is not limited to images of the ISIC classes (Appendix Table~\ref{tab:split}). Fitzpatrick17k has $586$ images inside these classes,
+$3{,}241$ outside and $60$ ambiguous; SD-198 has $525$, $5{,}950$ and $109$. In the five-head configuration at the last checkpoint, the AUROC outside the classes falls from
+$0.727$ to $0.426$ (Fitzpatrick17k) and from $0.726$ to $0.418$ (SD-198), and both cells are inverted under Rule A. Inside the classes it falls from $0.764$ to $0.504$ (not inverted)
+and from $0.740$ to $0.380$ (inverted). In the single-head configuration it falls in all four subsets (outside the classes to $0.470$ and $0.503$) without meeting Rule A. All eight paired changes exclude zero.
+
 At the best-val checkpoint AUROC is again lower at $\lam=2$ on every set. In the single-head configuration, where all runs
 meet the gate at this checkpoint, the paired intervals exclude zero on four sets; on SCIN the change is
 $-0.124$ with an interval of $[-0.282, 0.033]$. In the five-head configuration all five intervals exclude zero, but only five
@@ -396,8 +412,7 @@ inverted on four of five sets: PAD held-out $0.431$ ($95\%$ CI $[0.407, 0.454]$,
 all five seed intervals below $0.5$), Fitzpatrick17k $0.437$, MED-NODE $0.332$ and SD-198 $0.414$.
 SCIN is at chance ($0.507$). In the single-head configuration at the last checkpoint the main inversion test on PAD held-out is not met
 ($0.490$, $[0.470, 0.509]$; one of five seed intervals below $0.5$), and only MED-NODE meets the rule ($0.372$,
-$[0.349, 0.397]$, five of five seeds). On PAD held-out ($0.490$) and SD-198
-($0.501$) the pooled interval contains $0.5$; on Fitzpatrick17k ($0.477$) the pooled interval lies below
+$[0.349, 0.397]$, five of five seeds). On SD-198 ($0.501$) the pooled interval contains $0.5$, and on Fitzpatrick17k ($0.477$) it lies below
 $0.5$ but only two seed intervals do. At the best-val checkpoint, MED-NODE is the only inverted set in
 both configurations ($0.416$ in the five-head, $0.407$ in the single-head configuration). MED-NODE meets the rule in all four cells, but in
 the single-head configuration at best-val two of five seeds lie above $0.5$ and the seed interval ($[0.261, 0.553]$) includes it.
@@ -418,64 +433,37 @@ last checkpoints on PAD held-out for both configurations. Dashed line: chance.}
 \end{figure}
 
 \paragraph{Over training.} In the single-head configuration the mean gap between $\lam=2$ and $\lam=0$ grows with training
-(Table~\ref{tab:epoch}), but the onset varies by seed: at epoch 9 one seed is already at chance ($0.500$) on PAD
-held-out and four are below $0.5$ on MED-NODE. At epoch 9 the paired change on PAD held-out is $-0.183$
-and its interval includes zero, as do the intervals on the other four sets. By epoch 19 it is
-$-0.302$, and at epoch 29, where both arms are compared at the same epoch, it is $-0.308$
-($[-0.366, -0.249]$), close to the value at the last checkpoint (Table~\ref{tab:paired}). The $\lam=0$ runs stay near
-$0.82$ on PAD held-out at every epoch, and source balanced accuracy at $\lam=2$ stays
-between $0.584$ and $0.618$.
+(Appendix Table~\ref{tab:epoch}), but the onset varies by seed: at epoch 9 one seed is already at chance ($0.500$) on PAD
+held-out and four are below $0.5$ on MED-NODE, and the paired change on PAD held-out ($-0.183$) has an interval that includes zero. At epoch 29, where both arms are compared at the same epoch, it is $-0.308$
+($[-0.366, -0.249]$), close to the value at the last checkpoint (Table~\ref{tab:paired}).
 
-% generated by dann_prep/scripts/main_tables.py
-\begin{table}[t]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Single-head configuration by training epoch (means over five seeds; every run meets the gate at every epoch). $\Delta$: paired change $\lam=2$ minus $\lam=0$ on PAD held-out with $95\%$ $t$-interval. $n_{<0.5}$: $\lam=2$ seeds with AUROC below $0.5$ (unrounded point estimate) on PAD held-out / MED-NODE. Epochs 9--29 are descriptive and were not used to choose any checkpoint. The $\lam=0$ last row uses the stored last checkpoints (Section~\ref{sec:model}).}
-\label{tab:epoch}
-\begin{tabular}{lcccccc}
-\toprule
-epoch & ID, $\lam$ 0 / 2 & PAD, $\lam$ 0 / 2 & Fitz17k, $\lam$ 0 / 2 & $\Delta$ PAD & $n_{<0.5}$ \\
-\midrule
-9 & 0.604 / 0.618 & 0.828 / 0.645 & 0.818 / 0.647 & $-0.183$ $[-0.368, 0.002]$ & 1 / 4 \\
-19 & 0.586 / 0.594 & 0.831 / 0.529 & 0.791 / 0.562 & $-0.302$ $[-0.482, -0.121]$ & 3 / 4 \\
-29 & 0.580 / 0.584 & 0.822 / 0.514 & 0.760 / 0.521 & $-0.308$ $[-0.366, -0.249]$ & 1 / 5 \\
-last & 0.603 / 0.586 & 0.819 / 0.490 & 0.784 / 0.477 & $-0.330$ $[-0.407, -0.252]$ & 2 / 5 \\
-best-val & 0.589 / 0.582 & 0.827 / 0.522 & 0.776 / 0.569 & $-0.305$ $[-0.367, -0.244]$ & 1 / 3 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\paragraph{Validation accuracy.} In the five-head configuration, validation accuracy at best-val is higher than at the last checkpoint by $0.002$ to $0.028$ across runs,
+while the $\lam=2$ AUROC on PAD held-out is $0.073$ to $0.169$ lower at the last checkpoint. Validation accuracy is nearly the same at two checkpoints where the monitor is in
+quite different states, and half of the best-val runs fail the gate (Table~\ref{tab:main}).
 
-\paragraph{Validation accuracy.} In the five-head configuration, validation accuracy at the best-val
-checkpoint is higher than at the last checkpoint by $0.002$ to $0.028$ across runs, while the
-$\lam=2$ AUROC on PAD held-out is $0.073$ to $0.169$ lower at the last checkpoint
-than at best-val. Plain validation accuracy is therefore nearly the same at two checkpoints where the monitor is in
-quite different states. This is not specific to adaptation: at $\lam=0$ the Fitzpatrick17k AUROC also
-falls by $0.067$ to $0.165$ between best-val and last while validation accuracy moves by less than
-$0.03$. Source balanced accuracy does differ (Table~\ref{tab:main}), and half of the five-head best-val runs
-fail the gate.
-
-\subsection{Calibration and confident melanoma errors (five-head configuration only)}
+\subsection{Calibration, confident melanoma errors and failure detection}
 \label{sec:clinical}
 
 % generated by dann_prep/scripts/main_tables.py
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Five-head configuration only: calibration and accuracy on PAD held-out, confident melanoma errors on two unseen datasets, and what the monitor accepts. ECE: expected calibration error on PAD held-out (six shared classes). Bal.\ acc: zero-shot balanced accuracy there. MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$, mean of the five per-run rates ($83$ melanomas per run in Fitzpatrick17k, $113$ in SD-198), with a $95\%$ percentile interval from resampling the five per-run rates; the range of the per-run rates is given below. MEL acc.: share of all melanomas accepted by the monitor at the threshold that keeps $95\%$ of ISIC \emph{validation} images. PAD acc.: share of PAD held-out images accepted at the threshold that keeps $95\%$ of ISIC \emph{test} images. Not measured for the single-head configuration.}
+\caption{Calibration, confident melanoma errors and acceptance (last checkpoint). ECE and bal.\ acc: expected calibration error and zero-shot balanced accuracy on PAD held-out (six shared classes; bal.\ acc not computed for the single-head configuration). MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ per run in Fitzpatrick17k, $113$ in SD-198); mean of the five per-run rates, with a $95\%$ percentile interval from resampling them (five-head rows only) and the range of the per-run rates below. MEL acc.: share of melanomas accepted at the threshold that keeps $95\%$ of ISIC \emph{validation} images. PAD acc.: share of PAD held-out images accepted at the threshold that keeps $95\%$ of ISIC \emph{test} images.}
 \label{tab:clin}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccccccc}
 \toprule
  & & & \multicolumn{2}{c}{PAD held-out} & \multicolumn{2}{c}{MEL$\to$NV, conf.\ $>0.9$} & \multicolumn{2}{c}{MEL acc.} & PAD acc. \\
-ckpt & $\lam$ & gate & ECE & bal.\ acc & Fitz17k & SD-198 & Fitz17k & SD-198 & \\
+config, ckpt & $\lam$ & gate & ECE & bal.\ acc & Fitz17k & SD-198 & Fitz17k & SD-198 & \\
 \midrule
-last & 0 & 5/5 & 0.236 & 0.313 & 0.080 [0.039, 0.120] & 0.142 [0.124, 0.166] & 0.978 & 0.965 & 0.938 \\
+five-head, last & 0 & 5/5 & 0.236 & 0.313 & 0.080 [0.039, 0.120] & 0.142 [0.124, 0.166] & 0.978 & 0.965 & 0.938 \\
  &  &  &  &  & {\scriptsize seeds 0.024--0.133} & {\scriptsize seeds 0.124--0.186} & & &  \\
  & 2 & 5/5 & 0.718 & 0.300 & 0.472 [0.434, 0.520] & 0.637 [0.618, 0.658] & 0.993 & 0.986 & 0.963 \\
  &  &  &  &  & {\scriptsize seeds 0.422--0.554} & {\scriptsize seeds 0.602--0.673} & & &  \\
 \midrule
-best-val & 0 & 3/5 & 0.104 & 0.256 & 0.019 [0.000, 0.053] & 0.027 [0.004, 0.058] & 0.858 & 0.835 & 0.906 \\
- &  &  &  &  & {\scriptsize seeds 0.000--0.084} & {\scriptsize seeds 0.000--0.088} & & &  \\
- & 2 & 2/5 & 0.439 & 0.315 & 0.094 [0.000, 0.277] & 0.097 [0.000, 0.285] & 0.957 & 0.970 & 0.935 \\
- &  &  &  &  & {\scriptsize seeds 0.000--0.458} & {\scriptsize seeds 0.000--0.469} & & &  \\
+single-head, last & 0 & 5/5 & 0.212 & -- & 0.058 & 0.080 & 0.913 & 0.917 & 0.889 \\
+ &  &  &  &  & {\scriptsize seeds 0.000--0.157} & {\scriptsize seeds 0.000--0.186} & & &  \\
+ & 2 & 5/5 & 0.556 & -- & 0.227 & 0.319 & 0.976 & 0.947 & 0.978 \\
+ &  &  &  &  & {\scriptsize seeds 0.084--0.386} & {\scriptsize seeds 0.168--0.434} & & &  \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -486,8 +474,7 @@ $0.236$ to $0.718$, and every $\lam=2$ seed is above every $\lam=0$ seed (Table~
 Zero-shot balanced accuracy on PAD held-out is low in both arms ($0.313$ and
 $0.300$): at the last checkpoint adaptation gave no target-domain benefit in this configuration, so we study a model in which
 the adversary reached invariance without improving transfer. At the best-val checkpoint balanced accuracy rises
-from $0.256$ to $0.315$, but only two of the five adapted runs meet the gate there. At the last checkpoint the adapted models are about as accurate
-on smartphone images as the unadapted ones, but much more confident.
+from $0.256$ to $0.315$, but only two of the five adapted runs meet the gate there.
 
 The share of melanomas predicted as nevus with confidence above $0.9$ rises from $8.0\%$ to $47.2\%$ on
 Fitzpatrick17k and from $14.2\%$ to $63.7\%$ on SD-198, and again every $\lam=2$ seed is above every
@@ -495,40 +482,45 @@ $\lam=0$ seed. The monitor accepted almost all melanomas already before adaptati
 $96.5\%$ on SD-198 at $\lam=0$) and still does after it ($99.3\%$ and $98.6\%$), at the threshold that keeps
 $95\%$ of ISIC validation images. At the threshold that keeps $95\%$ of ISIC test images, it accepts
 $93.8\%$ of PAD held-out images at $\lam=0$ and $96.3\%$ at $\lam=2$. Accepting these melanomas is not what changes,
-since the acceptance share was already high before adaptation. At $\lam=0$ the monitor accepts a larger share of the atlas melanomas than the
-$95\%$ it keeps of ISIC validation images, so these images lie at least as close to the class means in $z$ as ISIC images do; we did not
-investigate why. What changes is the classifier, which makes many more confident errors on images
+since the acceptance share was already high before adaptation. At $\lam=0$ the monitor accepts more of the atlas melanomas than the
+$95\%$ it keeps of ISIC validation images, so they lie at least as close to the class means in $z$ as ISIC images do; we did not investigate why. What changes is the classifier, which makes many more confident errors on images
 that the monitor accepts both before and after adaptation.
 
-At the best-val checkpoint the picture is weaker. ECE on PAD held-out rises from
+At the best-val checkpoint the picture is weaker (Appendix Table~\ref{tab:clinbv}). ECE on PAD held-out rises from
 $0.104$ to $0.439$. The melanoma error rate rises from $1.9\%$ to $9.4\%$ on Fitzpatrick17k (seed interval
 $[0.000, 0.277]$) and from $2.7\%$ to $9.7\%$ on SD-198, but almost all of the increase comes from seed 72, whose best-val
-checkpoint is at epoch 17 and reaches $45.8\%$ on Fitzpatrick17k; the other four $\lam=2$ seeds are at
-or below $1.2\%$ on Fitzpatrick17k and $1.8\%$ on SD-198 (Appendix~\ref{app:perseed}). We do not read the best-val melanoma result as evidence of a general increase. At the last checkpoint
-the Fitzpatrick17k melanoma error rises in every skin-type group, but the groups are small and their
-intervals overlap (Appendix Table~\ref{tab:skintype}), so we make no claim about differences between
-skin types.
+checkpoint is at epoch 17; the other four $\lam=2$ seeds are at or below $1.2\%$ and $1.8\%$ (Appendix~\ref{app:perseed}). We do not read this as evidence of a general increase. At the last checkpoint
+the Fitzpatrick17k melanoma error rises in every skin-type group; the groups are too small for a claim about skin types (Appendix Table~\ref{tab:skintype}).
 
-\subsection{Domain information that remains}
+\paragraph{Single-head configuration.} At the last checkpoint (all ten runs meet the gate), ECE on PAD held-out rises from $0.212$ to $0.556$,
+with every $\lam=2$ seed above every $\lam=0$ seed. The share of melanomas predicted nevus with confidence above $0.9$ rises from $5.8\%$ to
+$22.7\%$ on Fitzpatrick17k and from $8.0\%$ to $31.9\%$ on SD-198, but the per-seed ranges overlap ($0.000$--$0.157$ against $0.084$--$0.386$ on
+Fitzpatrick17k). The monitor accepts $91$ to $98\%$ of these melanomas in both arms (Table~\ref{tab:clin}).
 
-At the last checkpoint of the five-head configuration, the class-balanced and within-class probes read $0.564$ and $0.619$ at
-$\lam=2$ (against $0.846$ and $0.797$ at $\lam=0$), while the standard probe reads $0.502$. Some domain
-information therefore remains within classes even when the standard probe is at chance, in line
-with~\citet{elazar2018}. These probes describe the features; they do not explain the change in the
-monitor.
+\paragraph{Failure detection on PAD held-out.} The classifier is wrong on about three quarters of these images in both arms (five-head, last
+checkpoint: $0.762$ at $\lam=0$ and $0.777$ at $\lam=2$; Appendix Table~\ref{tab:fail}). Even before adaptation the Mahalanobis score ranks the wrong
+predictions only slightly better than chance: the AUROC for detecting them is $0.545$ in the five-head and $0.571$ in the single-head configuration,
+and after adaptation $0.465$ and $0.409$ (paired change $-0.080$, $[-0.167, 0.008]$, and $-0.162$, $[-0.223, -0.100]$). The paired change in AURC at the last checkpoint is
+$+0.120$ ($[0.069, 0.171]$) in the five-head and $+0.197$ ($[0.124, 0.269]$) in the single-head configuration, and $+0.025$ ($[0.003, 0.048]$) at the five-head
+best-val checkpoint (3 and 2 of 5 runs meet the gate). This does not show that the monitor is a good failure detector before adaptation:
+it is a weak filter that gets worse. The share of accepted images that are confident errors rises from $0.034$ to $0.659$ in the five-head configuration % ledger-ok:R3-fail-five_head-last-0
+(paired change $+0.625$, $[0.598, 0.651]$) and from $0.038$ to $0.271$ in the single-head one ($+0.232$, $[0.150, 0.314]$).
 
-A dual-encoder model that we trained first has no run that meets the accuracy gate;
-its results (source balanced accuracy $0.481$ and $0.472$ in the two arms) are in
-Appendix~\ref{app:earlier} and are not used for any claim here.
+\paragraph{Acceptance at one threshold.} At the threshold that keeps $95\%$ of ISIC validation images, the five-head monitor at the last checkpoint accepts
+$0.918$ to $0.991$ of the images of the five OOD sets at $\lam=0$ and $0.954$ to $0.999$ at $\lam=2$, against $0.947$ and $0.946$ of ISIC test images
+(Appendix Table~\ref{tab:accept}). It is weak at this operating point even before adaptation, although its AUROC on PAD held-out is $0.822$, and the paired
+increases are small ($+0.025$ to $+0.036$ on Fitzpatrick17k, SD-198 and SCIN). They are larger in the single-head configuration (Fitzpatrick17k $0.873$ to $0.949$;
+SCIN $0.840$ to $0.834$, no increase) and at the five-head best-val checkpoint (SCIN $0.701$ to $0.929$).
 
 \section{Discussion}
 
 Domain-adversarial training is meant to make smartphone images look like dermoscopy to the network,
 so a lower AUROC on held-out smartphone patients is not by itself a failure. Two findings go beyond that.
 First, the AUROC also fell on external sets that are mostly or entirely outside the ISIC classes, and SCIN, which is almost purely
-semantic OOD, is the cleanest case. Second, in the five-head configuration the harm lies on the classifier side: the adapted
-classifier is wrong and overconfident on smartphone images (balanced accuracy $0.300$, ECE $0.718$) and makes many more
-confident melanoma errors, while the monitor, which already accepted almost all melanomas before adaptation, does not flag them.
+semantic OOD, is the cleanest case. Second, the harm lies on the classifier side: the adapted
+classifier is overconfident on smartphone images (ECE $0.718$ in the five-head and $0.556$ in the single-head configuration; five-head balanced accuracy $0.300$) and makes many more
+confident melanoma errors, while the monitor, which already accepted almost all melanomas before adaptation, does not flag them. As a filter for the classifier's mistakes on
+held-out PAD-UFES-20 the monitor's score is weak before adaptation and worse after it.
 Source accuracy and the domain probe showed neither change. An AUROC drop on the unlabelled target images that the developer holds is
 expected after alignment and does not by itself indicate harm; in the five-head configuration the AUROC on all PAD-UFES-20 images falls from
 $0.841$ to $0.420$, and the adversary saw $1{,}582$ of these $2{,}298$ images. What reveals the harm is calibration and errors on labelled in-scope
@@ -580,34 +572,22 @@ separately.
 EfficientNet-B3 with a 16-dimensional latent, ISIC~2019 as the source and PAD-UFES-20 as the target.
 The results may not hold for other backbones, latent sizes, adversaries or domain pairs.
 \item \textbf{Target domain and benefit.} PAD held-out holds the same classes as the source, so part of
-the AUROC drop there is intended. In the five-head configuration, adaptation did not improve zero-shot accuracy on it at the last checkpoint (at best-val the balanced accuracy
-rose from $0.256$ to $0.315$, with two of five adapted runs meeting the gate); whether
+the AUROC drop there is intended. In the five-head configuration, adaptation did not improve zero-shot accuracy on it at the last checkpoint (at best-val it rose
+from $0.256$ to $0.315$, with two of five adapted runs meeting the gate); whether
 the monitor degrades when adaptation does help is untested.
 \item \textbf{Main inversion test.} Inversion on PAD held-out at the last checkpoint holds in the five-head configuration
 ($0.431$, $[0.407, 0.454]$, five of five seeds) and not in the single-head one ($0.490$, $[0.470, 0.509]$, one of five).
 The paired change, which we use as the main summary, was computed for both.
-\item \textbf{Configuration choice.} The five-head and single-head configurations were chosen for their low domain-probe values, so
-they are the configurations in which the adversary was most successful. The single-head configuration was trained after the
-five-head results were known.
-\item \textbf{Accuracy.} The lower limits of the paired change in source balanced accuracy ($-0.034$, % ledger-ok:FD-id_bal
+\item \textbf{Configuration choice and accuracy.} The two configurations were chosen for their low domain-probe values, so
+the adversary was most successful in them, and the single-head configuration was trained after the
+five-head results were known. The lower limits of the paired change in source balanced accuracy ($-0.034$, % ledger-ok:FD-id_bal
 $-0.044$) do not exclude a loss larger than $0.03$.
-\item \textbf{Thresholds.} Melanoma acceptance uses a threshold from ISIC validation images and PAD
-held-out acceptance one from ISIC test images; we did not recompute them on a common threshold.
-\item \textbf{Failure detection.} We did not compute selective risk, AURC or the AUROC for misclassification among accepted
-images on the labelled PAD held-out set. This would test directly whether the monitor flags the classifier's errors; the melanoma
-analysis is only a partial substitute.
-\item \textbf{Mixed external sets.} We did not split the Fitzpatrick17k and SD-198 AUROC into in-scope
-and out-of-scope images.
-\item \textbf{Measurements not taken for single-head.} ECE, transfer accuracy and melanoma errors were not
-computed for the single-head configuration, so the results in Section~\ref{sec:clinical} are for the five-head one only. Further single-head
-experiments (Appendix~\ref{app:notrun}) were planned but not run.
-\item \textbf{Stored checkpoints.} Four of the single-head $\lam=0$ last checkpoints store an epoch other than
-39. The epoch-29 comparison gives a similar paired change; we did not recover epoch-39 weights.
-\item \textbf{Intervals.} Seed intervals are based on five seeds. MED-NODE and SD-198 are resampled
-by image, so their pooled intervals may be too narrow, and MED-NODE has 170 images.
-\item \textbf{OOD scores.} Mahalanobis distance is the primary score and the only one with bootstrap
-intervals, best-val results and epoch results. The four other scores were read at the last
-checkpoint only.
+\item \textbf{Failure detection and single-head measurements.} We evaluated only the Mahalanobis score as a filter for the classifier's errors,
+on one labelled target set where the classifier is wrong on about three quarters of the images. Zero-shot transfer accuracy was not computed for the
+single-head configuration. Further single-head experiments (Appendix~\ref{app:notrun}) were planned but not run.
+\item \textbf{Intervals and scores.} Seed intervals are based on five seeds. MED-NODE and SD-198 are resampled
+by image, so their pooled intervals may be too narrow, and MED-NODE has 170 images. The single-head melanoma rates have no bootstrap interval.
+The four other OOD scores were read at the last checkpoint only, without bootstrap intervals.
 \item \textbf{Labels.} We use the labels released with each dataset; the melanoma analysis depends on
 the label quality of Fitzpatrick17k and SD-198, which we did not verify.
 \end{itemize}
@@ -618,9 +598,9 @@ In two single-encoder configurations whose source accuracy stays near standard t
 domain-adversarial alignment of dermoscopy to smartphone images lowered the Mahalanobis AUROC of an
 OOD monitor on all five test sets at the last checkpoint, including sets that lie mostly outside the
 training classes. In the five-head configuration, where we measured it, adaptation did not improve accuracy on
-smartphone images at the last checkpoint (at the best-validation checkpoint it rose from $0.256$ to $0.315$, with two of five
-adapted runs meeting the gate). It made the classifier overconfident there and raised its confident melanoma errors on
-unseen datasets. The monitor accepted almost all melanomas before and after adaptation, so it did not flag these new errors.
+smartphone images at the last checkpoint. It made the classifier overconfident there and raised its confident melanoma errors on
+unseen datasets. The monitor accepted almost all melanomas before and after adaptation, so it did not flag these new errors, and its score was a weak filter for the
+classifier's mistakes before adaptation and a worse one after it.
 Whether the monitor fell below chance depended on the configuration and the checkpoint. We did not identify the mechanism. An OOD monitor
 that shares features with a domain-adapted classifier should be re-tested after adaptation, at the
 checkpoint that will be deployed, on external datasets and on labelled in-scope images.
@@ -671,9 +651,46 @@ C10 & bank, constant floor & 64 & B & 0.522 & 0.589 \\
 \FloatBarrier
 \section{Per-seed results}\label{app:perseed}
 
-Tables~\ref{tab:s09last}--\ref{tab:s07epoch} list every run used in the main text. Gate: ID balanced
-accuracy $\ge0.528$. Table~\ref{tab:clinseed} gives the five-head calibration and melanoma measurements per
+Table~\ref{tab:epoch} gives the single-head means by epoch and Table~\ref{tab:clinbv} the five-head melanoma measures at best-val. Tables~\ref{tab:s09last}--\ref{tab:s07epoch} list every run used in the main text. Gate: ID balanced
+accuracy $\ge0.528$. Table~\ref{tab:clinseed} gives the calibration and melanoma measurements of both configurations per
 run and Table~\ref{tab:skintype} the melanoma errors on Fitzpatrick17k by skin type.
+
+% generated by dann_prep/scripts/main_tables.py
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Single-head configuration by training epoch (means over five seeds; every run meets the gate at every epoch). $\Delta$: paired change $\lam=2$ minus $\lam=0$ on PAD held-out with $95\%$ $t$-interval. $n_{<0.5}$: $\lam=2$ seeds with AUROC below $0.5$ (unrounded point estimate) on PAD held-out / MED-NODE. Epochs 9--29 are descriptive and were not used to choose any checkpoint. The $\lam=0$ last row uses the stored last checkpoints (Section~\ref{sec:model}).}
+\label{tab:epoch}
+\begin{tabular}{lcccccc}
+\toprule
+epoch & ID, $\lam$ 0 / 2 & PAD, $\lam$ 0 / 2 & Fitz17k, $\lam$ 0 / 2 & $\Delta$ PAD & $n_{<0.5}$ \\
+\midrule
+9 & 0.604 / 0.618 & 0.828 / 0.645 & 0.818 / 0.647 & $-0.183$ $[-0.368, 0.002]$ & 1 / 4 \\
+19 & 0.586 / 0.594 & 0.831 / 0.529 & 0.791 / 0.562 & $-0.302$ $[-0.482, -0.121]$ & 3 / 4 \\
+29 & 0.580 / 0.584 & 0.822 / 0.514 & 0.760 / 0.521 & $-0.308$ $[-0.366, -0.249]$ & 1 / 5 \\
+last & 0.603 / 0.586 & 0.819 / 0.490 & 0.784 / 0.477 & $-0.330$ $[-0.407, -0.252]$ & 2 / 5 \\
+best-val & 0.589 / 0.582 & 0.827 / 0.522 & 0.776 / 0.569 & $-0.305$ $[-0.367, -0.244]$ & 1 / 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% generated by dann_prep/scripts/main_tables.py
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Five-head configuration, best-validation checkpoint: the measures of Table~\ref{tab:clin}. Gate: runs of the arm that meet the accuracy gate. Intervals and ranges as in Table~\ref{tab:clin}.}
+\label{tab:clinbv}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccc}
+\toprule
+ & & & \multicolumn{2}{c}{PAD held-out} & \multicolumn{2}{c}{MEL$\to$NV, conf.\ $>0.9$} & \multicolumn{2}{c}{MEL acc.} & PAD acc. \\
+config, ckpt & $\lam$ & gate & ECE & bal.\ acc & Fitz17k & SD-198 & Fitz17k & SD-198 & \\
+\midrule
+five-head, best-val & 0 & 3/5 & 0.104 & 0.256 & 0.019 [0.000, 0.053] & 0.027 [0.004, 0.058] & 0.858 & 0.835 & 0.906 \\
+ &  &  &  &  & {\scriptsize seeds 0.000--0.084} & {\scriptsize seeds 0.000--0.088} & & &  \\
+ & 2 & 2/5 & 0.439 & 0.315 & 0.094 [0.000, 0.277] & 0.097 [0.000, 0.285] & 0.957 & 0.970 & 0.935 \\
+ &  &  &  &  & {\scriptsize seeds 0.000--0.458} & {\scriptsize seeds 0.000--0.469} & & &  \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -812,7 +829,7 @@ $\lam$ & seed & epoch & ID bal.\ acc & PAD held-out & Fitz17k & MED-NODE & SD-19
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Five-head configuration: share of melanomas predicted nevus with confidence above $0.9$, ECE and zero-shot balanced accuracy on PAD held-out, per seed. Melanomas: $83$ (Fitzpatrick17k) and $113$ (SD-198) per run.}
+\caption{Share of melanomas predicted nevus with confidence above $0.9$, ECE and zero-shot balanced accuracy on PAD held-out, per seed (zero-shot balanced accuracy was not computed for the single-head configuration). Melanomas: $83$ (Fitzpatrick17k) and $113$ (SD-198) per run.}
 \label{tab:clinseed}
 \begin{tabular}{llrcccccc}
 \toprule
@@ -838,6 +855,16 @@ best-val & 2 & 52 & no & 0.000 & 0.000 & 0.407 & 0.317 \\
 best-val & 2 & 62 & no & 0.000 & 0.000 & 0.336 & 0.312 \\
 best-val & 2 & 72 & yes & 0.458 & 0.469 & 0.666 & 0.288 \\
 best-val & 2 & 82 & yes & 0.012 & 0.018 & 0.431 & 0.346 \\
+single-head last & 0 & 42 & yes & 0.012 & 0.071 & 0.249 & -- \\
+single-head last & 0 & 52 & yes & 0.120 & 0.142 & 0.299 & -- \\
+single-head last & 0 & 62 & yes & 0.000 & 0.000 & 0.090 & -- \\
+single-head last & 0 & 72 & yes & 0.000 & 0.000 & 0.117 & -- \\
+single-head last & 0 & 82 & yes & 0.157 & 0.186 & 0.306 & -- \\
+single-head last & 2 & 42 & yes & 0.084 & 0.168 & 0.503 & -- \\
+single-head last & 2 & 52 & yes & 0.325 & 0.336 & 0.568 & -- \\
+single-head last & 2 & 62 & yes & 0.133 & 0.230 & 0.555 & -- \\
+single-head last & 2 & 72 & yes & 0.386 & 0.434 & 0.604 & -- \\
+single-head last & 2 & 82 & yes & 0.205 & 0.425 & 0.552 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -897,6 +924,7 @@ single-head & Mahalanobis & 0.819 / 0.490 & 0.784 / 0.477 & 0.571 / 0.372 & 0.77
 \end{tabular}}
 \end{table}
 
+
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Pooled bootstrap $95\%$ interval of the Mahalanobis AUROC at $\lam=2$ and, in brackets after it, the number of the five seeds whose own bootstrap interval lies entirely below $0.5$. A cell is inverted (bold in Table~\ref{tab:main}) when the pooled interval lies below $0.5$ and at least three seeds do. Resampling units: Section~\ref{sec:measure}.}
@@ -919,28 +947,113 @@ single-head & last & [0.470, 0.509] (1) & [0.464, 0.489] (2) & [0.349, 0.397] (5
 \FloatBarrier
 \section{Label mapping}\label{app:map}
 
+One rule on condition names is used for Fitzpatrick17k and SD-198. Table~\ref{tab:map} lists the conditions counted as an ISIC class and
+the ambiguous conditions that are left out of both subsets.
+
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Conditions counted as an ISIC class, with the number of images (in brackets) in the Fitzpatrick17k subset used here and in SD-198. Conditions not listed count as outside the ISIC classes; for Fitzpatrick17k this includes $60$ images of epidermal nevus, naevus comedonicus and Kaposi sarcoma, which fit no class unambiguously. Labels are those released with each dataset. The two shares in Table~\ref{tab:data} are the totals below.}
+\caption{Conditions counted as an ISIC class under the single rule used for both datasets, with the number of images (in brackets) in the Fitzpatrick17k subset used here and in SD-198. Ambiguous conditions are listed separately and belong to neither subset; every other condition counts as outside the ISIC classes. Labels are those released with each dataset. The shares in Table~\ref{tab:data} are the in-scope totals below.}
 \label{tab:map}
 \begin{tabular}{lp{4.6cm}p{6.2cm}}
 \toprule
 class & Fitzpatrick17k & SD-198 \\
 \midrule
 MEL & melanoma (83) & Lentigo maligna melanoma (53), Malignant melanoma (60) \\
-NV & congenital nevus (2) & Blue nevus (60), Compound nevus (60), Congenital nevus (60), Dysplastic nevus (60), Halo nevus (52), Junction nevus (34), Nail nevus (14), Nevus incipiens (60), Nevus spilus (26) \\
+NV & congenital nevus (2) & Congenital nevus (60), Halo nevus (52) \\
 BCC & basal cell carcinoma (257) & Basal cell carcinoma (60) \\
-SCC & squamous cell carcinoma (212) & Bowen's disease (59), Keratoacanthoma (60) \\
+SCC & squamous cell carcinoma (212) & -- \\
 AK & actinic keratosis (24) & Actinic solar damage (60) \\
-BKL & -- & Seborrheic keratosis (60), Solar lentigo (12) \\
+BKL & -- & Seborrheic keratosis (60) \\
 DF & dermatofibroma (8) & Dermatofibroma (60) \\
-VASC & -- & Angioma (55), Pyogenic granuloma (60), Strawberry hemangioma (11) \\
+VASC & -- & Pyogenic granuloma (60) \\
 \midrule
-in scope & 586 of 3,887 & 1,036 of 6,584 \\
+in scope & 586 of 3,887 & 525 of 6,584 \\
+ambiguous & epidermal nevus (2), kaposi sarcoma (43), naevus comedonicus (15) (60) & Becker's nevus (17), Epidermal nevus (28), Linear epidermal nevus (11), Nevus comedonicus (10), Nevus sebaceous of jadassohn (43) (109) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+
+
+\FloatBarrier
+\section{Failure detection, acceptance and label-space split}\label{app:r3}
+
+These measurements were computed from the saved checkpoints (the last checkpoint of both configurations, and the best-val checkpoint of the five-head configuration). To check the
+procedure, nine values that had already been reported (AUROC, melanoma rates) were recomputed from the saved models first and agreed to within $0.0005$.
+Table~\ref{tab:fail} gives the failure-detection results on PAD held-out, Table~\ref{tab:accept} the share of each set that the monitor accepts at the threshold
+that keeps $95\%$ of ISIC validation images, and Table~\ref{tab:split} the AUROC on the subsets of Fitzpatrick17k and SD-198. Gate columns count the runs of each arm that meet the
+accuracy gate. At the best-val checkpoint only three and two runs meet the gate, and the paired change in the confident-error share has an interval that includes zero.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Failure detection on PAD held-out ($716$ images per run; seed means; Mahalanobis score, lower is kept first). Wrong: the highest of the six PAD classes differs from the label. Wrong all: share of all images that are wrong. AURC and E-AURC (excess over the best possible ranking): lower is better. Mis.\ AUROC: AUROC of the score for detecting a wrong image (wrong is positive; $0.5$ is chance). Accepted: share of images at or below the threshold that keeps $95\%$ of ISIC validation images. Wrong acc.: share of accepted images that are wrong. Conf.\ wrong acc.: share of accepted images that are wrong and have a maximum softmax probability over the eight classes above $0.9$. Rows $\Delta$: paired change $\lam=2$ minus $\lam=0$ with a $t$-interval over the five seed differences.}
+\label{tab:fail}
+\resizebox{\textwidth}{!}{\begin{tabular}{llcccccccc}
+\toprule
+config & $\lam$ & gate & wrong all & AURC & E-AURC & mis.\ AUROC & accepted & wrong acc. & conf.\ wrong acc. \\
+\midrule
+five-head, last & 0 & 5/5 & 0.762 & 0.681 & 0.260 & 0.545 & 0.930 & 0.763 & 0.034 \\
+ & 2 & 5/5 & 0.777 & 0.801 & 0.358 & 0.465 & 0.961 & 0.778 & 0.659 \\
+ & $\Delta$ & & & $+0.120$ [0.069, 0.171] & $+0.098$ [0.029, 0.167] & $-0.080$ [-0.167, 0.008] & $+0.031$ [-0.024, 0.086] & $+0.014$ [-0.033, 0.061] & $+0.625$ [0.598, 0.651] \\
+\midrule
+single-head, last & 0 & 5/5 & 0.697 & 0.615 & 0.280 & 0.571 & 0.883 & 0.693 & 0.038 \\
+ & 2 & 5/5 & 0.777 & 0.812 & 0.369 & 0.409 & 0.978 & 0.779 & 0.271 \\
+ & $\Delta$ & & & $+0.197$ [0.124, 0.269] & $+0.089$ [0.069, 0.110] & $-0.162$ [-0.223, -0.100] & $+0.095$ [-0.005, 0.195] & $+0.086$ [0.047, 0.125] & $+0.232$ [0.150, 0.314] \\
+\midrule
+five-head, best-val & 0 & 3/5 & 0.770 & 0.716 & 0.280 & 0.544 & 0.894 & 0.766 & 0.007 \\
+ & 2 & 2/5 & 0.745 & 0.741 & 0.342 & 0.467 & 0.932 & 0.756 & 0.114 \\
+ & $\Delta$ & & & $+0.025$ [0.003, 0.048] & $+0.062$ [0.002, 0.122] & $-0.077$ [-0.166, 0.012] & $+0.038$ [-0.096, 0.173] & $-0.010$ [-0.045, 0.024] & $+0.107$ [-0.181, 0.395] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Share of images accepted by the Mahalanobis monitor at the threshold that keeps $95\%$ of ISIC validation images (seed means). For an OOD set this share is the false-positive rate at $95\%$ ID retained. Rows $\Delta$: paired change $\lam=2$ minus $\lam=0$ with a $t$-interval over the five seed differences.}
+\label{tab:accept}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccccc}
+\toprule
+config & $\lam$ & gate & ISIC test & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+\midrule
+five-head, last & 0 & 5/5 & 0.947 & 0.930 & 0.942 & 0.991 & 0.945 & 0.918 \\
+ & 2 & 5/5 & 0.946 & 0.961 & 0.968 & 0.999 & 0.978 & 0.954 \\
+ & $\Delta$ & & $-0.001$ [-0.008, 0.006] & $+0.031$ [-0.024, 0.086] & $+0.025$ [0.011, 0.040] & $+0.008$ [-0.003, 0.019] & $+0.033$ [0.009, 0.057] & $+0.036$ [0.007, 0.066] \\
+\midrule
+single-head, last & 0 & 5/5 & 0.949 & 0.883 & 0.873 & 0.965 & 0.881 & 0.840 \\
+ & 2 & 5/5 & 0.949 & 0.978 & 0.949 & 0.985 & 0.952 & 0.834 \\
+ & $\Delta$ & & $+0.001$ [-0.006, 0.008] & $+0.095$ [-0.005, 0.195] & $+0.076$ [0.026, 0.126] & $+0.020$ [-0.029, 0.069] & $+0.071$ [0.023, 0.120] & $-0.007$ [-0.135, 0.122] \\
+\midrule
+five-head, best-val & 0 & 3/5 & 0.948 & 0.894 & 0.789 & 0.971 & 0.783 & 0.701 \\
+ & 2 & 2/5 & 0.951 & 0.932 & 0.934 & 0.994 & 0.952 & 0.929 \\
+ & $\Delta$ & & $+0.004$ [-0.001, 0.008] & $+0.038$ [-0.096, 0.173] & $+0.145$ [0.000, 0.290] & $+0.024$ [0.005, 0.042] & $+0.169$ [-0.022, 0.360] & $+0.228$ [-0.048, 0.503] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Mahalanobis AUROC on the images of Fitzpatrick17k and SD-198 inside (in) and outside (out) the ISIC classes (Table~\ref{tab:map}; ID: ISIC test). Fitzpatrick17k: 586 in, 3,241 out, 60 ambiguous; SD-198: 525 in, 5,950 out, 109 ambiguous. Seed means; in brackets the number of the five seeds whose own bootstrap interval lies below $0.5$; bold: inverted under Rule A (pooled interval below $0.5$ and at least three seeds). SD-198 is resampled by image, so its intervals may be too narrow. Rows $\Delta$: paired change $\lam=2$ minus $\lam=0$ with a $t$-interval over the five seed differences.}
+\label{tab:split}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+config & $\lam$ & gate & Fitz17k in & Fitz17k out & SD-198 in & SD-198 out \\
+\midrule
+five-head, last & 0 & 5/5 & 0.764 (0) & 0.727 (0) & 0.740 (0) & 0.726 (0) \\
+ & 2 & 5/5 & 0.504 (0) & \textbf{0.426 (4)} & \textbf{0.380 (5)} & \textbf{0.418 (5)} \\
+ & $\Delta$ & & $-0.259$ [-0.278, -0.241] & $-0.301$ [-0.347, -0.254] & $-0.359$ [-0.420, -0.298] & $-0.308$ [-0.345, -0.270] \\
+\midrule
+single-head, last & 0 & 5/5 & 0.795 (0) & 0.783 (0) & 0.754 (0) & 0.781 (0) \\
+ & 2 & 5/5 & 0.519 (1) & 0.470 (2) & 0.489 (1) & 0.503 (1) \\
+ & $\Delta$ & & $-0.276$ [-0.413, -0.139] & $-0.313$ [-0.472, -0.153] & $-0.264$ [-0.373, -0.156] & $-0.278$ [-0.422, -0.134] \\
+\midrule
+five-head, best-val & 0 & 3/5 & 0.829 (0) & 0.837 (0) & 0.829 (0) & 0.832 (0) \\
+ & 2 & 2/5 & 0.673 (0) & 0.553 (1) & 0.503 (1) & 0.538 (1) \\
+ & $\Delta$ & & $-0.156$ [-0.234, -0.078] & $-0.284$ [-0.384, -0.184] & $-0.326$ [-0.381, -0.270] & $-0.294$ [-0.388, -0.201] \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 
 \FloatBarrier
@@ -999,12 +1112,18 @@ and 29 these were computed from the saved per-seed values.
 \paragraph{Domain probes.} Logistic regression on frozen $z$, ISIC test versus
 PAD held-out, with patient- and lesion-grouped cross-validation, three probe
 seeds, balanced accuracy. The class-balanced probe reweights both domains to a common class mix; the
-within-class probe is trained and scored separately per class and averaged.
+within-class probe is trained and scored separately per class and averaged. At the last checkpoint of the five-head configuration the class-balanced and within-class probes read $0.564$ and
+$0.619$ at $\lam=2$ (against $0.846$ and $0.797$ at $\lam=0$), while the standard probe reads $0.502$. Some domain information therefore
+remains within classes even when the standard probe is at chance, in line with~\citet{elazar2018}. These probes describe the features; they do not explain
+the change in the monitor. A dual-encoder model that we trained first has no run that meets the accuracy gate; its results (source balanced accuracy
+$0.481$ and $0.472$ in the two arms) are in Appendix~\ref{app:earlier} and are not used for any claim.
 
 \paragraph{Melanoma errors.} The rate in Table~\ref{tab:clin} is the mean of the five per-run rates. Its $95\%$ interval is a percentile
 bootstrap that resamples the five per-run rates, so it reflects variation between seeds and not between
 melanoma images; the range is the minimum and maximum of the per-run rates. The Wilson intervals by skin type
 (Table~\ref{tab:skintype}) use the per-run number of melanomas as $n$.
+
+The single-head rows of Table~\ref{tab:clin} use the same definitions, and their per-run rates are in Table~\ref{tab:clinseed}.
 
 \paragraph{Pooled intervals.} The pooled bootstrap intervals and seed counts that decide Rule A are in Table~\ref{tab:pooled}.
 
@@ -1016,7 +1135,7 @@ plain accuracy). For the single-head $\lam=0$ runs, the stored last checkpoints 
 \section{Experiments not run}\label{app:notrun}
 
 Three further experiments were planned for the single-head configuration but not run: (A) an ISIC to MILK10k pair, (B) a comparison of
-two class mixes for the adversary with a three-stream design, and (D) the five-head configuration at $\lam=0.5$. ECE, zero-shot transfer and melanoma errors were not computed for
+two class mixes for the adversary with a three-stream design, and (D) the five-head configuration at $\lam=0.5$. Zero-shot transfer accuracy was not computed for
 the single-head configuration. One earlier exploratory experiment used another backbone (DINOv2-S) and another alignment
 method (MK-MMD) in a single-encoder model, five seeds: source balanced accuracy $0.547$ against $0.565$
 for its own standard training, Mahalanobis AUROC $0.704\to0.519$ on Fitzpatrick17k and $0.591\to0.540$
