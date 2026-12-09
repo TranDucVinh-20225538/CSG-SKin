@@ -1,0 +1,9 @@
+set,step,rule,n_before,n_removed,n_after
+milk_out,1,isic_id in ISIC_2019_Training_Groundtruth.csv,103,0,103
+milk_out,2,isic_id in collection 65 (Challenge 2019 Train) or 72 (Test),103,0,103
+milk_out,3,lesion_id shares an image with ISIC 2019 (gt+coll),103,0,103
+milk_out,4,pHash Hamming<=6 vs ISIC 2019 (25331),103,1,102
+milk_in,1,isic_id in ISIC_2019_Training_Groundtruth.csv,5137,0,5137
+milk_in,2,isic_id in collection 65 (Challenge 2019 Train) or 72 (Test),5137,0,5137
+milk_in,3,lesion_id shares an image with ISIC 2019 (gt+coll),5137,985,4152
+milk_in,4,pHash Hamming<=6 vs ISIC 2019 (25331),4152,64,4088

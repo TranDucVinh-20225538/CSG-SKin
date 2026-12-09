@@ -49,3 +49,15 @@
 2026-12-09 22:39 ICT | WO-42 | Mục 1 done (job 89967, 0 GPU-h); scores in ~/midl_rev/wo42/scores/; REPORT partial+m1; Mục 2 not run | work_orders/midl_rev/wo42/REPORT.md
 2026-12-09 22:49 ICT | WO-42 | Mục 2 submitted: forward array 89982 (0-29%1 GPU), score 89983 afterok; ~4 GPU-h est | m2_forward.sbatch
 2026-12-10 02:15 ICT | WO-42 | Mục 2 done (fwd 89982, score 89983; GPU-h≈1.30); REPORT updated | work_orders/midl_rev/wo42/REPORT.md
+2026-12-10 02:49 ICT | WO-44 | start Step 0 (fetch 904797e); A–D then E; no scancel | WO44.md
+2026-12-10 02:53 ICT | WO-44 | Step 0 ALL_MATCH 20/20; Step 0b running/done see step0b_results.json | step0_results.csv
+2026-12-10 02:54 ICT | WO-44 | Step 0b OK (five+single dry_run λ=0.5 vs λ=2; only lambda/tag/paths differ). Note: run_tag+recipe appends _recp8 — E will omit _recp8 in --run_tag | step0b_results.json
+2026-12-10 02:57 ICT | WO-44 | Mục B done (CPU, 0 GPU-h): epoch29 packs built (10) ~/midl_rev/wo44/scores_epoch29/; B_*.csv in work_orders/midl_rev/wo44/ | code/run_B.py
+2026-12-10 02:57 ICT | WO-44 | Mục C done (CPU, 0 GPU-h): C_spectrum/mean_maha/hist/accept_by_predclass CSVs in work_orders/midl_rev/wo44/; mục-A sets in C: not yet (re-run when scores_A exist) | code/run_C.py
+2026-12-10 02:58 ICT | WO-44 | Mục D done (CPU, 0 GPU-h): D_melanoma_per_run/summary, D_isic_mel_accept, D_ece_isic_test in work_orders/midl_rev/wo44/ (MED-NODE 70 MEL, Wilson + image bootstrap) | code/run_D.py
+2026-12-10 03:04 ICT | WO-44 | Mục A milk done (out=103 in=4212); archive job 90117; forward 90118; score 90119 afterok | A_dedup_log.csv
+2026-12-10 03:05 ICT | WO-44 | Mục E train submitted array 90120 (0-29%2; five λ0.5/0.1/1 then single); queued behind wo43/A | E_train.sbatch
+2026-12-10 03:08 ICT | WO-44 | A-milk confirmed by prep: out=102 in=4211 (R14-matching dedup); frozen manifests; B/C/D CSVs ready; A fwd/E pending QOS CPU behind wo43 | A_milk_summary.json
+2026-12-09 21:21 ICT | WO-44 | Mục A milk-in/out manifests done | A_dedup_log.csv A_counts.csv
+2026-12-10 05:24 ICT | WO-44 | Mục C done (CPU, 0 GPU-h): C_spectrum/mean_maha/hist/accept_by_predclass CSVs in work_orders/midl_rev/wo44/; mục-A sets in C: included milk_in,milk_out | code/run_C.py
+2026-12-10 05:24 ICT | WO-44 | partial A–D REPORT push (C re-run if scores_A) | work_orders/midl_rev/wo44/REPORT.md
