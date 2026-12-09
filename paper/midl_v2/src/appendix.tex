@@ -1,13 +1,13 @@
 \section{Configuration screen}\label{app:screen}
 
-The screen varied the latent size ($K\in\{16,64\}$), the classifier recipe (``current'': classifier
-learning rate $\times0.2$, no class weights; ``p8'': classifier learning rate $\times1$,
+The screen varied the latent size ($K\in\{16,64\}$), the classifier recipe (recipe A: classifier
+learning rate $\times0.2$, no class weights; recipe B: classifier learning rate $\times1$,
 class-weighted cross-entropy), the adversary (a bank of five heads, or one linear head) and the
-reversal schedule. Ten of the sixteen combinations were run at $\lam=2$ with seed 42. The screen
-computed only the held-out domain probe V1 and source balanced accuracy; no OOD score was computed.
+reversal schedule (Ganin with warm-up, or a constant floor of $0.2$). Ten of the sixteen combinations were run at $\lam=2$ with seed 42. The screen
+computed only the held-out domain probe probe and source balanced accuracy; no OOD score was computed.
 All nine evaluable configurations met the accuracy gate and the probe criterion
-($\mathrm{V1}\le0.60$); the features of one screened configuration (s03) were corrupt and it was not
-evaluated. s07 and s01 ($\mathrm{V1}$ $0.511$ and $0.512$) are within the probe's seed-to-seed spread of each other. The two configurations with the lowest V1 were s09 and s07
+(probe $\le0.60$); the features of one screened configuration (C03) were corrupt and it was not
+evaluated. C07 and C01 (probe $0.511$ and $0.512$) are within the probe's seed-to-seed spread of each other. The two configurations with the lowest probe value were C09 (the five-head configuration) and C07 (the single-head one)
 (Table~\ref{tab:screen}).
 
 %%APP_SCREEN
@@ -16,16 +16,21 @@ evaluated. s07 and s01 ($\mathrm{V1}$ $0.511$ and $0.512$) are within the probe'
 \section{Per-seed results}\label{app:perseed}
 
 Tables~\ref{tab:s09last}--\ref{tab:s07epoch} list every run used in the main text. Gate: ID balanced
-accuracy $\ge0.528$. Table~\ref{tab:clinseed} gives the s09 calibration and melanoma measurements per
+accuracy $\ge0.528$. Table~\ref{tab:clinseed} gives the five-head calibration and melanoma measurements per
 run and Table~\ref{tab:skintype} the melanoma errors on Fitzpatrick17k by skin type.
 
 %%APP_PERSEED
 
 \FloatBarrier
-\section{Earlier iterations, below the accuracy gate}\label{app:earlier}
+\section{Label mapping}\label{app:map}
+
+%%APP_MAP
+
+\FloatBarrier
+\section{Models below the accuracy gate}\label{app:earlier}
 
 The results in this appendix come from models in which no run meets the accuracy gate of
-Section~\ref{sec:model}. We report them because earlier versions of this work relied on them; they
+Section~\ref{sec:model}. We report them for completeness; they
 are not used for any claim in the main text.
 
 \paragraph{Dual-encoder model.} A lesion encoder and a context encoder (both EfficientNet-B3), a
@@ -38,9 +43,7 @@ $0.4049$ on Fitzpatrick17k, $0.2882$ on MED-NODE and $0.3755$ on SD-198, against
 PAD held-out at $\lam=0$. The paired change in source balanced accuracy is
 $-0.0091$ ($t$-interval $[-0.0348, 0.0166]$). Melanomas predicted as nevus with confidence above
 $0.9$ rise from $12.5\%$ to $51.1\%$ (Fitzpatrick17k) and from $12.9\%$ to $81.4\%$ (SD-198). At the
-best-val checkpoint the $\lam=2$ AUROC on PAD held-out is $0.4026$. Earlier
-versions printed the interval on PAD held-out as $[0.358, 0.404]$; this is the
-mean $\pm$ one standard deviation, not a confidence interval. Refitting a linear head on the frozen
+best-val checkpoint the $\lam=2$ AUROC on PAD held-out is $0.4026$. Refitting a linear head on the frozen
 lesion latent reached at most $0.5127$ balanced accuracy, still below the gate.
 
 \paragraph{Class mix seen by the adversary.} In the dual-encoder model we resampled the ISIC images
@@ -73,7 +76,7 @@ intervals are, or when the mean is below $0.5$ but the pooled interval contains 
 the cell inverted.
 
 \paragraph{Paired changes.} For each seed, the $\lam=2$ value minus the $\lam=0$ value with the same
-seed; mean and $t$-interval with four degrees of freedom. For s07 at best-val and at epochs 9, 19
+seed; mean and $t$-interval with four degrees of freedom. For the single-head runs at best-val and at epochs 9, 19
 and 29 these were computed from the saved per-seed values.
 
 \paragraph{Domain probes.} Logistic regression on frozen $z$, ISIC test versus
@@ -81,22 +84,24 @@ PAD held-out, with patient- and lesion-grouped cross-validation, three probe
 seeds, balanced accuracy. The class-balanced probe reweights both domains to a common class mix; the
 within-class probe is trained and scored separately per class and averaged.
 
-\paragraph{Melanoma errors.} The pooled rate counts all melanomas over five seeds; the image-bootstrap
-interval resamples melanoma images, and the seed range is the minimum and maximum of the five per-run
-rates.
+\paragraph{Melanoma errors.} The rate in Table~\ref{tab:clin} is the mean of the five per-run rates. Its $95\%$ interval is a percentile
+bootstrap that resamples the five per-run rates, so it reflects variation between seeds and not between
+melanoma images; the range is the minimum and maximum of the per-run rates. The Wilson intervals by skin type
+(Table~\ref{tab:skintype}) use the per-run number of melanomas as $n$.
+
+\paragraph{Pooled intervals.} The pooled bootstrap intervals and seed counts that decide Rule A are in Table~\ref{tab:pooled}.
 
 \paragraph{Checkpoints.} Best-val is the epoch with the highest validation accuracy (eight classes,
-plain accuracy). For s07 $\lam=0$, the stored last checkpoints of four seeds record epochs other than
+plain accuracy). For the single-head $\lam=0$ runs, the stored last checkpoints of four seeds record epochs other than
 39 (Table~\ref{tab:s07last}); the cause was not established.
 
 \FloatBarrier
 \section{Experiments not run}\label{app:notrun}
 
-The work order that trained s07 also planned (A) an ISIC to MILK10k pair with s07, (B) a comparison of
-two class mixes for the adversary with a three-stream design, and (D) s09 at $\lam=0.5$. None of
-these was run before submission. ECE, zero-shot transfer and melanoma errors were not computed for
-s07. One earlier exploratory experiment used another backbone (DINOv2-S) and another alignment
+Three further experiments were planned for the single-head configuration but not run: (A) an ISIC to MILK10k pair, (B) a comparison of
+two class mixes for the adversary with a three-stream design, and (D) the five-head configuration at $\lam=0.5$. ECE, zero-shot transfer and melanoma errors were not computed for
+the single-head configuration. One earlier exploratory experiment used another backbone (DINOv2-S) and another alignment
 method (MK-MMD) in a single-encoder model, five seeds: source balanced accuracy $0.547$ against $0.565$
 for its own standard training, Mahalanobis AUROC $0.704\to0.519$ on Fitzpatrick17k and $0.591\to0.540$
-on PAD held-out. Its domain probe ($0.604$) did not reach the criterion of $0.60$, so we do not use it
+on PAD held-out. Its domain probe ($0.604$) did not reach the probe criterion of $0.60$, so we do not use it
 for any claim; it points in the same direction.

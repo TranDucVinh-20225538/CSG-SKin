@@ -1,10 +1,10 @@
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Config s09, last checkpoint (epoch 39), per seed (\texttt{wo17/stage2\_table1.csv}). Gate: ID balanced accuracy $\ge0.528$. Mahalanobis AUROC, OOD positive.}
+\caption{Five-head configuration, last checkpoint (epoch 39), per seed. Gate: ID balanced accuracy $\ge0.528$. Mahalanobis AUROC, OOD positive.}
 \label{tab:s09last}
 \begin{tabular}{rrcccccccc}
 \toprule
-$\lam$ & seed & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+$\lam$ & seed & ID bal.\ acc & gate & probe & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 0 & 42 & 0.551 & yes & 0.796 & 0.849 & 0.722 & 0.571 & 0.730 & 0.795 \\
 0 & 52 & 0.607 & yes & 0.831 & 0.795 & 0.768 & 0.577 & 0.753 & 0.761 \\
@@ -22,11 +22,11 @@ $\lam$ & seed & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-NODE & S
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Config s09, best-validation checkpoint, per seed (\texttt{wo40/bestval\_per\_run.csv}). The epoch is the one with the highest validation accuracy. Five of the ten runs miss the gate at this checkpoint.}
+\caption{Five-head configuration, best-validation checkpoint, per seed. The epoch is the one with the highest validation accuracy. Five of the ten runs miss the gate at this checkpoint.}
 \label{tab:s09bv}
 \begin{tabular}{rrrcccccccc}
 \toprule
-$\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+$\lam$ & seed & epoch & ID bal.\ acc & gate & probe & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 0 & 42 & 6 & 0.532 & yes & 0.884 & 0.901 & 0.887 & 0.675 & 0.897 & 0.933 \\
 0 & 52 & 3 & 0.497 & no & 0.925 & 0.815 & 0.840 & 0.670 & 0.829 & 0.849 \\
@@ -44,11 +44,11 @@ $\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Config s07, last checkpoint, per seed (\texttt{wo41/partC\_table1.csv}). The epoch column is the epoch stored in the saved last checkpoint.}
+\caption{Single-head configuration, last checkpoint, per seed. The epoch column is the epoch stored in the saved last checkpoint.}
 \label{tab:s07last}
 \begin{tabular}{rrrcccccccc}
 \toprule
-$\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+$\lam$ & seed & epoch & ID bal.\ acc & gate & probe & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 0 & 42 & 37 & 0.590 & yes & 0.801 & 0.806 & 0.768 & 0.569 & 0.782 & 0.806 \\
 0 & 52 & 37 & 0.574 & yes & 0.763 & 0.812 & 0.796 & 0.593 & 0.785 & 0.824 \\
@@ -66,11 +66,11 @@ $\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Config s07, best-validation checkpoint, per seed (\texttt{wo41/partC\_table1.csv}). V1 was not computed at this checkpoint.}
+\caption{Single-head configuration, best-validation checkpoint, per seed. The probe was not computed at this checkpoint.}
 \label{tab:s07bv}
 \begin{tabular}{rrrcccccccc}
 \toprule
-$\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+$\lam$ & seed & epoch & ID bal.\ acc & gate & probe & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 0 & 42 & 31 & 0.578 & yes & -- & 0.842 & 0.773 & 0.549 & 0.786 & 0.823 \\
 0 & 52 & 36 & 0.580 & yes & -- & 0.807 & 0.791 & 0.610 & 0.765 & 0.821 \\
@@ -88,7 +88,7 @@ $\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Config s07 at fixed epochs, per seed (\texttt{wo41/partC\_epoch\_table.csv}). Every run meets the gate at every epoch shown.}
+\caption{Single-head configuration at fixed epochs, per seed. Every run meets the gate at every epoch shown.}
 \label{tab:s07epoch}
 \begin{tabular}{rrrccccccc}
 \toprule
@@ -130,7 +130,7 @@ $\lam$ & seed & epoch & ID bal.\ acc & PAD held-out & Fitz17k & MED-NODE & SD-19
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Config s09: share of melanomas predicted nevus with confidence above $0.9$, out-of-domain ECE and zero-shot balanced accuracy on PAD held-out, per seed (\texttt{wo40/clinical\_per\_run\_\{last,bestval\}.csv}). Melanomas: $83$ (Fitzpatrick17k) and $113$ (SD-198) per run.}
+\caption{Five-head configuration: share of melanomas predicted nevus with confidence above $0.9$, ECE and zero-shot balanced accuracy on PAD held-out, per seed. Melanomas: $83$ (Fitzpatrick17k) and $113$ (SD-198) per run.}
 \label{tab:clinseed}
 \begin{tabular}{llrcccccc}
 \toprule
@@ -162,7 +162,7 @@ best-val & 2 & 82 & yes & 0.012 & 0.018 & 0.431 & 0.346 \\
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Config s09, last checkpoint: melanomas of Fitzpatrick17k predicted nevus with confidence above $0.9$, by Fitzpatrick skin type, pooled over five seeds, with Wilson $95\%$ intervals (\texttt{wo40/mel\_by\_skintype.csv}). The groups are small and the intervals overlap.}
+\caption{Five-head configuration, last checkpoint: melanomas of Fitzpatrick17k predicted nevus with confidence above $0.9$, by Fitzpatrick skin type. $n$: melanomas of the group in one run (the same images in every run). Rate: mean over the five seeds of the per-run rate. The Wilson $95\%$ interval is computed with this $n$, not with $5n$, because the five seeds score the same images and are not independent; it is therefore conservative. The groups are small and the intervals overlap.}
 \label{tab:skintype}
 \begin{tabular}{rlrcc}
 \toprule
@@ -182,35 +182,74 @@ $\lam$ & skin type & $n$ & rate & Wilson $95\%$ \\
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Configuration screen ($\lam=2$, seed 42, last checkpoint, \texttt{wo17/screen.csv}). V1: held-out domain probe. The two configurations with the lowest V1 among those that met the gate (s09, s07) were trained with five seeds. s03 was excluded because its saved features were corrupt.}
+\caption{Configuration screen ($\lam=2$, seed 42, last checkpoint). Probe: held-out domain probe. Recipe A: classifier learning rate $\times0.2$, unweighted cross-entropy; recipe B: learning rate $\times1$, class-weighted cross-entropy. Schedule: Ganin with warm-up, or constant floor (reversal weight at least $0.2$ from the first step). The two configurations with the lowest probe value among those that met the gate (C09, the five-head configuration, and C07, the single-head one) were trained with five seeds. C03 was excluded because its saved features were corrupt.}
 \label{tab:screen}
 \begin{tabular}{llrlcc}
 \toprule
-config & adversary & $K$ & recipe & V1 & ID bal.\ acc \\
+config & adversary & $K$ & recipe & probe & ID bal.\ acc \\
 \midrule
-s01 & bank, Ganin+warm-up & 16 & current & 0.512 & 0.597 \\
-s02 & bank, Ganin+warm-up & 64 & current & 0.529 & 0.579 \\
-s03 & bank, Ganin+warm-up & 16 & p8 & -- & -- \\
-s04 & bank, Ganin+warm-up & 64 & p8 & 0.575 & 0.604 \\
-s05 & linear, Ganin+warm-up & 16 & current & 0.556 & 0.560 \\
-s06 & linear, Ganin+warm-up & 64 & current & 0.542 & 0.565 \\
-s07 & linear, Ganin+warm-up & 16 & p8 & 0.511 & 0.584 \\
-s08 & linear, Ganin+warm-up & 64 & p8 & 0.530 & 0.595 \\
-s09 & bank, published & 16 & current & 0.500 & 0.557 \\
-s10 & bank, published & 64 & p8 & 0.522 & 0.589 \\
+C01 & bank, Ganin+warm-up & 16 & A & 0.512 & 0.597 \\
+C02 & bank, Ganin+warm-up & 64 & A & 0.529 & 0.579 \\
+C03 & bank, Ganin+warm-up & 16 & B & -- & -- \\
+C04 & bank, Ganin+warm-up & 64 & B & 0.575 & 0.604 \\
+C05 & linear, Ganin+warm-up & 16 & A & 0.556 & 0.560 \\
+C06 & linear, Ganin+warm-up & 64 & A & 0.542 & 0.565 \\
+C07 & linear, Ganin+warm-up & 16 & B & 0.511 & 0.584 \\
+C08 & linear, Ganin+warm-up & 64 & B & 0.530 & 0.595 \\
+C09 & bank, constant floor & 16 & A & 0.500 & 0.557 \\
+C10 & bank, constant floor & 64 & B & 0.522 & 0.589 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Five OOD scores at the last checkpoint, both configurations (all runs meet the gate). Each cell: seed-mean AUROC at $\lam=0$ / $\lam=2$, and below it the paired change with its $95\%$ $t$-interval over five seeds. All scores are computed on the same latent $z$ ($k$-NN: mean cosine distance to the 50 nearest training images; cosine: maximum cosine similarity to a class centroid; energy at temperature 1). No bootstrap was run for the four non-Mahalanobis scores, so the inversion rule is not applied to them. Source: \texttt{wo17/stage2\_table1.csv}, \texttt{wo41/partC\_table1.csv}.}
+\caption{Pooled bootstrap $95\%$ interval of the Mahalanobis AUROC at $\lam=2$ and, in brackets after it, the number of the five seeds whose own bootstrap interval lies entirely below $0.5$. A cell is inverted (bold in Table~\ref{tab:main}) when the pooled interval lies below $0.5$ and at least three seeds do. Resampling units: Section~\ref{sec:measure}.}
+\label{tab:pooled}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+config & checkpoint & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+\midrule
+five-head & last & [0.407, 0.454] (5)$^{*}$ & [0.424, 0.451] (4)$^{*}$ & [0.305, 0.361] (5)$^{*}$ & [0.402, 0.426] (5)$^{*}$ & [0.494, 0.519] (1) \\
+ & best-val & [0.520, 0.567] (0) & [0.557, 0.585] (1) & [0.391, 0.444] (4)$^{*}$ & [0.521, 0.548] (1) & [0.551, 0.577] (1) \\
+single-head & last & [0.470, 0.509] (1) & [0.464, 0.489] (2) & [0.349, 0.397] (5)$^{*}$ & [0.490, 0.513] (1) & [0.642, 0.663] (0) \\
+ & best-val & [0.503, 0.541] (1) & [0.556, 0.582] (0) & [0.386, 0.429] (3)$^{*}$ & [0.545, 0.571] (1) & [0.671, 0.693] (0) \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize $^{*}$ inverted under Rule A.}\\
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Conditions counted as an ISIC class, with the number of images (in brackets) in the Fitzpatrick17k subset used here and in SD-198. Conditions not listed count as outside the ISIC classes; for Fitzpatrick17k this includes $60$ images of epidermal nevus, naevus comedonicus and Kaposi sarcoma, which fit no class unambiguously. Labels are those released with each dataset. The two shares in Table~\ref{tab:data} are the totals below.}
+\label{tab:map}
+\begin{tabular}{lp{4.6cm}p{6.2cm}}
+\toprule
+class & Fitzpatrick17k & SD-198 \\
+\midrule
+MEL & melanoma (83) & Lentigo maligna melanoma (53), Malignant melanoma (60) \\
+NV & congenital nevus (2) & Blue nevus (60), Compound nevus (60), Congenital nevus (60), Dysplastic nevus (60), Halo nevus (52), Junction nevus (34), Nail nevus (14), Nevus incipiens (60), Nevus spilus (26) \\
+BCC & basal cell carcinoma (257) & Basal cell carcinoma (60) \\
+SCC & squamous cell carcinoma (212) & Bowen's disease (59), Keratoacanthoma (60) \\
+AK & actinic keratosis (24) & Actinic solar damage (60) \\
+BKL & -- & Seborrheic keratosis (60), Solar lentigo (12) \\
+DF & dermatofibroma (8) & Dermatofibroma (60) \\
+VASC & -- & Angioma (55), Pyogenic granuloma (60), Strawberry hemangioma (11) \\
+\midrule
+in scope & 586 of 3,887 & 1,036 of 6,584 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Five OOD scores at the last checkpoint, both configurations (all runs meet the gate). Each cell: seed-mean AUROC at $\lam=0$ / $\lam=2$, and below it the paired change with its $95\%$ $t$-interval over five seeds. All scores are computed on the same latent $z$ ($k$-NN: mean cosine distance to the 50 nearest training images; cosine: maximum cosine similarity to a class centroid; energy at temperature 1). No bootstrap was run for the four non-Mahalanobis scores, so the inversion rule is not applied to them.}
 \label{tab:detectors}
 \resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
 \toprule
 config & score & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
-s09 & Mahalanobis & 0.822 / 0.431 & 0.731 / 0.437 & 0.567 / 0.332 & 0.726 / 0.414 & 0.760 / 0.507 \\
+five-head & Mahalanobis & 0.822 / 0.431 & 0.731 / 0.437 & 0.567 / 0.332 & 0.726 / 0.414 & 0.760 / 0.507 \\
  & & {\scriptsize $-0.391$ $[-0.414, -0.369]$} & {\scriptsize $-0.294$ $[-0.335, -0.253]$} & {\scriptsize $-0.235$ $[-0.262, -0.208]$} & {\scriptsize $-0.312$ $[-0.348, -0.276]$} & {\scriptsize $-0.253$ $[-0.299, -0.207]$} \\
  & $k$-NN & 0.890 / 0.430 & 0.792 / 0.476 & 0.624 / 0.353 & 0.796 / 0.462 & 0.810 / 0.549 \\
  & & {\scriptsize $-0.460$ $[-0.480, -0.441]$} & {\scriptsize $-0.316$ $[-0.376, -0.257]$} & {\scriptsize $-0.272$ $[-0.313, -0.230]$} & {\scriptsize $-0.334$ $[-0.385, -0.283]$} & {\scriptsize $-0.261$ $[-0.303, -0.218]$} \\
@@ -221,7 +260,7 @@ s09 & Mahalanobis & 0.822 / 0.431 & 0.731 / 0.437 & 0.567 / 0.332 & 0.726 / 0.41
  & energy & 0.967 / 0.419 & 0.897 / 0.491 & 0.783 / 0.473 & 0.897 / 0.482 & 0.881 / 0.494 \\
  & & {\scriptsize $-0.548$ $[-0.560, -0.537]$} & {\scriptsize $-0.407$ $[-0.483, -0.330]$} & {\scriptsize $-0.309$ $[-0.360, -0.259]$} & {\scriptsize $-0.415$ $[-0.465, -0.364]$} & {\scriptsize $-0.388$ $[-0.517, -0.258]$} \\
 \midrule
-s07 & Mahalanobis & 0.819 / 0.490 & 0.784 / 0.477 & 0.571 / 0.372 & 0.778 / 0.501 & 0.811 / 0.652 \\
+single-head & Mahalanobis & 0.819 / 0.490 & 0.784 / 0.477 & 0.571 / 0.372 & 0.778 / 0.501 & 0.811 / 0.652 \\
  & & {\scriptsize $-0.330$ $[-0.407, -0.252]$} & {\scriptsize $-0.307$ $[-0.464, -0.151]$} & {\scriptsize $-0.199$ $[-0.261, -0.138]$} & {\scriptsize $-0.277$ $[-0.418, -0.136]$} & {\scriptsize $-0.159$ $[-0.284, -0.034]$} \\
  & $k$-NN & 0.912 / 0.635 & 0.865 / 0.648 & 0.688 / 0.449 & 0.870 / 0.672 & 0.889 / 0.775 \\
  & & {\scriptsize $-0.277$ $[-0.351, -0.203]$} & {\scriptsize $-0.217$ $[-0.356, -0.077]$} & {\scriptsize $-0.240$ $[-0.361, -0.119]$} & {\scriptsize $-0.198$ $[-0.334, -0.062]$} & {\scriptsize $-0.114$ $[-0.217, -0.011]$} \\
