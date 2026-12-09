@@ -4,7 +4,7 @@ D=os.path.dirname(os.path.abspath(__file__))
 rd=lambda p:open(os.path.join(D,p)).read()
 mt=rd('main_tables.tex'); parts=dict(re.findall(r'%(T\d)\n(.*?)(?=\n%T\d\n|\Z)',mt,re.S))
 at=rd('app_tables.tex'); blocks=at.split('\\begin{table}')[1:]; blocks=['\\begin{table}'+b for b in blocks]
-screen=[b for b in blocks if 'label{tab:screen}' in b]; pooled=[b for b in blocks if 'label{tab:pooled}' in b]; mapt=[b for b in blocks if 'label{tab:map}' in b]; r3=[b for b in blocks if any('label{'+k+'}' in b for k in ('tab:fail','tab:accept','tab:split'))]; per=[b for b in blocks if not any('label{'+k+'}' in b for k in ('tab:screen','tab:pooled','tab:map','tab:fail','tab:accept','tab:split'))]
+screen=[b for b in blocks if 'label{tab:screen}' in b]; pooled=[b for b in blocks if 'label{tab:pooled}' in b]; mapt=[b for b in blocks if 'label{tab:map}' in b]; r3=[b for b in blocks if any('label{'+k+'}' in b for k in ('tab:fail','tab:accept','tab:split','tab:variants'))]; per=[b for b in blocks if not any('label{'+k+'}' in b for k in ('tab:screen','tab:pooled','tab:map','tab:fail','tab:accept','tab:split','tab:variants'))]
 app=rd('src/appendix.tex').replace('%%APP_SCREEN','\n'.join(screen)).replace('%%APP_PERSEED','\n'.join(per)+'\n'+'\n'.join(pooled)).replace('%%APP_MAP','\n'.join(mapt)).replace('%%APP_R3','\n'.join(r3))
 body=rd('src/body.tex')
 body=body.replace('%%APPENDIX',app)

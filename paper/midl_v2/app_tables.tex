@@ -353,3 +353,40 @@ five-head, best-val & 0 & 3/5 & 0.829 (0) & 0.837 (0) & 0.829 (0) & 0.832 (0) \\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Scorer and feature-space variants at the last checkpoint (regularisation of the covariance $10^{-3}I$). The scorers are class-conditional and relative Mahalanobis distance~\cite{ren2021relative} on the 16-dimensional latent $z$ and on the 1536-dimensional pooled backbone features of EfficientNet-B3 (obtained by forwarding the saved checkpoints). The first scorer on $z$ is the primary monitor of the main text. For each configuration the columns give the AUROC (OOD set positive, ISIC test negative) at $\lam=0$ and $\lam=2$ (seed means) and $\Delta$, the paired change $\lam=2$ minus $\lam=0$ with its $t$-interval over the five seed differences. All 20 runs of the last checkpoint meet the accuracy gate. All 40 paired changes are negative with an upper limit below zero.}
+\label{tab:variants}
+\resizebox{\textwidth}{!}{\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{3}{c}{five-head} & \multicolumn{3}{c}{single-head} \\
+OOD set & scorer & $\lam=0$ & $\lam=2$ & $\Delta$ & $\lam=0$ & $\lam=2$ & $\Delta$ \\
+\midrule
+PAD held-out & $z$ (16-d), class-cond. & 0.822 & 0.431 & $-0.391$ [-0.414, -0.369] & 0.819 & 0.490 & $-0.330$ [-0.407, -0.252] \\
+ & $z$ (16-d), relative & 0.863 & 0.439 & $-0.424$ [-0.448, -0.400] & 0.879 & 0.567 & $-0.312$ [-0.404, -0.220] \\
+ & backbone (1536-d), class-cond. & 0.825 & 0.458 & $-0.368$ [-0.398, -0.337] & 0.795 & 0.507 & $-0.288$ [-0.347, -0.229] \\
+ & backbone (1536-d), relative & 0.876 & 0.465 & $-0.411$ [-0.432, -0.390] & 0.846 & 0.578 & $-0.268$ [-0.304, -0.232] \\
+\addlinespace
+Fitz17k & $z$ (16-d), class-cond. & 0.731 & 0.437 & $-0.294$ [-0.335, -0.253] & 0.784 & 0.477 & $-0.307$ [-0.464, -0.151] \\
+ & $z$ (16-d), relative & 0.758 & 0.477 & $-0.281$ [-0.325, -0.237] & 0.786 & 0.542 & $-0.245$ [-0.377, -0.112] \\
+ & backbone (1536-d), class-cond. & 0.852 & 0.541 & $-0.310$ [-0.384, -0.236] & 0.911 & 0.619 & $-0.292$ [-0.458, -0.127] \\
+ & backbone (1536-d), relative & 0.782 & 0.515 & $-0.266$ [-0.305, -0.228] & 0.775 & 0.564 & $-0.211$ [-0.306, -0.116] \\
+\addlinespace
+MED-NODE & $z$ (16-d), class-cond. & 0.567 & 0.332 & $-0.235$ [-0.262, -0.208] & 0.571 & 0.372 & $-0.199$ [-0.261, -0.138] \\
+ & $z$ (16-d), relative & 0.623 & 0.387 & $-0.236$ [-0.255, -0.217] & 0.636 & 0.384 & $-0.252$ [-0.345, -0.160] \\
+ & backbone (1536-d), class-cond. & 0.649 & 0.346 & $-0.303$ [-0.354, -0.252] & 0.661 & 0.384 & $-0.277$ [-0.380, -0.174] \\
+ & backbone (1536-d), relative & 0.640 & 0.399 & $-0.241$ [-0.272, -0.210] & 0.616 & 0.400 & $-0.216$ [-0.274, -0.158] \\
+\addlinespace
+SD-198 & $z$ (16-d), class-cond. & 0.726 & 0.414 & $-0.312$ [-0.348, -0.276] & 0.778 & 0.501 & $-0.277$ [-0.418, -0.136] \\
+ & $z$ (16-d), relative & 0.758 & 0.463 & $-0.295$ [-0.327, -0.263] & 0.791 & 0.550 & $-0.241$ [-0.365, -0.117] \\
+ & backbone (1536-d), class-cond. & 0.840 & 0.526 & $-0.314$ [-0.386, -0.241] & 0.903 & 0.652 & $-0.251$ [-0.394, -0.107] \\
+ & backbone (1536-d), relative & 0.775 & 0.499 & $-0.276$ [-0.308, -0.244] & 0.785 & 0.566 & $-0.219$ [-0.313, -0.125] \\
+\addlinespace
+SCIN & $z$ (16-d), class-cond. & 0.760 & 0.507 & $-0.253$ [-0.299, -0.207] & 0.811 & 0.652 & $-0.159$ [-0.284, -0.034] \\
+ & $z$ (16-d), relative & 0.774 & 0.539 & $-0.235$ [-0.284, -0.185] & 0.808 & 0.672 & $-0.136$ [-0.242, -0.029] \\
+ & backbone (1536-d), class-cond. & 0.907 & 0.658 & $-0.248$ [-0.293, -0.203] & 0.938 & 0.806 & $-0.132$ [-0.236, -0.028] \\
+ & backbone (1536-d), relative & 0.781 & 0.566 & $-0.216$ [-0.251, -0.180] & 0.808 & 0.683 & $-0.125$ [-0.224, -0.026] \\
+\bottomrule
+\end{tabular}}
+\end{table}

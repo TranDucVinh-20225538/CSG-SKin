@@ -2,23 +2,20 @@
 \maketitle
 
 \begin{abstract}
-Domain-adversarial neural networks (DANN) remove site and device information from medical image
-classifiers, and a classifier is often paired with an out-of-distribution (OOD) monitor that reads
+Domain-adversarial neural networks (DANN) remove site and device information from medical-image
+classifiers, which are often paired with an out-of-distribution (OOD) monitor on
 the same features. We align ISIC~2019 dermoscopy to PAD-UFES-20 smartphone photographs with two
 EfficientNet-B3 configurations (five seeds per arm) and test a Mahalanobis monitor on held-out
 PAD-UFES-20 patients and four external datasets. At the last checkpoint adaptation lowers the AUROC on
-all five sets in both configurations (paired change on held-out PAD-UFES-20 $-0.39$ and $-0.33$), including images outside the ISIC classes. On SCIN,
-which holds almost no ISIC classes, the five-head AUROC falls from $0.760$ to $0.507$. The
-change in source balanced accuracy is small but not well determined (lower limits $-0.034$ and $-0.044$). % ledger-ok:FD-id_bal
-Part of the drop on PAD-UFES-20 is intended, but zero-shot accuracy there did not improve
-($0.313$ without, $0.300$ with adaptation, five-head). The harm is on the
-classifier side: calibration error on smartphone images rises from $0.236$ to $0.718$ (five-head) and $0.212$ to $0.556$
-(single-head), and confident melanoma-to-nevus errors on two unseen datasets rise from $8.0\%$ to $47.2\%$ and $14.2\%$ to
-$63.7\%$ (five-head) and from $5.8\%$ to $22.7\%$ and $8.0\%$ to $31.9\%$ (single-head). The monitor accepts almost
-all melanomas both before and after adaptation, so it does not flag these errors. As a filter for the classifier's
-mistakes on held-out PAD-UFES-20 the score is already weak before adaptation (AUROC $0.54$ and $0.57$ for detecting a wrong
-prediction) and gets worse (AURC $+0.12$ and $+0.20$). The AUROC falls below chance on held-out PAD-UFES-20 in the five-head
-configuration only ($0.431$; $0.490$ in the other). Monitors that share features with a domain-adapted classifier should be
+all five sets in both configurations (held-out PAD-UFES-20: $-0.39$ and $-0.33$), including images outside the ISIC classes. On SCIN,
+which holds almost no ISIC classes, the five-head AUROC falls from $0.760$ to $0.507$. The paired change in source
+balanced accuracy is small but not well determined. % ledger-ok:FD-id_bal
+Part of the PAD-UFES-20 drop is intended, but adaptation gave no zero-shot accuracy gain there
+($0.313$ without, $0.300$ with, five-head). The harm is on the
+classifier side: the calibration error on smartphone images rises from $0.236$ to $0.718$ (five-head) and from $0.212$ to $0.556$ (single-head), and confident
+melanoma-to-nevus errors on two unseen datasets rise from $8.0\%$ to $47.2\%$ and $14.2\%$ to $63.7\%$ (five-head), and from $5.8\%$ to $22.7\%$ and
+$8.0\%$ to $31.9\%$ (single-head). The monitor accepts almost all melanomas before and after adaptation. As a filter for wrong classifier predictions
+on held-out PAD-UFES-20 the score is already weak before adaptation (AUROC $0.54$ and $0.57$) and gets worse (AURC $+0.12$ and $+0.20$). Monitors that share features with a domain-adapted classifier should be
 re-tested after adaptation.
 \end{abstract}
 
@@ -305,6 +302,8 @@ excludes zero, and on PAD held-out alone all five scores end between $0.407$ and
 $0.431$. In the single-head configuration the other scores also drop on every set, and every paired interval excludes zero
 except cosine similarity on SCIN ($[-0.190, 0.005]$), but they stay further from chance than
 Mahalanobis: on PAD held-out they end between $0.635$ and $0.781$.
+The drop is also present for the relative Mahalanobis score~\cite{ren2021relative} and for Mahalanobis distance on the 1536-dimensional backbone features: at the last checkpoint all 40 paired
+changes (two configurations, two feature spaces, two scores, five sets) are negative with intervals that exclude zero, from $-0.424$ to $-0.125$ (Appendix Table~\ref{tab:variants}).
 
 Part of this drop is the intended effect of alignment on PAD held-out and MED-NODE, which hold the
 same lesion classes. Fitzpatrick17k and SD-198 are mostly outside the ISIC classes and SCIN almost
@@ -440,9 +439,7 @@ distort the features~\cite{zhao2019invariant,tachet2020domain}; our attempts to 
 not reach matched conditions (Appendix~\ref{app:earlier}). Adversarial training can also shrink the
 feature spectrum~\cite{chen2019bsp}, which would affect a covariance-based score. The five-head configuration, whose adversary
 acts from the first step, shows more inversion than the single-head one, but two configurations cannot separate the
-adversary design from its schedule. A monitor that also models the target domain, one on the
-1536-dimensional backbone features, or a relative Mahalanobis score~\cite{ren2021relative} may behave
-differently. We do not know whether the inversion on MED-NODE, which holds only melanomas and nevi, is
+adversary design from its schedule. A monitor that also models the target domain may behave differently, but the relative Mahalanobis score~\cite{ren2021relative} and Mahalanobis distance on the 1536-dimensional backbone features drop like the primary score (Appendix Table~\ref{tab:variants}). We do not know whether the inversion on MED-NODE, which holds only melanomas and nevi, is
 related to its class content, its image source or its small size. Planned experiments that were not run are listed in
 Appendix~\ref{app:notrun}.
 
@@ -485,7 +482,7 @@ on one labelled target set where the classifier is wrong on about three quarters
 single-head configuration. Further single-head experiments (Appendix~\ref{app:notrun}) were planned but not run.
 \item \textbf{Intervals and scores.} Seed intervals are based on five seeds. MED-NODE and SD-198 are resampled
 by image, so their pooled intervals may be too narrow, and MED-NODE has 170 images. The single-head melanoma rates have no bootstrap interval.
-The four other OOD scores were read at the last checkpoint only, without bootstrap intervals.
+The four other OOD scores on $z$ were read at the last checkpoint only, without bootstrap intervals.
 \item \textbf{Labels.} We use the labels released with each dataset; the melanoma analysis depends on
 the label quality of Fitzpatrick17k and SD-198, which we did not verify.
 \end{itemize}

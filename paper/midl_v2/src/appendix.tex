@@ -34,13 +34,17 @@ the ambiguous conditions that are left out of both subsets.
 %%APP_MAP
 
 \FloatBarrier
-\section{Failure detection, acceptance and label-space split}\label{app:r3}
+\section{Failure detection, acceptance, label-space split and scorer variants}\label{app:r3}
 
 These measurements were computed from the saved checkpoints (the last checkpoint of both configurations, and the best-val checkpoint of the five-head configuration). To check the
 procedure, nine values that had already been reported (AUROC, melanoma rates) were recomputed from the saved models first and agreed to within $0.0005$.
 Table~\ref{tab:fail} gives the failure-detection results on PAD held-out, Table~\ref{tab:accept} the share of each set that the monitor accepts at the threshold
-that keeps $95\%$ of ISIC validation images, and Table~\ref{tab:split} the AUROC on the subsets of Fitzpatrick17k and SD-198. Gate columns count the runs of each arm that meet the
+that keeps $95\%$ of ISIC validation images, Table~\ref{tab:split} the AUROC on the subsets of Fitzpatrick17k and SD-198, and Table~\ref{tab:variants} the AUROC of the class-conditional and relative Mahalanobis scores on $z$ and on
+the 1536-dimensional backbone features. Gate columns in the tables of this section count the runs of each arm that meet the
 accuracy gate. At the best-val checkpoint only three and two runs meet the gate, and the paired change in the confident-error share has an interval that includes zero.
+For the variants (Table~\ref{tab:variants}), at the last checkpoint all 40 paired changes (two configurations, two feature spaces, two scores, five sets) are negative and every interval excludes
+zero; with a regularisation of $10^{-2}I$ or $10^{-1}I$ instead of $10^{-3}I$ the same holds.
+At the five-head best-val checkpoint (3 and 2 of 5 runs meet the gate; no single-head best-val variants were computed) all 20 paired changes are negative, but in 4 of them the interval includes zero. These four are the relative score on $z$ for Fitzpatrick17k, PAD held-out, SD-198 and SCIN; the same four also have intervals that include zero at the other two regularisations.
 
 %%APP_R3
 
