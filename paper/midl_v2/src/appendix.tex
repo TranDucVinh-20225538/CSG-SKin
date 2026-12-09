@@ -1,0 +1,97 @@
+\section{Configuration screen}\label{app:screen}
+
+The screen varied the latent size ($K\in\{16,64\}$), the classifier recipe (``current'': classifier
+learning rate $\times0.2$, no class weights; ``p8'': classifier learning rate $\times1$,
+class-weighted cross-entropy), the adversary (a bank of five heads, or one linear head) and the
+reversal schedule. Ten of the sixteen combinations were run at $\lam=2$ with seed 42. The screen
+computed only the held-out domain probe V1 and source balanced accuracy; no OOD score was computed.
+All screened configurations met the accuracy gate and the probe criterion fixed beforehand
+($\mathrm{V1}\le0.60$). The two configurations with the lowest V1 were s09 and s07
+(Table~\ref{tab:screen}).
+
+%%APP_SCREEN
+
+\FloatBarrier
+\section{Per-seed results}\label{app:perseed}
+
+Tables~\ref{tab:s09last}--\ref{tab:s07epoch} list every run used in the main text. Gate: ID balanced
+accuracy $\ge0.528$. Table~\ref{tab:clinseed} gives the s09 calibration and melanoma measurements per
+run and Table~\ref{tab:skintype} the melanoma errors on Fitzpatrick17k by skin type.
+
+%%APP_PERSEED
+
+\FloatBarrier
+\section{Earlier iterations, below the accuracy gate}\label{app:earlier}
+
+The results in this appendix come from models in which no run meets the accuracy gate of
+Section~\ref{sec:model}. We report them because earlier versions of this work relied on them; they
+are not used for any claim in the main text.
+
+\paragraph{Dual-encoder model.} A lesion encoder and a context encoder (both EfficientNet-B3), a
+16-dimensional lesion latent read by the classifier and the adversary, a 64-dimensional context latent
+trained to predict the domain, and an orthogonality penalty between the two latents. Five seeds at
+$\lam\in\{0,2\}$, last checkpoint. Source balanced accuracy is $0.481$ at $\lam=0$ and $0.472$ at
+$\lam=2$; the best single run reaches $0.4885$, so $0/10$ runs meet the gate. At $\lam=2$, the seed mean
+Mahalanobis AUROC is $0.3805$ on \texttt{\detokenize{pad_heldout}} ($t$-interval $[0.3521, 0.4090]$),
+$0.4049$ on Fitzpatrick17k, $0.2882$ on MED-NODE and $0.3755$ on SD-198, against $0.8248$ on
+\texttt{\detokenize{pad_heldout}} at $\lam=0$. The paired change in source balanced accuracy is
+$-0.0091$ ($t$-interval $[-0.0348, 0.0166]$). Melanomas predicted as nevus with confidence above
+$0.9$ rise from $12.5\%$ to $51.1\%$ (Fitzpatrick17k) and from $12.9\%$ to $81.4\%$ (SD-198). At the
+best-val checkpoint the $\lam=2$ AUROC on \texttt{\detokenize{pad_heldout}} is $0.4026$. Earlier
+versions printed the interval on \texttt{\detokenize{pad_heldout}} as $[0.358, 0.404]$; this is the
+mean $\pm$ one standard deviation, not a confidence interval. Refitting a linear head on the frozen
+lesion latent reached at most $0.5127$ balanced accuracy, still below the gate.
+
+\paragraph{Class mix seen by the adversary.} In the dual-encoder model we resampled the ISIC images
+fed to the adversary towards the PAD-UFES-20 class mix and ran regressions of AUROC on the amount of
+class-mix difference. The sign of the regression coefficient on \texttt{\detokenize{pad_heldout}}
+depends on the specification ($+0.0342$ with 79 runs; $-0.0703$, $-0.1634$ and $-0.1184$ in narrower
+pools), and the run-to-run variation between retrains of the same recipe ($0.065$ and $0.050$ on
+Fitzpatrick17k and SD-198) is larger than the effect of the six-class control. A matched design that
+held the within-class domain probe fixed (within $\pm0.02$) while changing the class mix did not reach
+the target band (closest gap $0.0450$), so no comparison of AUROC at matched probe values was possible.
+We therefore make no claim about the role of the class mix.
+
+\paragraph{Second domain pair.} A dual-encoder model aligned ISIC to MILK10k (source balanced
+accuracy $0.4941$) was inverted under Rule A on two of five external sets (Fitzpatrick17k $0.3789$,
+SD-198 $0.4615$).
+
+\paragraph{Image-level split.} On the standard image-level ISIC split, where $60.8\%$ of test images
+share a lesion with a training image, source accuracy is much higher and OOD results differ; we do not
+use that split~\cite{leakagepaper}.
+
+\FloatBarrier
+\section{Measurement details}\label{app:measure}
+
+\paragraph{Bootstrap.} 2{,}000 draws per cell. ISIC test is resampled by lesion,
+\texttt{\detokenize{pad_heldout}} by patient, Fitzpatrick17k by near-duplicate cluster and SCIN by
+case; MED-NODE and SD-198 by image. The pooled interval resamples all five seeds' scores jointly; the
+per-seed intervals use the same scheme on one seed. Rule A: pooled interval below $0.5$ and at least
+three seed intervals below $0.5$. When the pooled interval is below $0.5$ but fewer than three seed
+intervals are, or when the mean is below $0.5$ but the pooled interval contains it, we do not call
+the cell inverted.
+
+\paragraph{Paired changes.} For each seed, the $\lam=2$ value minus the $\lam=0$ value with the same
+seed; mean and $t$-interval with four degrees of freedom. For s07 at best-val and at epochs 9, 19
+and 29 these were computed from the saved per-seed values.
+
+\paragraph{Domain probes.} Logistic regression on frozen $z$, ISIC test versus
+\texttt{\detokenize{pad_heldout}}, with patient- and lesion-grouped cross-validation, three probe
+seeds, balanced accuracy. The class-balanced probe reweights both domains to a common class mix; the
+within-class probe is trained and scored separately per class and averaged.
+
+\paragraph{Melanoma errors.} The pooled rate counts all melanomas over five seeds; the image-bootstrap
+interval resamples melanoma images, and the seed range is the minimum and maximum of the five per-run
+rates.
+
+\paragraph{Checkpoints.} Best-val is the epoch with the highest validation accuracy (eight classes,
+plain accuracy). For s07 $\lam=0$, the stored last checkpoints of four seeds record epochs other than
+39 (Table~\ref{tab:s07last}); the cause was not established.
+
+\FloatBarrier
+\section{Experiments not run}\label{app:notrun}
+
+The work order that trained s07 also planned (A) an ISIC to MILK10k pair with s07, (B) a comparison of
+two class mixes for the adversary with a three-stream design, and (D) s09 at $\lam=0.5$. None of
+these was run before submission. ECE, zero-shot transfer and melanoma errors were not computed for
+s07. No experiment varied the backbone in the single-encoder configurations.
