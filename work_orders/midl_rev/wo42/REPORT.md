@@ -161,7 +161,146 @@ Paired λ2−λ0 (seed t-interval):
 | single_head | last | 2 | wo42_recomputed | 0.5855 | 0.5564 | nan | 0.2265 | 0.3186 | 0.9777 |
 
 ## Mục 2 — backbone 1536 / relative Mahalanobis
-- match / mismatch / not run: **not run** (optional; after partial push).
+- match / mismatch / not run: **match** (forward job `89982`, score job `89983`; GPU-h≈1.30; score CPU-h≈1.50).
+- Feature space: `z16` (saved) and `backbone1536` (forwarded, pooled EffB3 before Linear→16).
+- Scores: class-cond Maha and relative Maha; `reg_eps` ∈ {1e-3, 1e-2, 1e-1}. Rule A bootstrap on eps=1e-3 (pooled CI in t_lo/t_hi columns for those rows).
+- Files: `maha_variants.csv`, `maha_variants_summary.csv`; feats `~/midl_rev/wo42/feat1536/` (not committed).
 
+| config | ckpt | lam | space | score | eps | dataset | mean | CI/t_lo–t_hi | k | rule |
+|---|---|---:|---|---|---:|---|---:|---|---:|---|
+| five_head | bestval | 0 | backbone1536 | maha_classcond | 0.001 | fitzpatrick17k | 0.9445 | [0.9389, 0.9499] | 0/5 | above |
+| five_head | bestval | 0 | backbone1536 | maha_classcond | 0.001 | mednode | 0.7876 | [0.7651, 0.8105] | 0/5 | above |
+| five_head | bestval | 0 | backbone1536 | maha_classcond | 0.001 | pad_heldout | 0.8416 | [0.8281, 0.8546] | 0/5 | above |
+| five_head | bestval | 0 | backbone1536 | maha_classcond | 0.001 | scin | 0.9730 | [0.9699, 0.9760] | 0/5 | above |
+| five_head | bestval | 0 | backbone1536 | maha_classcond | 0.001 | sd198 | 0.9354 | [0.9295, 0.9411] | 0/5 | above |
+| five_head | bestval | 0 | backbone1536 | relative_maha | 0.001 | fitzpatrick17k | 0.7966 | [0.7879, 0.8056] | 0/5 | above |
+| five_head | bestval | 0 | backbone1536 | relative_maha | 0.001 | mednode | 0.6620 | [0.6346, 0.6896] | 0/5 | above |
+| five_head | bestval | 0 | backbone1536 | relative_maha | 0.001 | pad_heldout | 0.8140 | [0.8023, 0.8260] | 0/5 | above |
+| five_head | bestval | 0 | backbone1536 | relative_maha | 0.001 | scin | 0.8300 | [0.8219, 0.8382] | 0/5 | above |
+| five_head | bestval | 0 | backbone1536 | relative_maha | 0.001 | sd198 | 0.8077 | [0.7997, 0.8158] | 0/5 | above |
+| five_head | bestval | 0 | z16 | maha_classcond | 0.001 | fitzpatrick17k | 0.8355 | [0.8254, 0.8454] | 0/5 | above |
+| five_head | bestval | 0 | z16 | maha_classcond | 0.001 | mednode | 0.6583 | [0.6340, 0.6837] | 0/5 | above |
+| five_head | bestval | 0 | z16 | maha_classcond | 0.001 | pad_heldout | 0.8506 | [0.8390, 0.8618] | 0/5 | above |
+| five_head | bestval | 0 | z16 | maha_classcond | 0.001 | scin | 0.8631 | [0.8543, 0.8714] | 0/5 | above |
+| five_head | bestval | 0 | z16 | maha_classcond | 0.001 | sd198 | 0.8321 | [0.8224, 0.8418] | 0/5 | above |
+| five_head | bestval | 0 | z16 | relative_maha | 0.001 | fitzpatrick17k | 0.7685 | [0.7601, 0.7770] | 0/5 | above |
+| five_head | bestval | 0 | z16 | relative_maha | 0.001 | mednode | 0.6662 | [0.6382, 0.6930] | 0/5 | above |
+| five_head | bestval | 0 | z16 | relative_maha | 0.001 | pad_heldout | 0.7552 | [0.7455, 0.7653] | 1/5 | above |
+| five_head | bestval | 0 | z16 | relative_maha | 0.001 | scin | 0.8141 | [0.8069, 0.8211] | 0/5 | above |
+| five_head | bestval | 0 | z16 | relative_maha | 0.001 | sd198 | 0.7634 | [0.7561, 0.7704] | 0/5 | above |
+| five_head | bestval | 2 | backbone1536 | maha_classcond | 0.001 | fitzpatrick17k | 0.6773 | [0.6637, 0.6906] | 1/5 | above |
+| five_head | bestval | 2 | backbone1536 | maha_classcond | 0.001 | mednode | 0.4566 | [0.4288, 0.4865] | 2/5 | B |
+| five_head | bestval | 2 | backbone1536 | maha_classcond | 0.001 | pad_heldout | 0.5681 | [0.5409, 0.5946] | 1/5 | above |
+| five_head | bestval | 2 | backbone1536 | maha_classcond | 0.001 | scin | 0.7187 | [0.7068, 0.7309] | 0/5 | above |
+| five_head | bestval | 2 | backbone1536 | maha_classcond | 0.001 | sd198 | 0.6450 | [0.6317, 0.6581] | 1/5 | above |
+| five_head | bestval | 2 | backbone1536 | relative_maha | 0.001 | fitzpatrick17k | 0.6236 | [0.6112, 0.6359] | 0/5 | above |
+| five_head | bestval | 2 | backbone1536 | relative_maha | 0.001 | mednode | 0.4576 | [0.4286, 0.4860] | 2/5 | B |
+| five_head | bestval | 2 | backbone1536 | relative_maha | 0.001 | pad_heldout | 0.5634 | [0.5441, 0.5814] | 0/5 | above |
+| five_head | bestval | 2 | backbone1536 | relative_maha | 0.001 | scin | 0.6510 | [0.6398, 0.6632] | 0/5 | above |
+| five_head | bestval | 2 | backbone1536 | relative_maha | 0.001 | sd198 | 0.6104 | [0.5990, 0.6224] | 0/5 | above |
+| five_head | bestval | 2 | z16 | maha_classcond | 0.001 | fitzpatrick17k | 0.5707 | [0.5566, 0.5846] | 1/5 | above |
+| five_head | bestval | 2 | z16 | maha_classcond | 0.001 | mednode | 0.4163 | [0.3907, 0.4440] | 4/5 | A |
+| five_head | bestval | 2 | z16 | maha_classcond | 0.001 | pad_heldout | 0.5439 | [0.5204, 0.5672] | 0/5 | above |
+| five_head | bestval | 2 | z16 | maha_classcond | 0.001 | scin | 0.5635 | [0.5509, 0.5767] | 1/5 | above |
+| five_head | bestval | 2 | z16 | maha_classcond | 0.001 | sd198 | 0.5340 | [0.5205, 0.5478] | 1/5 | above |
+| five_head | bestval | 2 | z16 | relative_maha | 0.001 | fitzpatrick17k | 0.6113 | [0.5994, 0.6232] | 0/5 | above |
+| five_head | bestval | 2 | z16 | relative_maha | 0.001 | mednode | 0.4804 | [0.4512, 0.5092] | 2/5 | C |
+| five_head | bestval | 2 | z16 | relative_maha | 0.001 | pad_heldout | 0.5475 | [0.5292, 0.5650] | 0/5 | above |
+| five_head | bestval | 2 | z16 | relative_maha | 0.001 | scin | 0.6257 | [0.6146, 0.6378] | 0/5 | above |
+| five_head | bestval | 2 | z16 | relative_maha | 0.001 | sd198 | 0.6088 | [0.5977, 0.6203] | 0/5 | above |
+| five_head | last | 0 | backbone1536 | maha_classcond | 0.001 | fitzpatrick17k | 0.8519 | [0.8412, 0.8628] | 0/5 | above |
+| five_head | last | 0 | backbone1536 | maha_classcond | 0.001 | mednode | 0.6494 | [0.6216, 0.6770] | 0/5 | above |
+| five_head | last | 0 | backbone1536 | maha_classcond | 0.001 | pad_heldout | 0.8253 | [0.8106, 0.8397] | 0/5 | above |
+| five_head | last | 0 | backbone1536 | maha_classcond | 0.001 | scin | 0.9065 | [0.8989, 0.9145] | 0/5 | above |
+| five_head | last | 0 | backbone1536 | maha_classcond | 0.001 | sd198 | 0.8398 | [0.8287, 0.8510] | 0/5 | above |
+| five_head | last | 0 | backbone1536 | relative_maha | 0.001 | fitzpatrick17k | 0.7819 | [0.7697, 0.7939] | 0/5 | above |
+| five_head | last | 0 | backbone1536 | relative_maha | 0.001 | mednode | 0.6397 | [0.6089, 0.6706] | 0/5 | above |
+| five_head | last | 0 | backbone1536 | relative_maha | 0.001 | pad_heldout | 0.8759 | [0.8633, 0.8875] | 0/5 | above |
+| five_head | last | 0 | backbone1536 | relative_maha | 0.001 | scin | 0.7815 | [0.7690, 0.7939] | 0/5 | above |
+| five_head | last | 0 | backbone1536 | relative_maha | 0.001 | sd198 | 0.7754 | [0.7630, 0.7878] | 0/5 | above |
+| five_head | last | 0 | z16 | maha_classcond | 0.001 | fitzpatrick17k | 0.7311 | [0.7177, 0.7443] | 0/5 | above |
+| five_head | last | 0 | z16 | maha_classcond | 0.001 | mednode | 0.5675 | [0.5384, 0.5980] | 0/5 | above |
+| five_head | last | 0 | z16 | maha_classcond | 0.001 | pad_heldout | 0.8223 | [0.8073, 0.8367] | 0/5 | above |
+| five_head | last | 0 | z16 | maha_classcond | 0.001 | scin | 0.7598 | [0.7468, 0.7729] | 0/5 | above |
+| five_head | last | 0 | z16 | maha_classcond | 0.001 | sd198 | 0.7260 | [0.7127, 0.7394] | 0/5 | above |
+| five_head | last | 0 | z16 | relative_maha | 0.001 | fitzpatrick17k | 0.7578 | [0.7458, 0.7700] | 0/5 | above |
+| five_head | last | 0 | z16 | relative_maha | 0.001 | mednode | 0.6230 | [0.5937, 0.6525] | 0/5 | above |
+| five_head | last | 0 | z16 | relative_maha | 0.001 | pad_heldout | 0.8630 | [0.8503, 0.8746] | 0/5 | above |
+| five_head | last | 0 | z16 | relative_maha | 0.001 | scin | 0.7736 | [0.7621, 0.7853] | 0/5 | above |
+| five_head | last | 0 | z16 | relative_maha | 0.001 | sd198 | 0.7578 | [0.7457, 0.7699] | 0/5 | above |
+| five_head | last | 2 | backbone1536 | maha_classcond | 0.001 | fitzpatrick17k | 0.5415 | [0.5269, 0.5567] | 1/5 | above |
+| five_head | last | 2 | backbone1536 | maha_classcond | 0.001 | mednode | 0.3464 | [0.3196, 0.3750] | 5/5 | A |
+| five_head | last | 2 | backbone1536 | maha_classcond | 0.001 | pad_heldout | 0.4577 | [0.4308, 0.4837] | 4/5 | A |
+| five_head | last | 2 | backbone1536 | maha_classcond | 0.001 | scin | 0.6582 | [0.6455, 0.6708] | 0/5 | above |
+| five_head | last | 2 | backbone1536 | maha_classcond | 0.001 | sd198 | 0.5260 | [0.5126, 0.5397] | 0/5 | above |
+| five_head | last | 2 | backbone1536 | relative_maha | 0.001 | fitzpatrick17k | 0.5155 | [0.5009, 0.5298] | 1/5 | above |
+| five_head | last | 2 | backbone1536 | relative_maha | 0.001 | mednode | 0.3986 | [0.3702, 0.4268] | 5/5 | A |
+| five_head | last | 2 | backbone1536 | relative_maha | 0.001 | pad_heldout | 0.4648 | [0.4432, 0.4844] | 5/5 | A |
+| five_head | last | 2 | backbone1536 | relative_maha | 0.001 | scin | 0.5658 | [0.5518, 0.5801] | 0/5 | above |
+| five_head | last | 2 | backbone1536 | relative_maha | 0.001 | sd198 | 0.4992 | [0.4849, 0.5136] | 2/5 | C |
+| five_head | last | 2 | z16 | maha_classcond | 0.001 | fitzpatrick17k | 0.4372 | [0.4236, 0.4506] | 4/5 | A |
+| five_head | last | 2 | z16 | maha_classcond | 0.001 | mednode | 0.3323 | [0.3046, 0.3612] | 5/5 | A |
+| five_head | last | 2 | z16 | maha_classcond | 0.001 | pad_heldout | 0.4309 | [0.4067, 0.4544] | 5/5 | A |
+| five_head | last | 2 | z16 | maha_classcond | 0.001 | scin | 0.5070 | [0.4942, 0.5194] | 1/5 | C |
+| five_head | last | 2 | z16 | maha_classcond | 0.001 | sd198 | 0.4140 | [0.4021, 0.4264] | 5/5 | A |
+| five_head | last | 2 | z16 | relative_maha | 0.001 | fitzpatrick17k | 0.4773 | [0.4635, 0.4912] | 3/5 | A |
+| five_head | last | 2 | z16 | relative_maha | 0.001 | mednode | 0.3874 | [0.3591, 0.4165] | 5/5 | A |
+| five_head | last | 2 | z16 | relative_maha | 0.001 | pad_heldout | 0.4388 | [0.4172, 0.4583] | 5/5 | A |
+| five_head | last | 2 | z16 | relative_maha | 0.001 | scin | 0.5390 | [0.5257, 0.5524] | 0/5 | above |
+| five_head | last | 2 | z16 | relative_maha | 0.001 | sd198 | 0.4626 | [0.4496, 0.4762] | 4/5 | A |
+| single_head | last | 0 | backbone1536 | maha_classcond | 0.001 | fitzpatrick17k | 0.9111 | [0.9026, 0.9192] | 0/5 | above |
+| single_head | last | 0 | backbone1536 | maha_classcond | 0.001 | mednode | 0.6609 | [0.6316, 0.6894] | 0/5 | above |
+| single_head | last | 0 | backbone1536 | maha_classcond | 0.001 | pad_heldout | 0.7948 | [0.7786, 0.8103] | 0/5 | above |
+| single_head | last | 0 | backbone1536 | maha_classcond | 0.001 | scin | 0.9382 | [0.9316, 0.9446] | 0/5 | above |
+| single_head | last | 0 | backbone1536 | maha_classcond | 0.001 | sd198 | 0.9026 | [0.8943, 0.9109] | 0/5 | above |
+| single_head | last | 0 | backbone1536 | relative_maha | 0.001 | fitzpatrick17k | 0.7746 | [0.7626, 0.7861] | 0/5 | above |
+| single_head | last | 0 | backbone1536 | relative_maha | 0.001 | mednode | 0.6161 | [0.5872, 0.6450] | 0/5 | above |
+| single_head | last | 0 | backbone1536 | relative_maha | 0.001 | pad_heldout | 0.8461 | [0.8323, 0.8593] | 0/5 | above |
+| single_head | last | 0 | backbone1536 | relative_maha | 0.001 | scin | 0.8077 | [0.7965, 0.8187] | 0/5 | above |
+| single_head | last | 0 | backbone1536 | relative_maha | 0.001 | sd198 | 0.7850 | [0.7732, 0.7966] | 0/5 | above |
+| single_head | last | 0 | z16 | maha_classcond | 0.001 | fitzpatrick17k | 0.7840 | [0.7722, 0.7959] | 0/5 | above |
+| single_head | last | 0 | z16 | maha_classcond | 0.001 | mednode | 0.5708 | [0.5423, 0.5986] | 0/5 | above |
+| single_head | last | 0 | z16 | maha_classcond | 0.001 | pad_heldout | 0.8192 | [0.8040, 0.8339] | 0/5 | above |
+| single_head | last | 0 | z16 | maha_classcond | 0.001 | scin | 0.8115 | [0.8009, 0.8222] | 0/5 | above |
+| single_head | last | 0 | z16 | maha_classcond | 0.001 | sd198 | 0.7779 | [0.7664, 0.7895] | 0/5 | above |
+| single_head | last | 0 | z16 | relative_maha | 0.001 | fitzpatrick17k | 0.7863 | [0.7760, 0.7962] | 0/5 | above |
+| single_head | last | 0 | z16 | relative_maha | 0.001 | mednode | 0.6362 | [0.6065, 0.6662] | 0/5 | above |
+| single_head | last | 0 | z16 | relative_maha | 0.001 | pad_heldout | 0.8794 | [0.8673, 0.8907] | 0/5 | above |
+| single_head | last | 0 | z16 | relative_maha | 0.001 | scin | 0.8075 | [0.7981, 0.8172] | 0/5 | above |
+| single_head | last | 0 | z16 | relative_maha | 0.001 | sd198 | 0.7913 | [0.7812, 0.8013] | 0/5 | above |
+| single_head | last | 2 | backbone1536 | maha_classcond | 0.001 | fitzpatrick17k | 0.6188 | [0.6055, 0.6316] | 1/5 | above |
+| single_head | last | 2 | backbone1536 | maha_classcond | 0.001 | mednode | 0.3838 | [0.3577, 0.4125] | 4/5 | A |
+| single_head | last | 2 | backbone1536 | maha_classcond | 0.001 | pad_heldout | 0.5070 | [0.4848, 0.5293] | 1/5 | C |
+| single_head | last | 2 | backbone1536 | maha_classcond | 0.001 | scin | 0.8062 | [0.7976, 0.8146] | 0/5 | above |
+| single_head | last | 2 | backbone1536 | maha_classcond | 0.001 | sd198 | 0.6518 | [0.6405, 0.6628] | 1/5 | above |
+| single_head | last | 2 | backbone1536 | relative_maha | 0.001 | fitzpatrick17k | 0.5636 | [0.5486, 0.5787] | 1/5 | above |
+| single_head | last | 2 | backbone1536 | relative_maha | 0.001 | mednode | 0.4003 | [0.3758, 0.4264] | 5/5 | A |
+| single_head | last | 2 | backbone1536 | relative_maha | 0.001 | pad_heldout | 0.5784 | [0.5558, 0.6003] | 0/5 | above |
+| single_head | last | 2 | backbone1536 | relative_maha | 0.001 | scin | 0.6825 | [0.6692, 0.6956] | 0/5 | above |
+| single_head | last | 2 | backbone1536 | relative_maha | 0.001 | sd198 | 0.5661 | [0.5517, 0.5808] | 1/5 | above |
+| single_head | last | 2 | z16 | maha_classcond | 0.001 | fitzpatrick17k | 0.4769 | [0.4641, 0.4894] | 2/5 | B |
+| single_head | last | 2 | z16 | maha_classcond | 0.001 | mednode | 0.3715 | [0.3493, 0.3969] | 5/5 | A |
+| single_head | last | 2 | z16 | maha_classcond | 0.001 | pad_heldout | 0.4896 | [0.4696, 0.5089] | 1/5 | C |
+| single_head | last | 2 | z16 | maha_classcond | 0.001 | scin | 0.6525 | [0.6416, 0.6633] | 0/5 | above |
+| single_head | last | 2 | z16 | maha_classcond | 0.001 | sd198 | 0.5010 | [0.4898, 0.5129] | 1/5 | C |
+| single_head | last | 2 | z16 | relative_maha | 0.001 | fitzpatrick17k | 0.5417 | [0.5274, 0.5561] | 1/5 | above |
+| single_head | last | 2 | z16 | relative_maha | 0.001 | mednode | 0.3838 | [0.3600, 0.4092] | 5/5 | A |
+| single_head | last | 2 | z16 | relative_maha | 0.001 | pad_heldout | 0.5675 | [0.5455, 0.5875] | 0/5 | above |
+| single_head | last | 2 | z16 | relative_maha | 0.001 | scin | 0.6720 | [0.6593, 0.6842] | 0/5 | above |
+| single_head | last | 2 | z16 | relative_maha | 0.001 | sd198 | 0.5501 | [0.5366, 0.5641] | 1/5 | above |
+
+Paired λ2−λ0 (eps=1e-3, seed t) for pad_heldout:
+- five_head/bestval/backbone1536/maha_classcond: -0.2735 [-0.3506, -0.1964]
+- five_head/bestval/backbone1536/relative_maha: -0.2506 [-0.4298, -0.0714]
+- five_head/bestval/z16/maha_classcond: -0.3067 [-0.3465, -0.2669]
+- five_head/bestval/z16/relative_maha: -0.2077 [-0.5493, 0.1338]
+- five_head/last/backbone1536/maha_classcond: -0.3676 [-0.3977, -0.3374]
+- five_head/last/backbone1536/relative_maha: -0.4111 [-0.4321, -0.3902]
+- five_head/last/z16/maha_classcond: -0.3914 [-0.4135, -0.3693]
+- five_head/last/z16/relative_maha: -0.4242 [-0.4482, -0.4002]
+- single_head/last/backbone1536/maha_classcond: -0.2878 [-0.3469, -0.2287]
+- single_head/last/backbone1536/relative_maha: -0.2678 [-0.3039, -0.2317]
+- single_head/last/z16/maha_classcond: -0.3296 [-0.4068, -0.2524]
+- single_head/last/z16/relative_maha: -0.3119 [-0.4042, -0.2196]
 ## Files
 `step0_results.csv`, `scores_index.csv`, `failure_detection_pad*.csv`, `acceptance_common_threshold*.csv`, `label_space_*.csv`, `clinical_single_head_*.csv`, `code/`, `REPORT.md`. Large npz in `~/midl_rev/wo42/scores/` only.

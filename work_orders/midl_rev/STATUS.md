@@ -47,3 +47,5 @@
 2026-12-09 20:44 ICT | WO-41 | part C done: s07 last pad_heldout λ2 does NOT invert Rule A (0.4896 [0.4696,0.5089] k=1/5 Rule C); gate 5/5; A/B/D not run; REPORT pushed | work_orders/midl_rev/wo41/REPORT.md
 2026-12-09 22:33 ICT | WO-42 | Step 0 ALL_MATCH (9/9); Mục 1 CPU job 89967 (8CPU, no GPU; reuse saved features) | step0_results.csv m1.sbatch
 2026-12-09 22:39 ICT | WO-42 | Mục 1 done (job 89967, 0 GPU-h); scores in ~/midl_rev/wo42/scores/; REPORT partial+m1; Mục 2 not run | work_orders/midl_rev/wo42/REPORT.md
+2026-12-09 22:49 ICT | WO-42 | Mục 2 submitted: forward array 89982 (0-29%1 GPU), score 89983 afterok; ~4 GPU-h est | m2_forward.sbatch
+2026-12-10 02:15 ICT | WO-42 | Mục 2 done (fwd 89982, score 89983; GPU-h≈1.30); REPORT updated | work_orders/midl_rev/wo42/REPORT.md
