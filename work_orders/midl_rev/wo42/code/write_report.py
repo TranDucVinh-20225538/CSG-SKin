@@ -42,9 +42,9 @@ def main():
     lines.append("|---|---|---|---:|---|---:|---:|---:|---|")
     for _, r in step0.iterrows():
         lines.append(
-            f"| {r.item} | {r.config} | {r.checkpoint} | {r.lam:g} | {r.seed_or_mean} | "
-            f"{fmt4(r.saved_value)} | {fmt4(r.recomputed_value)} | {fmt4(r.abs_diff)} | "
-            f"{'yes' if r.match else 'no'} |"
+            f"| {r['item']} | {r['config']} | {r['checkpoint']} | {r['lam']:g} | {r['seed_or_mean']} | "
+            f"{fmt4(r['saved_value'])} | {fmt4(r['recomputed_value'])} | {fmt4(r['abs_diff'])} | "
+            f"{'yes' if r['match'] else 'no'} |"
         )
     lines.append("")
     lines.append("## Mục 1.0 — per-image scores")

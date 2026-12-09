@@ -10,105 +10,15 @@ Scores under `~/midl_rev/wo42/scores/` (not committed); index `scores_index.csv`
 
 | item | config | ckpt | lam | seed/mean | saved | recomputed | abs_diff | match |
 |---|---|---|---:|---|---:|---:|---:|---|
-| <bound method IndexOpsMixin.item of item                                                 maha_pad_heldout
-config                                                      five_head
-checkpoint                                                       last
-lam                                                                 2
-seed_or_mean                                                       42
-saved_value                                                    0.4313
-recomputed_value                                             0.431348
-abs_diff                                                     0.000048
-match                                                            True
-source_file         /data2/cmdir/home/toandq/midl_rev/wo17/runs/st...
-Name: 0, dtype: object> | five_head | last | 2 | 42 | 0.4313 | 0.4313 | 0.0000 | yes |
-| <bound method IndexOpsMixin.item of item                                                   maha_scin_mean
-config                                                      five_head
-checkpoint                                                       last
-lam                                                                 0
-seed_or_mean                                                    mean5
-saved_value                                                      0.76
-recomputed_value                                             0.759763
-abs_diff                                                     0.000237
-match                                                            True
-source_file         /data2/cmdir/home/toandq/midl_rev/wo17/stage2_...
-Name: 1, dtype: object> | five_head | last | 0 | mean5 | 0.7600 | 0.7598 | 0.0002 | yes |
-| <bound method IndexOpsMixin.item of item                                                   maha_scin_mean
-config                                                      five_head
-checkpoint                                                       last
-lam                                                                 2
-seed_or_mean                                                    mean5
-saved_value                                                     0.507
-recomputed_value                                             0.506984
-abs_diff                                                     0.000016
-match                                                            True
-source_file         /data2/cmdir/home/toandq/midl_rev/wo17/stage2_...
-Name: 2, dtype: object> | five_head | last | 2 | mean5 | 0.5070 | 0.5070 | 0.0000 | yes |
-| <bound method IndexOpsMixin.item of item                                            maha_pad_heldout_mean
-config                                                      five_head
-checkpoint                                                       last
-lam                                                                 0
-seed_or_mean                                                    mean5
-saved_value                                                     0.822
-recomputed_value                                             0.822331
-abs_diff                                                     0.000331
-match                                                            True
-source_file         /data2/cmdir/home/toandq/midl_rev/wo17/stage2_...
-Name: 3, dtype: object> | five_head | last | 0 | mean5 | 0.8220 | 0.8223 | 0.0003 | yes |
-| <bound method IndexOpsMixin.item of item                                            maha_pad_heldout_mean
-config                                                    single_head
-checkpoint                                                       last
-lam                                                                 0
-seed_or_mean                                                    mean5
-saved_value                                                     0.819
-recomputed_value                                             0.819188
-abs_diff                                                     0.000188
-match                                                            True
-source_file         /data2/cmdir/home/toandq/midl_rev/wo41/partC_t...
-Name: 4, dtype: object> | single_head | last | 0 | mean5 | 0.8190 | 0.8192 | 0.0002 | yes |
-| <bound method IndexOpsMixin.item of item                                            maha_pad_heldout_mean
-config                                                    single_head
-checkpoint                                                       last
-lam                                                                 2
-seed_or_mean                                                    mean5
-saved_value                                                      0.49
-recomputed_value                                             0.489581
-abs_diff                                                     0.000419
-match                                                            True
-source_file         /data2/cmdir/home/toandq/midl_rev/wo41/partC_t...
-Name: 5, dtype: object> | single_head | last | 2 | mean5 | 0.4900 | 0.4896 | 0.0004 | yes |
-| <bound method IndexOpsMixin.item of item                                               fitz_MEL_nv09_mean
-config                                                      five_head
-checkpoint                                                       last
-lam                                                                 0
-seed_or_mean                                                    mean5
-saved_value                                                      0.08
-recomputed_value                                             0.079518
-abs_diff                                                     0.000482
-match                                                            True
-source_file         /data2/cmdir/home/toandq/midl_rev/wo40/clinica...
-Name: 6, dtype: object> | five_head | last | 0 | mean5 | 0.0800 | 0.0795 | 0.0005 | yes |
-| <bound method IndexOpsMixin.item of item                                               fitz_MEL_nv09_mean
-config                                                      five_head
-checkpoint                                                       last
-lam                                                                 2
-seed_or_mean                                                    mean5
-saved_value                                                     0.472
-recomputed_value                                             0.472289
-abs_diff                                                     0.000289
-match                                                            True
-source_file         /data2/cmdir/home/toandq/midl_rev/wo40/clinica...
-Name: 7, dtype: object> | five_head | last | 2 | mean5 | 0.4720 | 0.4723 | 0.0003 | yes |
-| <bound method IndexOpsMixin.item of item                                            maha_pad_heldout_mean
-config                                                      five_head
-checkpoint                                                       last
-lam                                                                 2
-seed_or_mean                                                    mean5
-saved_value                                                    0.4309
-recomputed_value                                             0.430939
-abs_diff                                                     0.000039
-match                                                            True
-source_file         /data2/cmdir/home/toandq/midl_rev/wo17/stage2_...
-Name: 8, dtype: object> | five_head | last | 2 | mean5 | 0.4309 | 0.4309 | 0.0000 | yes |
+| maha_pad_heldout | five_head | last | 2 | 42 | 0.4313 | 0.4313 | 0.0000 | yes |
+| maha_scin_mean | five_head | last | 0 | mean5 | 0.7600 | 0.7598 | 0.0002 | yes |
+| maha_scin_mean | five_head | last | 2 | mean5 | 0.5070 | 0.5070 | 0.0000 | yes |
+| maha_pad_heldout_mean | five_head | last | 0 | mean5 | 0.8220 | 0.8223 | 0.0003 | yes |
+| maha_pad_heldout_mean | single_head | last | 0 | mean5 | 0.8190 | 0.8192 | 0.0002 | yes |
+| maha_pad_heldout_mean | single_head | last | 2 | mean5 | 0.4900 | 0.4896 | 0.0004 | yes |
+| fitz_MEL_nv09_mean | five_head | last | 0 | mean5 | 0.0800 | 0.0795 | 0.0005 | yes |
+| fitz_MEL_nv09_mean | five_head | last | 2 | mean5 | 0.4720 | 0.4723 | 0.0003 | yes |
+| maha_pad_heldout_mean | five_head | last | 2 | mean5 | 0.4309 | 0.4309 | 0.0000 | yes |
 
 ## Mục 1.0 — per-image scores
 - match / mismatch / not run: **match** (30 checkpoint packs; source=saved_features).
