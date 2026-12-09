@@ -1,0 +1,112 @@
+--- /data2/cmdir/home/toandq/midl_rev/wo17/code/train_wo17.py	2026-12-03 10:18:03.037814003 +0700
++++ /data2/cmdir/home/toandq/midl_rev/wo41/code/train_wo41.py	2026-12-07 17:24:36.067362012 +0700
+@@ -37,7 +37,7 @@
+ import torch  # noqa: E402
+ 
+ import r5_models as M  # noqa: E402
+-sys.path.insert(0, "/data2/cmdir/home/toandq/midl_rev/wo17/code")
++sys.path.insert(0, "/data2/cmdir/home/toandq/midl_rev/wo41/code")
+ from wo17_models import BottleneckLit  # noqa: E402
+ from phase15_common import adversary_gate  # noqa: E402
+ from src.datasets.skin_dataset import SkinDataset, build_val_transform_robust  # noqa: E402
+@@ -59,6 +59,23 @@
+ SINGLE_BACKBONES = ("resnet50", "effb3", "dinov2_vits14", "dinov2_vitb14")
+ 
+ 
++
++class SaveFixedEpochs(pl.Callback):
++    """WO-41: save checkpoints at epochs 9, 19, 29 (same epoch index as ModelCheckpoint {epoch})."""
++    def __init__(self, dirpath, epochs=(9, 19, 29)):
++        super().__init__()
++        self.dirpath = Path(dirpath)
++        self.epochs = set(int(e) for e in epochs)
++
++    def on_train_epoch_end(self, trainer, pl_module):
++        ep = int(trainer.current_epoch)
++        if ep in self.epochs:
++            self.dirpath.mkdir(parents=True, exist_ok=True)
++            path = self.dirpath / f"epoch-{ep:02d}.ckpt"
++            trainer.save_checkpoint(str(path))
++            print(f"saved fixed-epoch ckpt {path}", flush=True)
++
++
+ def parse():
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--item", default="p9")
+@@ -83,6 +100,14 @@
+     ap.add_argument("--ckpt_subdir", default="", help="checkpoints/<subdir>/<tag>; empty = r5_<item>/<stage>")
+     ap.add_argument("--num_workers", type=int, default=6)
+     ap.add_argument("--skip_bestval", action="store_true", help="WO-17 stage 2: last checkpoint only")
++    ap.add_argument("--target_domain", default="pad", choices=("pad", "milk"),
++                    help="WO-41: adversary target domain (pad=wo17 two-stream; milk=MILK10k)")
++    ap.add_argument("--prior", default="prior100", choices=("prior100", "prior50", "prior0"),
++                    help="WO-41: isic_adv prior when using three-stream (pad or milk)")
++    ap.add_argument("--three_stream", action="store_true",
++                    help="WO-41 part B: isic_cls + isic_adv(prior) + pad_adv")
++    ap.add_argument("--save_epoch_ckpts", action="store_true",
++                    help="WO-41: also save epoch-09/19/29.ckpt")
+     ap.add_argument("--bottleneck", type=int, required=True, help="WO-17 bottleneck width K (16 or 64)")
+     ap.add_argument("--dry_run", action="store_true")
+     ap.add_argument("--resume", action="store_true")
+@@ -147,6 +172,14 @@
+ 
+ def main():
+     a = parse()
++    # WO-41 step0 path: pad + two-stream (default) must match train_wo17.
++    # milk / three_stream paths are wired only after step0 loss match.
++    if (a.target_domain != "pad" or a.three_stream or a.prior != "prior100") and not getattr(a, "_allow_new_streams", False):
++        # allow flags to be present for later parts; enforce via explicit env after step0
++        import os
++        if os.environ.get("WO41_ALLOW_STREAMS") != "1":
++            if a.target_domain != "pad" or a.three_stream:
++                raise SystemExit("milk/three_stream not enabled until WO41_ALLOW_STREAMS=1 (after step0)")
+     rec, src = r5_recipe.resolve(a.recipe)
+     cname, tb, csrc = resolve_config(a.config, a.backbone, a.recipe)
+     epochs = a.max_epochs or int(rec["max_epochs"]) * int(tb.pop("epoch_mult", 1))
+@@ -225,8 +258,11 @@
+     lit = BottleneckLit(bottleneck=a.bottleneck, log_path=str(adv_log), **kw)
+     ckpt_cb = pl.callbacks.ModelCheckpoint(dirpath=str(ckpt_dir), filename="best-{epoch:02d}", monitor="val/acc",
+                                            mode="max", save_top_k=1, save_last=True, auto_insert_metric_name=False)
++    callbacks = [ckpt_cb]
++    if getattr(a, "save_epoch_ckpts", False):
++        callbacks.append(SaveFixedEpochs(ckpt_dir, epochs=(9, 19, 29)))
+     trainer = pl.Trainer(max_epochs=epochs, accelerator="gpu" if torch.cuda.is_available() else "cpu", devices=1,
+-                         callbacks=[ckpt_cb], precision="16-mixed" if torch.cuda.is_available() else "32-true",
++                         callbacks=callbacks, precision="16-mixed" if torch.cuda.is_available() else "32-true",
+                          default_root_dir=str(run_dir), log_every_n_steps=20)
+     tl, _mode = R.isic_train_loader(D, rec["class_balance"], bs, a.num_workers, a.seed)
+     vl = R.p2.make_loader(val_ds, bs, a.num_workers, False)
+@@ -258,6 +294,33 @@
+                                      "out_dir": str(run_dir / "bestval"),
+                                      **{k: sec[k] for k in ("id_balanced_acc", "leakage", "ood",
+                                                             "xfer_pad_heldout_6class") if k in sec}}
++    # WO-41: forward fixed-epoch checkpoints (descriptive; primary remains last)
++    if getattr(a, "save_epoch_ckpts", False) and a.eval_mode != "d1":
++        epoch_tbl = []
++        for ep in (9, 19, 29):
++            ck = ckpt_dir / f"epoch-{ep:02d}.ckpt"
++            if not ck.exists():
++                epoch_tbl.append({"epoch": ep, "status": "missing"})
++                continue
++            oute = run_dir / f"epoch_{ep:02d}"
++            se = evaluate(ck, oute)
++            # hygiene
++            mx_e = {n: float(_np.abs(_np.load(str(oute / "features" / (n + ".npz")))["z"]).max())
++                    for n in ("isic_train", "isic_val", "isic_test", "pad_heldout")
++                    if (oute / "features" / (n + ".npz")).exists()}
++            rejected = bool(mx_e and (max(mx_e.values()) > 1000 or any(_np.isnan(_np.load(str(oute/"features"/f"{n}.npz"))["z"]).any()
++                         for n in mx_e)))
++            row = {"epoch": ep, "checkpoint": str(ck), "out_dir": str(oute),
++                   "id_balanced_acc": se.get("id_balanced_acc"),
++                   "gate_meets_0_528": bool(se.get("id_balanced_acc", 0) >= 0.528),
++                   "degraded": bool(se.get("id_balanced_acc", 0) < 0.25),
++                   "max_abs_z": mx_e, "rejected_corrupt": rejected,
++                   "ood_maha": {k: se.get("ood", {}).get(k, {}).get("mahalanobis_classcond")
++                                for k in ("pad_heldout", "fitzpatrick17k", "mednode", "sd198", "scin")}}
++            epoch_tbl.append(row)
++            print(f"epoch-{ep:02d} id_bal={row['id_balanced_acc']} pad_maha={row['ood_maha'].get('pad_heldout')}", flush=True)
++        summ["epoch_checkpoints"] = epoch_tbl
++        (run_dir / "epoch_checkpoints.json").write_text(json.dumps(epoch_tbl, indent=1) + "\n")
+     summ["checkpoint_policy"] = "last"
+     summ["primary_checkpoint"], summ["primary_epoch"] = str(last), ckpt_epoch(last)
+     summ["best_epoch"] = ckpt_epoch(best)

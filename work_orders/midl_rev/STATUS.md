@@ -33,3 +33,15 @@
 2026-12-07 17:16 ICT | WO-40 | done: best-val RuleA pad λ2 NOT invert (0.5439 [0.5204,0.5672] k=0); gate λ2 2/5; REPORT | work_orders/midl_rev/wo40/REPORT.md
 2026-12-07 17:21 ICT | WO-40 | amend (imgboot CI + pad-accept + REPORT tables) submitted job 85576 | ~/midl_rev/wo40/code/wo40_amend.sbatch
 2026-12-07 17:22 ICT | WO-40 | amend sau report: imgboot CI match dual [41.4,61.0]/[75.9,86.5]; pad accept 0.9112→0.9612 match; gatepass seeds table | work_orders/midl_rev/wo40/REPORT.md
+2026-12-07 17:24 ICT | WO-41 | step0 loss-compare submitted job 85577 (GPU 2-epoch wo17 vs wo41 pad two-stream); PRECOMMIT.draft has epoch 9/19/29; finalize sha after step0 match | ~/midl_rev/wo41/code/step0_loss.sbatch
+2026-12-07 17:26 ICT | WO-41 | PRECOMMIT.draft updated: priority C→A→B→D (reason: WO-40 checkpoint dependence; need s07 ISIC→PAD + epoch table first); sha not locked until step0 85577 matches | ~/midl_rev/wo41/PRECOMMIT.draft.md
+2026-12-07 17:27 ICT | WO-41 | after-step0 controller 85578 (dependency afterok:85577 → lock PRECOMMIT C→A→B→D, dualproc trial, submit part C); wo34 untouched | ~/midl_rev/wo41/code/after_step0_lock_and_C.sh
+2026-12-07 17:28 ICT | WO-41 | lockC controller resubmitted 85579 (scanceled only wo41-lockC 85578; wo34 untouched); chain: step0→lock PRECOMMIT→dualproc→partC | after_step0_lock_and_C.sh
+2026-12-08 00:12 ICT | WO-41 | PRECOMMIT locked sha256 6dc0f0316bcac4631ac7c3357dbbbd3751c7c701da73b8a3f26428cf753dbb9c (C→A→B→D; epoch ckpts); step0 matched | ~/midl_rev/wo41/PRECOMMIT.md
+2026-12-08 00:12 ICT | WO-41 | dualproc trial 86548; choose/submit partC job 86549 | dualproc_trial.sbatch
+2026-12-08 12:59 ICT | WO-41 | keep pending (86548 dualproc, 86549 subC); run full C→A→B→D regardless of 22:00 deadline; no scancel | squeue
+2026-12-08 10:00 ICT | WO-41 | part C submitted job 87255 (1proc); priority first after PRECOMMIT lock | partC*.sbatch
+2026-12-08 17:02 ICT | WO-41 | RESUBMIT dualproc trial 87260 (prev 86548 cancelled); subC 87261 afterok:87260 (prev 86549/87255 cancelled) | dualproc_trial.sbatch
+2026-12-08 17:08 ICT | WO-41 | no resubmit needed: trial 87265 afterany:85573 (wo34-B3), subC 87266 afterany:87265; wo34 85573_18/19 running + 20-44%2 pending | squeue
+2026-12-09 03:24 ICT | WO-41 | part C submitted job 88882 (2proc); priority first after PRECOMMIT lock | partC*.sbatch
+2026-12-09 20:44 ICT | WO-41 | part C done: s07 last pad_heldout λ2 does NOT invert Rule A (0.4896 [0.4696,0.5089] k=1/5 Rule C); gate 5/5; A/B/D not run; REPORT pushed | work_orders/midl_rev/wo41/REPORT.md
