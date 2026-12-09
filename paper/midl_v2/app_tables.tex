@@ -4,7 +4,7 @@
 \label{tab:s09last}
 \begin{tabular}{rrcccccccc}
 \toprule
-$\lam$ & seed & ID bal.\ acc & gate & V1 & \texttt{\detokenize{pad_heldout}} & Fitz17k & MED-NODE & SD-198 & SCIN \\
+$\lam$ & seed & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 0 & 42 & 0.551 & yes & 0.796 & 0.849 & 0.722 & 0.571 & 0.730 & 0.795 \\
 0 & 52 & 0.607 & yes & 0.831 & 0.795 & 0.768 & 0.577 & 0.753 & 0.761 \\
@@ -26,7 +26,7 @@ $\lam$ & seed & ID bal.\ acc & gate & V1 & \texttt{\detokenize{pad_heldout}} & F
 \label{tab:s09bv}
 \begin{tabular}{rrrcccccccc}
 \toprule
-$\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & \texttt{\detokenize{pad_heldout}} & Fitz17k & MED-NODE & SD-198 & SCIN \\
+$\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 0 & 42 & 6 & 0.532 & yes & 0.884 & 0.901 & 0.887 & 0.675 & 0.897 & 0.933 \\
 0 & 52 & 3 & 0.497 & no & 0.925 & 0.815 & 0.840 & 0.670 & 0.829 & 0.849 \\
@@ -48,7 +48,7 @@ $\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & \texttt{\detokenize{pad_heldo
 \label{tab:s07last}
 \begin{tabular}{rrrcccccccc}
 \toprule
-$\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & \texttt{\detokenize{pad_heldout}} & Fitz17k & MED-NODE & SD-198 & SCIN \\
+$\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 0 & 42 & 37 & 0.590 & yes & 0.801 & 0.806 & 0.768 & 0.569 & 0.782 & 0.806 \\
 0 & 52 & 37 & 0.574 & yes & 0.763 & 0.812 & 0.796 & 0.593 & 0.785 & 0.824 \\
@@ -70,7 +70,7 @@ $\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & \texttt{\detokenize{pad_heldo
 \label{tab:s07bv}
 \begin{tabular}{rrrcccccccc}
 \toprule
-$\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & \texttt{\detokenize{pad_heldout}} & Fitz17k & MED-NODE & SD-198 & SCIN \\
+$\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 0 & 42 & 31 & 0.578 & yes & -- & 0.842 & 0.773 & 0.549 & 0.786 & 0.823 \\
 0 & 52 & 36 & 0.580 & yes & -- & 0.807 & 0.791 & 0.610 & 0.765 & 0.821 \\
@@ -92,7 +92,7 @@ $\lam$ & seed & epoch & ID bal.\ acc & gate & V1 & \texttt{\detokenize{pad_heldo
 \label{tab:s07epoch}
 \begin{tabular}{rrrccccccc}
 \toprule
-$\lam$ & seed & epoch & ID bal.\ acc & \texttt{\detokenize{pad_heldout}} & Fitz17k & MED-NODE & SD-198 & SCIN \\
+$\lam$ & seed & epoch & ID bal.\ acc & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 0 & 42 & 9 & 0.605 & 0.867 & 0.819 & 0.627 & 0.824 & 0.836 \\
 0 & 42 & 19 & 0.575 & 0.868 & 0.817 & 0.548 & 0.826 & 0.865 \\
@@ -130,7 +130,7 @@ $\lam$ & seed & epoch & ID bal.\ acc & \texttt{\detokenize{pad_heldout}} & Fitz1
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Config s09: share of melanomas predicted nevus with confidence above $0.9$, out-of-domain ECE and zero-shot balanced accuracy on \texttt{\detokenize{pad_heldout}}, per seed (\texttt{wo40/clinical\_per\_run\_\{last,bestval\}.csv}). Melanomas: $83$ (Fitzpatrick17k) and $113$ (SD-198) per run.}
+\caption{Config s09: share of melanomas predicted nevus with confidence above $0.9$, out-of-domain ECE and zero-shot balanced accuracy on PAD held-out, per seed (\texttt{wo40/clinical\_per\_run\_\{last,bestval\}.csv}). Melanomas: $83$ (Fitzpatrick17k) and $113$ (SD-198) per run.}
 \label{tab:clinseed}
 \begin{tabular}{llrcccccc}
 \toprule
@@ -208,7 +208,7 @@ s10 & bank, published & 64 & p8 & 0.522 & 0.589 \\
 \label{tab:detectors}
 \resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
 \toprule
-config & score & \texttt{\detokenize{pad_heldout}} & Fitz17k & MED-NODE & SD-198 & SCIN \\
+config & score & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 s09 & Mahalanobis & 0.822 / 0.431 & 0.731 / 0.437 & 0.567 / 0.332 & 0.726 / 0.414 & 0.760 / 0.507 \\
  & & {\scriptsize $-0.391$ $[-0.414, -0.369]$} & {\scriptsize $-0.294$ $[-0.335, -0.253]$} & {\scriptsize $-0.235$ $[-0.262, -0.208]$} & {\scriptsize $-0.312$ $[-0.348, -0.276]$} & {\scriptsize $-0.253$ $[-0.299, -0.207]$} \\
