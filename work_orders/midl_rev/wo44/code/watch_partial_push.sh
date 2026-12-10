@@ -67,4 +67,8 @@ EOM
 )" || echo "nothing to commit"
 /usr/bin/git push origin HEAD || true
 /usr/bin/git log -1 --oneline
+# release held E tasks after A report
+scontrol release 90120 2>/dev/null || true
+for t in $(seq 8 29); do scontrol release 90120_$t 2>/dev/null || true; done
+scontrol update JobId=90120 ArrayTaskThrottle=2 2>/dev/null || true
 echo WATCH_DONE

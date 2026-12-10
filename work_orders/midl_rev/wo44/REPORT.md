@@ -36,7 +36,28 @@ Cluster work under `~/midl_rev/wo44/`; repo copies under `work_orders/midl_rev/w
 - Note for Mục E: `train_wo41.py` appends `r5_recipe.tag(recipe)` even when `--run_tag` is set. Passing `--run_tag ..._recp8` yields `..._recp8_recp8`. E will use `--run_tag` **without** `_recp8` so the final tag matches `wo41C_single_k16_s07_ladv<λ>_s<s>_recp8`.
 
 ## Mục A — semantic OOD same modality
-- match / mismatch / not run: **partial** — score job ended without summary.
+- match / mismatch / not run: **match**.
+- Milk out=102 in=4211; A_auroc_summary rows=32.
+- Files: `A_dedup_log.csv`, `A_counts.csv`, `A_auroc_per_run.csv`, `A_auroc_summary.csv`, `A_out_vs_in.csv`, `A_acceptance.csv`.
+
+| config | ckpt | lam | set | runs | mean | CI | k | rule |
+|---|---|---:|---|---|---:|---|---:|---|
+| five_head | bestval | 0 | milk_in | all | 0.7268 | [0.7148,0.7394] | 0/5 | above |
+| five_head | bestval | 0 | milk_out | all | 0.7636 | [0.7342,0.7916] | 0/5 | above |
+| five_head | bestval | 2 | milk_in | all | 0.7354 | [0.7225,0.7478] | 0/5 | above |
+| five_head | bestval | 2 | milk_out | all | 0.7397 | [0.7065,0.7706] | 0/5 | above |
+| five_head | last | 0 | milk_in | all | 0.7272 | [0.7156,0.7391] | 0/5 | above |
+| five_head | last | 0 | milk_out | all | 0.7537 | [0.7163,0.7885] | 0/5 | above |
+| five_head | last | 2 | milk_in | all | 0.7147 | [0.7025,0.7265] | 0/5 | above |
+| five_head | last | 2 | milk_out | all | 0.7224 | [0.6841,0.7599] | 0/5 | above |
+| single_head | epoch29 | 0 | milk_in | all | 0.7465 | [0.7341,0.7586] | 0/5 | above |
+| single_head | epoch29 | 0 | milk_out | all | 0.7842 | [0.7540,0.8152] | 0/5 | above |
+| single_head | epoch29 | 2 | milk_in | all | 0.7217 | [0.7095,0.7341] | 0/5 | above |
+| single_head | epoch29 | 2 | milk_out | all | 0.7104 | [0.6751,0.7460] | 0/5 | above |
+| single_head | last | 0 | milk_in | all | 0.7463 | [0.7341,0.7583] | 0/5 | above |
+| single_head | last | 0 | milk_out | all | 0.7782 | [0.7491,0.8074] | 0/5 | above |
+| single_head | last | 2 | milk_in | all | 0.6739 | [0.6617,0.6861] | 0/5 | above |
+| single_head | last | 2 | milk_out | all | 0.6823 | [0.6443,0.7203] | 0/5 | above |
 
 
 ## Mục B — epoch 29 + pad6

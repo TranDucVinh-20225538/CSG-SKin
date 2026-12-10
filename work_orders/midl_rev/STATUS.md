@@ -61,3 +61,9 @@
 2026-12-09 21:21 ICT | WO-44 | Mục A milk-in/out manifests done | A_dedup_log.csv A_counts.csv
 2026-12-10 05:24 ICT | WO-44 | Mục C done (CPU, 0 GPU-h): C_spectrum/mean_maha/hist/accept_by_predclass CSVs in work_orders/midl_rev/wo44/; mục-A sets in C: included milk_in,milk_out | code/run_C.py
 2026-12-10 05:24 ICT | WO-44 | partial A–D REPORT push (C re-run if scores_A) | work_orders/midl_rev/wo44/REPORT.md
+2026-12-10 11:26 ICT | WO-44 | speed-up: E throttle→4 GPU; A archive-fwd 90178 %2 + score 90179 afterok; fixed allow_pickle | A_archive_fwd.sbatch
+2026-12-10 11:26 ICT | WO-44 | full QOS: 2 GPU (MaxGRES) on E; A score2 90201 @16CPU running; A arch-fwd 90178 waits GPU; E 8-29 held until A report then release %2 | speed-up
+2026-12-10 11:32 ICT | WO-44 | Mục C done (CPU, 0 GPU-h): C_spectrum/mean_maha/hist/accept_by_predclass CSVs in work_orders/midl_rev/wo44/; mục-A sets in C: included archive_2019test,archive_out,milk_in,milk_out | code/run_C.py
+2026-12-10 04:32 ICT | WO-44 | Mục A score (milk±archive) + C re-run done | A_auroc_summary.csv
+2026-12-10 11:35 ICT | WO-44 | Mục C done (CPU, 0 GPU-h): C_spectrum/mean_maha/hist/accept_by_predclass CSVs in work_orders/midl_rev/wo44/; mục-A sets in C: included archive_2019test,archive_out,milk_in,milk_out | code/run_C.py
+2026-12-10 11:35 ICT | WO-44 | partial A–D REPORT push (C re-run if scores_A) | work_orders/midl_rev/wo44/REPORT.md

@@ -141,7 +141,7 @@ def main():
                     continue
                 tag = five_tag(lam, seed) if config == "five_head" else single_tag(lam, seed)
                 path = SCORES / f"{config}_{checkpoint}_{tag}.npz"
-                d = dict(np.load(path))
+                d = dict(np.load(path, allow_pickle=True))
                 id_m, so = d["isic_test__maha"], d[f"{sname}__maha"]
                 per_seed[seed] = (id_m, so)
                 if go is None:
