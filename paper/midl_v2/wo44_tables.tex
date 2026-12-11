@@ -1,0 +1,161 @@
+%E1
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Adversarial loss weight $\lam$ and the monitor (last checkpoint, five seeds per value of $\lam$, seed means). ID: in-distribution balanced accuracy with the $95\%$ $t$-interval over seeds. The other columns are Mahalanobis AUROC. The rows for $\lam=0$ and $\lam=2$ are the runs of Table~\ref{tab:main}; $\lam\in\{0.1, 0.5, 1\}$ are new runs with the same recipe and seeds. Gate: runs with ID $\ge0.528$. Per-run values are in Table~\ref{tab:doseseed}.}
+\label{tab:dose}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrcccccccc}
+\toprule
+config & $\lam$ & gate & ID & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+\midrule
+five-head & 0 & 5/5 & 0.574 {\scriptsize $[0.548, 0.600]$} & 0.822 & 0.731 & 0.567 & 0.726 & 0.760 \\
+ & 0.1 & 5/5 & 0.562 {\scriptsize $[0.546, 0.578]$} & 0.648 & 0.593 & 0.425 & 0.592 & 0.633 \\
+ & 0.5 & 5/5 & 0.558 {\scriptsize $[0.545, 0.572]$} & 0.487 & 0.501 & 0.368 & 0.485 & 0.532 \\
+ & 1 & 5/5 & 0.561 {\scriptsize $[0.537, 0.586]$} & 0.456 & 0.470 & 0.364 & 0.429 & 0.481 \\
+ & 2 & 5/5 & 0.561 {\scriptsize $[0.551, 0.572]$} & 0.431 & 0.437 & 0.332 & 0.414 & 0.507 \\
+\addlinespace[2pt]
+single-head & 0 & 5/5 & 0.603 {\scriptsize $[0.571, 0.634]$} & 0.819 & 0.784 & 0.571 & 0.778 & 0.811 \\
+ & 0.1 & 5/5 & 0.576 {\scriptsize $[0.561, 0.592]$} & 0.660 & 0.642 & 0.452 & 0.640 & 0.695 \\
+ & 0.5 & 5/5 & 0.590 {\scriptsize $[0.568, 0.611]$} & 0.560 & 0.639 & 0.410 & 0.631 & 0.728 \\
+ & 1 & 5/5 & 0.579 {\scriptsize $[0.557, 0.601]$} & 0.514 & 0.546 & 0.453 & 0.550 & 0.655 \\
+ & 2 & 5/5 & 0.586 {\scriptsize $[0.577, 0.594]$} & 0.490 & 0.477 & 0.372 & 0.501 & 0.652 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%E2
+\begin{table}[p]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Per-run values behind Table~\ref{tab:dose}: ID balanced accuracy, gate and Mahalanobis AUROC at the last checkpoint.}
+\label{tab:doseseed}
+\begin{tabular}{lrrcccccccc}
+\toprule
+config & $\lam$ & seed & ID & gate & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+\midrule
+five-head & 0 & 42 & 0.551 & yes & 0.849 & 0.722 & 0.571 & 0.730 & 0.795 \\
+five-head & 0 & 52 & 0.607 & yes & 0.795 & 0.768 & 0.577 & 0.753 & 0.761 \\
+five-head & 0 & 62 & 0.577 & yes & 0.823 & 0.703 & 0.563 & 0.687 & 0.727 \\
+five-head & 0 & 72 & 0.569 & yes & 0.808 & 0.717 & 0.542 & 0.728 & 0.755 \\
+five-head & 0 & 82 & 0.567 & yes & 0.837 & 0.746 & 0.584 & 0.733 & 0.761 \\
+five-head & 0.1 & 42 & 0.554 & yes & 0.648 & 0.613 & 0.406 & 0.613 & 0.652 \\
+five-head & 0.1 & 52 & 0.555 & yes & 0.619 & 0.541 & 0.351 & 0.534 & 0.587 \\
+five-head & 0.1 & 62 & 0.585 & yes & 0.657 & 0.548 & 0.445 & 0.564 & 0.581 \\
+five-head & 0.1 & 72 & 0.556 & yes & 0.659 & 0.599 & 0.458 & 0.593 & 0.647 \\
+five-head & 0.1 & 82 & 0.560 & yes & 0.658 & 0.663 & 0.463 & 0.656 & 0.697 \\
+five-head & 0.5 & 42 & 0.553 & yes & 0.485 & 0.553 & 0.387 & 0.508 & 0.533 \\
+five-head & 0.5 & 52 & 0.544 & yes & 0.445 & 0.414 & 0.304 & 0.415 & 0.471 \\
+five-head & 0.5 & 62 & 0.568 & yes & 0.499 & 0.471 & 0.397 & 0.453 & 0.542 \\
+five-head & 0.5 & 72 & 0.570 & yes & 0.495 & 0.541 & 0.367 & 0.546 & 0.528 \\
+five-head & 0.5 & 82 & 0.558 & yes & 0.510 & 0.526 & 0.387 & 0.500 & 0.587 \\
+five-head & 1 & 42 & 0.589 & yes & 0.441 & 0.457 & 0.368 & 0.412 & 0.431 \\
+five-head & 1 & 52 & 0.573 & yes & 0.458 & 0.470 & 0.345 & 0.398 & 0.510 \\
+five-head & 1 & 62 & 0.550 & yes & 0.447 & 0.381 & 0.400 & 0.339 & 0.381 \\
+five-head & 1 & 72 & 0.556 & yes & 0.439 & 0.468 & 0.334 & 0.480 & 0.480 \\
+five-head & 1 & 82 & 0.539 & yes & 0.495 & 0.573 & 0.374 & 0.516 & 0.602 \\
+five-head & 2 & 42 & 0.557 & yes & 0.431 & 0.476 & 0.350 & 0.447 & 0.510 \\
+five-head & 2 & 52 & 0.569 & yes & 0.425 & 0.493 & 0.343 & 0.454 & 0.531 \\
+five-head & 2 & 62 & 0.568 & yes & 0.437 & 0.395 & 0.355 & 0.395 & 0.427 \\
+five-head & 2 & 72 & 0.548 & yes & 0.424 & 0.400 & 0.282 & 0.383 & 0.537 \\
+five-head & 2 & 82 & 0.564 & yes & 0.438 & 0.421 & 0.331 & 0.392 & 0.530 \\
+single-head & 0 & 42 & 0.590 & yes & 0.806 & 0.768 & 0.569 & 0.782 & 0.806 \\
+single-head & 0 & 52 & 0.574 & yes & 0.812 & 0.796 & 0.593 & 0.785 & 0.824 \\
+single-head & 0 & 62 & 0.628 & yes & 0.809 & 0.786 & 0.576 & 0.779 & 0.830 \\
+single-head & 0 & 72 & 0.631 & yes & 0.840 & 0.824 & 0.578 & 0.811 & 0.839 \\
+single-head & 0 & 82 & 0.591 & yes & 0.829 & 0.746 & 0.539 & 0.733 & 0.759 \\
+single-head & 0.1 & 42 & 0.590 & yes & 0.690 & 0.652 & 0.483 & 0.657 & 0.709 \\
+single-head & 0.1 & 52 & 0.571 & yes & 0.644 & 0.629 & 0.445 & 0.631 & 0.677 \\
+single-head & 0.1 & 62 & 0.589 & yes & 0.689 & 0.642 & 0.462 & 0.617 & 0.687 \\
+single-head & 0.1 & 72 & 0.568 & yes & 0.636 & 0.623 & 0.474 & 0.633 & 0.690 \\
+single-head & 0.1 & 82 & 0.564 & yes & 0.642 & 0.663 & 0.398 & 0.664 & 0.712 \\
+single-head & 0.5 & 42 & 0.590 & yes & 0.592 & 0.654 & 0.450 & 0.674 & 0.701 \\
+single-head & 0.5 & 52 & 0.593 & yes & 0.525 & 0.629 & 0.405 & 0.628 & 0.751 \\
+single-head & 0.5 & 62 & 0.615 & yes & 0.555 & 0.617 & 0.418 & 0.584 & 0.693 \\
+single-head & 0.5 & 72 & 0.584 & yes & 0.578 & 0.626 & 0.396 & 0.625 & 0.771 \\
+single-head & 0.5 & 82 & 0.568 & yes & 0.553 & 0.669 & 0.382 & 0.642 & 0.722 \\
+single-head & 1 & 42 & 0.591 & yes & 0.535 & 0.642 & 0.536 & 0.642 & 0.724 \\
+single-head & 1 & 52 & 0.594 & yes & 0.507 & 0.581 & 0.456 & 0.570 & 0.729 \\
+single-head & 1 & 62 & 0.567 & yes & 0.574 & 0.626 & 0.547 & 0.636 & 0.771 \\
+single-head & 1 & 72 & 0.590 & yes & 0.491 & 0.473 & 0.348 & 0.497 & 0.598 \\
+single-head & 1 & 82 & 0.555 & yes & 0.464 & 0.410 & 0.380 & 0.403 & 0.453 \\
+single-head & 2 & 42 & 0.584 & yes & 0.525 & 0.520 & 0.380 & 0.530 & 0.703 \\
+single-head & 2 & 52 & 0.585 & yes & 0.486 & 0.529 & 0.361 & 0.544 & 0.694 \\
+single-head & 2 & 62 & 0.594 & yes & 0.523 & 0.586 & 0.380 & 0.587 & 0.787 \\
+single-head & 2 & 72 & 0.589 & yes & 0.405 & 0.301 & 0.323 & 0.336 & 0.540 \\
+single-head & 2 & 82 & 0.575 & yes & 0.508 & 0.449 & 0.414 & 0.508 & 0.538 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%C1
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Classifier-side measures. ECE: expected calibration error on ISIC test (eight classes) and on PAD held-out (six shared classes). Accuracy and balanced accuracy: zero-shot, six classes, PAD held-out. MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ per run in Fitzpatrick17k, $113$ in SD-198, $70$ in MED-NODE), mean over the five runs, with a $95\%$ bootstrap interval that resamples melanomas (Fitzpatrick17k by near-duplicate cluster, the others by image). Gate: runs of the arm that meet the accuracy gate. $^\dagger$Stored last checkpoints (Section~\ref{sec:model}).}
+\label{tab:clin}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccc}
+\toprule
+ & & & \multicolumn{2}{c}{ECE} & \multicolumn{2}{c}{PAD held-out} & \multicolumn{3}{c}{MEL$\to$NV, conf.\ $>0.9$} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+config, ckpt & $\lam$ & gate & ISIC test & PAD & acc. & bal.\ acc. & Fitz17k & SD-198 & MED-NODE \\
+\midrule
+five-head, last & 0 & 5/5 & 0.185 & 0.236 & 0.238 & 0.313 & 0.080 {\scriptsize $[0.047, 0.114]$} & 0.142 {\scriptsize $[0.097, 0.189]$} & 0.117 {\scriptsize $[0.069, 0.174]$} \\
+ & 2 & 5/5 & 0.186 & 0.718 & 0.223 & 0.300 & 0.472 {\scriptsize $[0.378, 0.563]$} & 0.637 {\scriptsize $[0.568, 0.703]$} & 0.326 {\scriptsize $[0.243, 0.411]$} \\
+\addlinespace[2pt]
+single-head, last & 0$^\dagger$ & 5/5 & 0.118 & 0.212 & 0.303 & 0.344 & 0.058 {\scriptsize $[0.030, 0.089]$} & 0.080 {\scriptsize $[0.051, 0.112]$} & 0.057 {\scriptsize $[0.029, 0.091]$} \\
+ & 2 & 5/5 & 0.173 & 0.556 & 0.223 & 0.310 & 0.227 {\scriptsize $[0.170, 0.284]$} & 0.319 {\scriptsize $[0.262, 0.377]$} & 0.180 {\scriptsize $[0.129, 0.231]$} \\
+\addlinespace[2pt]
+single-head, epoch 29 & 0 & 5/5 & 0.158 & 0.226 & 0.295 & 0.355 & 0.051 {\scriptsize $[0.027, 0.081]$} & 0.071 {\scriptsize $[0.042, 0.103]$} & 0.057 {\scriptsize $[0.029, 0.097]$} \\
+ & 2 & 5/5 & 0.137 & 0.506 & 0.216 & 0.297 & 0.104 {\scriptsize $[0.066, 0.145]$} & 0.124 {\scriptsize $[0.085, 0.163]$} & 0.086 {\scriptsize $[0.049, 0.129]$} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%A1
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Dermoscopic OOD sets. Mahalanobis AUROC against ISIC test (seed mean, pooled bootstrap interval resampling by image), $\lam=2$ seeds whose interval lies below $0.5$, and the paired change $\lam=2$ minus $\lam=0$ with its $t$-interval. Gate: runs meeting the accuracy gate at $\lam=0$ / $\lam=2$; all runs in the table meet it. The scar images of the ISIC~2019 challenge test set come from a source of ISIC~2019 and are shown for description only.}
+\label{tab:archive}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+config, ckpt & gate & $\lam=0$ & $\lam=2$ & $k_{<0.5}$ & $\Delta$ & $\Delta$ interval \\
+\midrule
+\multicolumn{7}{l}{\textit{ISIC Archive, other diagnoses}} \\
+five-head, last & 5/5 & 0.719 {\scriptsize $[0.705, 0.733]$} & 0.631 {\scriptsize $[0.616, 0.645]$} & 0/5 & $-0.089$ & $[-0.136, -0.041]$ \\
+single-head, last & 5/5 & 0.767 {\scriptsize $[0.755, 0.779]$} & 0.617 {\scriptsize $[0.603, 0.631]$} & 0/5 & $-0.150$ & $[-0.226, -0.074]$ \\
+single-head, epoch 29 & 5/5 & 0.775 {\scriptsize $[0.762, 0.788]$} & 0.659 {\scriptsize $[0.644, 0.673]$} & 0/5 & $-0.117$ & $[-0.230, -0.003]$ \\
+\multicolumn{7}{l}{\textit{ISIC 2019 challenge test, scars (descriptive)}} \\
+five-head, last & 5/5 & 0.775 {\scriptsize $[0.755, 0.794]$} & 0.779 {\scriptsize $[0.758, 0.798]$} & 0/5 & $+0.004$ & $[-0.017, 0.026]$ \\
+single-head, last & 5/5 & 0.802 {\scriptsize $[0.785, 0.817]$} & 0.754 {\scriptsize $[0.734, 0.772]$} & 0/5 & $-0.048$ & $[-0.073, -0.023]$ \\
+single-head, epoch 29 & 5/5 & 0.802 {\scriptsize $[0.785, 0.819]$} & 0.781 {\scriptsize $[0.763, 0.799]$} & 0/5 & $-0.021$ & $[-0.045, 0.004]$ \\
+\multicolumn{7}{l}{\textit{MILK10k, other diagnoses}} \\
+five-head, last & 5/5 & 0.754 {\scriptsize $[0.716, 0.788]$} & 0.722 {\scriptsize $[0.684, 0.760]$} & 0/5 & $-0.031$ & $[-0.067, 0.004]$ \\
+single-head, last & 5/5 & 0.778 {\scriptsize $[0.749, 0.807]$} & 0.682 {\scriptsize $[0.644, 0.720]$} & 0/5 & $-0.096$ & $[-0.133, -0.059]$ \\
+single-head, epoch 29 & 5/5 & 0.784 {\scriptsize $[0.754, 0.815]$} & 0.710 {\scriptsize $[0.675, 0.746]$} & 0/5 & $-0.074$ & $[-0.133, -0.015]$ \\
+\multicolumn{7}{l}{\textit{MILK10k, ISIC classes}} \\
+five-head, last & 5/5 & 0.727 {\scriptsize $[0.716, 0.739]$} & 0.715 {\scriptsize $[0.703, 0.726]$} & 0/5 & $-0.013$ & $[-0.036, 0.011]$ \\
+single-head, last & 5/5 & 0.746 {\scriptsize $[0.734, 0.758]$} & 0.674 {\scriptsize $[0.662, 0.686]$} & 0/5 & $-0.072$ & $[-0.096, -0.049]$ \\
+single-head, epoch 29 & 5/5 & 0.746 {\scriptsize $[0.734, 0.759]$} & 0.722 {\scriptsize $[0.709, 0.734]$} & 0/5 & $-0.025$ & $[-0.050, 0.000]$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%M1
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Latent $z$ at $\lam=0$ / $\lam=2$ (seed means, all runs meet the gate). Effective rank: exponential of the entropy of the normalised eigenvalues of the covariance of $z$ on ISIC training images (16 dimensions), for the total and the pooled within-class covariance. The other columns give the median Mahalanobis score of each set divided by the median score of ISIC validation images of the same run; values below $1$ mean that the median image of the set lies closer to a class mean than the median ISIC validation image.}
+\label{tab:mech}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{effective rank} & \multicolumn{6}{c}{median score relative to ISIC validation} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-9}
+config, ckpt & total & within-class & ISIC test & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+\midrule
+five-head, last & 5.724 / 6.198 & 7.564 / 9.236 & 1.075 / 1.061 & 3.129 / 0.770 & 2.311 / 0.810 & 1.458 / 0.555 & 2.314 / 0.752 & 2.473 / 1.077 \\
+single-head, last & 6.556 / 8.782 & 7.724 / 9.810 & 1.030 / 1.027 & 2.447 / 1.013 & 2.124 / 0.958 & 1.229 / 0.682 & 2.109 / 1.047 & 2.297 / 1.866 \\
+single-head, epoch 29 & 6.545 / 8.230 & 7.613 / 8.725 & 1.027 / 1.022 & 2.545 / 1.105 & 2.037 / 1.107 & 1.161 / 0.638 & 2.051 / 1.169 & 2.119 / 1.939 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
