@@ -5,7 +5,7 @@
 #SBATCH --mem=32G
 #SBATCH --time=08:00:00
 #SBATCH --exclude=node002
-#SBATCH --qos=vip2
+#SBATCH --qos=vip1
 #SBATCH --array=0-29%2
 #SBATCH --output=/data2/cmdir/home/toandq/midl_rev/wo44/logs/E_%A_%a.out
 #SBATCH --error=/data2/cmdir/home/toandq/midl_rev/wo44/logs/E_%A_%a.err

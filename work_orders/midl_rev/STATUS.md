@@ -67,3 +67,6 @@
 2026-12-10 04:32 ICT | WO-44 | Mục A score (milk±archive) + C re-run done | A_auroc_summary.csv
 2026-12-10 11:35 ICT | WO-44 | Mục C done (CPU, 0 GPU-h): C_spectrum/mean_maha/hist/accept_by_predclass CSVs in work_orders/midl_rev/wo44/; mục-A sets in C: included archive_2019test,archive_out,milk_in,milk_out | code/run_C.py
 2026-12-10 11:35 ICT | WO-44 | partial A–D REPORT push (C re-run if scores_A) | work_orders/midl_rev/wo44/REPORT.md
+2026-12-10 18:54 ICT | WO-44 | pending jobs were InvalidQOS (vip2 revoked; assoc now vip1) — updated 90120/90178/90179 to vip1; E 20/30 done, 21-29 + Aarchfwd queued | qos fix
+2026-12-10 22:52 ICT | WO-44 | Mục A score done (packs=40) | A_auroc_summary.csv
+2026-12-11 11:20 ICT | WO-44 | done: A milk+archive AUROC; B/C/D; E dose-response λ 30/30 train (job 90120, 20.5247 GPU-h) + eval 50 rows gate 50/50; REPORT final | work_orders/midl_rev/wo44/REPORT.md

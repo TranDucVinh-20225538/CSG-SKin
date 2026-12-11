@@ -22,11 +22,18 @@ def t_interval(vals):
     if n<2: return m,sd,m,m
     tc=float(stats.t.ppf(0.975,n-1)); se=sd/math.sqrt(n); return m,sd,m-tc*se,m+tc*se
 
-def five_tag(lam,seed):
-    return f"single_effb3_k16_T3_strong_cursched_ladv{lam}_s{seed}"
-def single_tag(lam,seed):
-    # recipe appends _recp8
-    return f"wo41C_single_k16_s07_ladv{lam}_s{seed}_recp8"
+def lam_str(lam):
+    x = float(lam)
+    if abs(x - int(x)) < 1e-12:
+        return str(int(x))
+    s = ("%g" % x)
+    return s
+
+def five_tag(lam, seed):
+    return f"single_effb3_k16_T3_strong_cursched_ladv{lam_str(lam)}_s{seed}"
+
+def single_tag(lam, seed):
+    return f"wo41C_single_k16_s07_ladv{lam_str(lam)}_s{seed}_recp8"
 
 def auroc_scores(run_dir, ood):
     sc=dict(np.load(run_dir/"scores.npz"))

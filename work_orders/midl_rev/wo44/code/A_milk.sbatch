@@ -4,7 +4,7 @@
 #SBATCH --mem=32G
 #SBATCH --time=06:00:00
 #SBATCH --exclude=node002
-#SBATCH --qos=vip2
+#SBATCH --qos=vip1
 #SBATCH --output=/data2/cmdir/home/toandq/midl_rev/wo44/logs/Amilk_%j.out
 #SBATCH --error=/data2/cmdir/home/toandq/midl_rev/wo44/logs/Amilk_%j.err
 set -euo pipefail
