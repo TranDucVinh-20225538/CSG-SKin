@@ -89,7 +89,7 @@ single-head & 2 & 82 & 0.575 & yes & 0.508 & 0.449 & 0.414 & 0.508 & 0.538 \\
 %C1
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Classifier-side measures. ECE: expected calibration error on ISIC test (eight classes) and on PAD held-out (six shared classes). Accuracy and balanced accuracy: zero-shot, six classes, PAD held-out. MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ per run in Fitzpatrick17k, $113$ in SD-198, $70$ in MED-NODE), mean over the five runs, with a $95\%$ bootstrap interval that resamples melanomas (Fitzpatrick17k by near-duplicate cluster, the others by image). Gate: runs of the arm that meet the accuracy gate. $^\dagger$Stored last checkpoints (Section~\ref{sec:model}).}
+\caption{Classifier-side measures, seed means. ECE: expected calibration error on ISIC test (eight classes) and on PAD held-out (six shared classes). Acc.\ and bal.\ acc.: zero-shot six-class accuracy and balanced accuracy on PAD held-out. MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ in Fitzpatrick17k, $113$ in SD-198, $70$ in MED-NODE; the same images in every run). $\Delta$: paired change $\lam=2$ minus $\lam=0$ (same seed); below it, the $95\%$ seed $t$-interval (ECE, accuracy) or a bootstrap interval that resamples melanomas (MEL$\to$NV; Fitzpatrick17k by near-duplicate cluster, the others by image). Gate: runs of the arm that meet the accuracy gate. $^\dagger$Stored last checkpoints (Section~\ref{sec:model}).}
 \label{tab:clin}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccccccc}
@@ -98,14 +98,20 @@ single-head & 2 & 82 & 0.575 & yes & 0.508 & 0.449 & 0.414 & 0.508 & 0.538 \\
 \cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
 config, ckpt & $\lam$ & gate & ISIC test & PAD & acc. & bal.\ acc. & Fitz17k & SD-198 & MED-NODE \\
 \midrule
-five-head, last & 0 & 5/5 & 0.185 & 0.236 & 0.238 & 0.313 & 0.080 {\scriptsize $[0.047, 0.114]$} & 0.142 {\scriptsize $[0.097, 0.189]$} & 0.117 {\scriptsize $[0.069, 0.174]$} \\
- & 2 & 5/5 & 0.186 & 0.718 & 0.223 & 0.300 & 0.472 {\scriptsize $[0.378, 0.563]$} & 0.637 {\scriptsize $[0.568, 0.703]$} & 0.326 {\scriptsize $[0.243, 0.411]$} \\
+five-head, last & 0 & 5/5 & 0.185 & 0.236 & 0.238 & 0.313 & 0.080 & 0.142 & 0.117 \\
+ & 2 & 5/5 & 0.186 & 0.718 & 0.223 & 0.300 & 0.472 & 0.637 & 0.326 \\
+ & $\Delta$ & & $+0.001$ & $+0.482$ & $-0.015$ & $-0.013$ & $+0.393$ & $+0.496$ & $+0.209$ \\
+ & & & {\scriptsize $[-0.003, 0.005]$} & {\scriptsize $[0.424, 0.540]$} & {\scriptsize $[-0.060, 0.030]$} & {\scriptsize $[-0.050, 0.025]$} & {\scriptsize $[0.309, 0.473]$} & {\scriptsize $[0.428, 0.563]$} & {\scriptsize $[0.140, 0.280]$} \\
 \addlinespace[2pt]
-single-head, last & 0$^\dagger$ & 5/5 & 0.118 & 0.212 & 0.303 & 0.344 & 0.058 {\scriptsize $[0.030, 0.089]$} & 0.080 {\scriptsize $[0.051, 0.112]$} & 0.057 {\scriptsize $[0.029, 0.091]$} \\
- & 2 & 5/5 & 0.173 & 0.556 & 0.223 & 0.310 & 0.227 {\scriptsize $[0.170, 0.284]$} & 0.319 {\scriptsize $[0.262, 0.377]$} & 0.180 {\scriptsize $[0.129, 0.231]$} \\
+single-head, last & 0$^\dagger$ & 5/5 & 0.118 & 0.212 & 0.303 & 0.344 & 0.058 & 0.080 & 0.057 \\
+ & 2 & 5/5 & 0.173 & 0.556 & 0.223 & 0.310 & 0.227 & 0.319 & 0.180 \\
+ & $\Delta$ & & $+0.055$ & $+0.344$ & $-0.079$ & $-0.034$ & $+0.169$ & $+0.239$ & $+0.123$ \\
+ & & & {\scriptsize $[-0.046, 0.157]$} & {\scriptsize $[0.194, 0.494]$} & {\scriptsize $[-0.117, -0.042]$} & {\scriptsize $[-0.078, 0.010]$} & {\scriptsize $[0.121, 0.217]$} & {\scriptsize $[0.189, 0.290]$} & {\scriptsize $[0.077, 0.169]$} \\
 \addlinespace[2pt]
-single-head, epoch 29 & 0 & 5/5 & 0.158 & 0.226 & 0.295 & 0.355 & 0.051 {\scriptsize $[0.027, 0.081]$} & 0.071 {\scriptsize $[0.042, 0.103]$} & 0.057 {\scriptsize $[0.029, 0.097]$} \\
- & 2 & 5/5 & 0.137 & 0.506 & 0.216 & 0.297 & 0.104 {\scriptsize $[0.066, 0.145]$} & 0.124 {\scriptsize $[0.085, 0.163]$} & 0.086 {\scriptsize $[0.049, 0.129]$} \\
+single-head, epoch 29 & 0 & 5/5 & 0.158 & 0.226 & 0.295 & 0.355 & 0.051 & 0.071 & 0.057 \\
+ & 2 & 5/5 & 0.137 & 0.506 & 0.216 & 0.297 & 0.104 & 0.124 & 0.086 \\
+ & $\Delta$ & & $-0.021$ & $+0.280$ & $-0.079$ & $-0.058$ & $+0.053$ & $+0.053$ & $+0.029$ \\
+ & & & {\scriptsize $[-0.037, -0.006]$} & {\scriptsize $[0.214, 0.346]$} & {\scriptsize $[-0.132, -0.027]$} & {\scriptsize $[-0.102, -0.014]$} & {\scriptsize $[0.015, 0.091]$} & {\scriptsize $[0.023, 0.085]$} & {\scriptsize $[-0.014, 0.071]$} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -113,31 +119,47 @@ single-head, epoch 29 & 0 & 5/5 & 0.158 & 0.226 & 0.295 & 0.355 & 0.051 {\script
 %A1
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Dermoscopic OOD sets. Mahalanobis AUROC against ISIC test (seed mean, pooled bootstrap interval resampling by image), $\lam=2$ seeds whose interval lies below $0.5$, and the paired change $\lam=2$ minus $\lam=0$ with its $t$-interval. Gate: runs meeting the accuracy gate at $\lam=0$ / $\lam=2$; all runs in the table meet it. The scar images of the ISIC~2019 challenge test set come from a source of ISIC~2019 and are shown for description only.}
+\caption{Dermoscopic OOD sets. Mahalanobis AUROC against ISIC test (seed mean and pooled bootstrap interval; ISIC test resampled by lesion, the dermoscopic images by image), $n_{<0.5}$: $\lam=2$ seeds whose own interval lies below $0.5$, and the paired change $\lam=2$ minus $\lam=0$ with its $t$-interval. Gate: runs meeting the accuracy gate at $\lam=0$ / $\lam=2$; all runs in the table meet it. The scar images of the ISIC~2019 challenge test set come from a source of ISIC~2019 and are shown for description only.}
 \label{tab:archive}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
-config, ckpt & gate & $\lam=0$ & $\lam=2$ & $k_{<0.5}$ & $\Delta$ & $\Delta$ interval \\
+config, ckpt & gate & $\lam=0$ & $\lam=2$ & $n_{<0.5}$ & $\Delta$ & $\Delta$ interval \\
 \midrule
-\multicolumn{7}{l}{\textit{ISIC Archive, other diagnoses}} \\
+\multicolumn{7}{l}{\textit{ISIC Archive, other diagnoses ($n=2{,}411$)}} \\
 five-head, last & 5/5 & 0.719 {\scriptsize $[0.705, 0.733]$} & 0.631 {\scriptsize $[0.616, 0.645]$} & 0/5 & $-0.089$ & $[-0.136, -0.041]$ \\
 single-head, last & 5/5 & 0.767 {\scriptsize $[0.755, 0.779]$} & 0.617 {\scriptsize $[0.603, 0.631]$} & 0/5 & $-0.150$ & $[-0.226, -0.074]$ \\
 single-head, epoch 29 & 5/5 & 0.775 {\scriptsize $[0.762, 0.788]$} & 0.659 {\scriptsize $[0.644, 0.673]$} & 0/5 & $-0.117$ & $[-0.230, -0.003]$ \\
-\multicolumn{7}{l}{\textit{ISIC 2019 challenge test, scars (descriptive)}} \\
+\multicolumn{7}{l}{\textit{ISIC 2019 challenge test, scars ($n=314$, descriptive)}} \\
 five-head, last & 5/5 & 0.775 {\scriptsize $[0.755, 0.794]$} & 0.779 {\scriptsize $[0.758, 0.798]$} & 0/5 & $+0.004$ & $[-0.017, 0.026]$ \\
 single-head, last & 5/5 & 0.802 {\scriptsize $[0.785, 0.817]$} & 0.754 {\scriptsize $[0.734, 0.772]$} & 0/5 & $-0.048$ & $[-0.073, -0.023]$ \\
 single-head, epoch 29 & 5/5 & 0.802 {\scriptsize $[0.785, 0.819]$} & 0.781 {\scriptsize $[0.763, 0.799]$} & 0/5 & $-0.021$ & $[-0.045, 0.004]$ \\
-\multicolumn{7}{l}{\textit{MILK10k, other diagnoses}} \\
+\multicolumn{7}{l}{\textit{MILK10k, other diagnoses ($n=102$)}} \\
 five-head, last & 5/5 & 0.754 {\scriptsize $[0.716, 0.788]$} & 0.722 {\scriptsize $[0.684, 0.760]$} & 0/5 & $-0.031$ & $[-0.067, 0.004]$ \\
 single-head, last & 5/5 & 0.778 {\scriptsize $[0.749, 0.807]$} & 0.682 {\scriptsize $[0.644, 0.720]$} & 0/5 & $-0.096$ & $[-0.133, -0.059]$ \\
 single-head, epoch 29 & 5/5 & 0.784 {\scriptsize $[0.754, 0.815]$} & 0.710 {\scriptsize $[0.675, 0.746]$} & 0/5 & $-0.074$ & $[-0.133, -0.015]$ \\
-\multicolumn{7}{l}{\textit{MILK10k, ISIC classes}} \\
+\multicolumn{7}{l}{\textit{MILK10k, ISIC classes ($n=4{,}211$)}} \\
 five-head, last & 5/5 & 0.727 {\scriptsize $[0.716, 0.739]$} & 0.715 {\scriptsize $[0.703, 0.726]$} & 0/5 & $-0.013$ & $[-0.036, 0.011]$ \\
 single-head, last & 5/5 & 0.746 {\scriptsize $[0.734, 0.758]$} & 0.674 {\scriptsize $[0.662, 0.686]$} & 0/5 & $-0.072$ & $[-0.096, -0.049]$ \\
 single-head, epoch 29 & 5/5 & 0.746 {\scriptsize $[0.734, 0.759]$} & 0.722 {\scriptsize $[0.709, 0.734]$} & 0/5 & $-0.025$ & $[-0.050, 0.000]$ \\
 \bottomrule
 \end{tabular}}
+\end{table}
+
+%A0
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Mahalanobis AUROC on the $2{,}411$ ISIC Archive dermoscopic images of diagnoses outside the ISIC classes (positive) against ISIC test (negative): seed mean with pooled bootstrap interval, and paired change $\lam=2$ minus $\lam=0$ with its seed $t$-interval. Gate: runs meeting the accuracy gate, $\lam=0$ / $\lam=2$. No $\lam=2$ seed interval lies below $0.5$. More sets: Appendix Table~\ref{tab:archive}.}
+\label{tab:archmain}
+\begin{tabular}{lcccc}
+\toprule
+config, ckpt & gate & $\lam=0$ & $\lam=2$ & $\Delta$ \\
+\midrule
+five-head, last & 5/5 & 0.719 {\scriptsize $[0.705, 0.733]$} & 0.631 {\scriptsize $[0.616, 0.645]$} & $-0.089$ {\scriptsize $[-0.136, -0.041]$} \\
+single-head, last & 5/5 & 0.767 {\scriptsize $[0.755, 0.779]$} & 0.617 {\scriptsize $[0.603, 0.631]$} & $-0.150$ {\scriptsize $[-0.226, -0.074]$} \\
+single-head, epoch 29 & 5/5 & 0.775 {\scriptsize $[0.762, 0.788]$} & 0.659 {\scriptsize $[0.644, 0.673]$} & $-0.117$ {\scriptsize $[-0.230, -0.003]$} \\
+\bottomrule
+\end{tabular}
 \end{table}
 
 %M1

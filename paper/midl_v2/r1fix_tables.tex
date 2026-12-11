@@ -1,0 +1,62 @@
+%G1
+ & best-val$^\ddagger$ & 0 & 3/5 & 0.545 & 0.857 & 0.868 & 0.823 & 0.625 & 0.827 & 0.861 \\
+ &  & 2 & 2/5 & 0.553 & 0.522 & 0.506 & 0.530 & 0.435 & 0.497 & 0.527 \\
+
+%G2
+five-head & best-val$^\ddagger$ & 3/5, 2/5 & $-0.354$ & $-0.356$ & $-0.213$ & $-0.376$ & $-0.371$ & $+0.028$ \\
+
+%G3
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Five-head configuration, best-val checkpoint: classifier measures on PAD held-out (ECE, zero-shot six-class balanced accuracy), share of melanomas predicted nevus with confidence above $0.9$ (MEL$\to$NV), share of melanomas accepted at the threshold that keeps $95\%$ of ISIC validation images, and share of PAD held-out accepted at the threshold that keeps $95\%$ of ISIC test images. Means of the per-run values; the gated rows use only the runs that meet the accuracy gate and have no interval. Claims in the text use the gated rows.}
+\label{tab:clinbv}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+ & & & \multicolumn{2}{c}{PAD held-out} & \multicolumn{2}{c}{MEL$\to$NV} & \multicolumn{2}{c}{MEL accepted} & PAD accepted \\
+runs & $\lam$ & $n$ & ECE & bal.\ acc. & Fitz17k & SD-198 & Fitz17k & SD-198 & (ISIC-test thr.) \\
+\midrule
+gated runs & 0 & 3 of 5 & 0.145 & 0.274 & 0.032 & 0.044 & 0.884 & 0.829 & 0.870 \\
+ & 2 & 2 of 5 & 0.548 & 0.317 & 0.235 & 0.243 & 0.976 & 0.960 & 0.943 \\
+\addlinespace[2pt]
+all runs & 0 & 5 (3 gated) & 0.104 & 0.256 & 0.019 & 0.027 & 0.858 & 0.835 & 0.906 \\
+ & 2 & 5 (2 gated) & 0.439 & 0.315 & 0.094 & 0.097 & 0.957 & 0.970 & 0.935 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%G4
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Confident melanoma-to-nevus errors (predicted nevus with confidence above $0.9$) accepted by the monitor at the threshold that keeps $95\%$ of ISIC validation images: accepted / all such errors, pooled over the five runs. Gate: runs that meet the accuracy gate. $^\dagger$Stored last checkpoints.}
+\label{tab:conferr}
+\begin{tabular}{llcccc}
+\toprule
+config, ckpt & $\lam$ & gate & Fitz17k & SD-198 & MED-NODE \\
+\midrule
+five-head, last & 0 & 5/5 & 33 / 33 & 80 / 80 & 41 / 41 \\
+ & 2 & 5/5 & 196 / 196 & 359 / 360 & 114 / 114 \\
+single-head, last & 0$^\dagger$ & 5/5 & 24 / 24 & 45 / 45 & 20 / 20 \\
+ & 2 & 5/5 & 94 / 94 & 177 / 180 & 63 / 63 \\
+single-head, epoch 29 & 0 & 5/5 & 20 / 21 & 40 / 40 & 20 / 20 \\
+ & 2 & 5/5 & 43 / 43 & 69 / 70 & 30 / 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%G5
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Failure detection on PAD held-out, single-head configuration at epoch 29 (both arms at the same epoch): AURC, E-AURC and the AUROC of the Mahalanobis score for detecting a wrong prediction; seed means with $95\%$ $t$-intervals over the five seeds ($\Delta$: paired change). These values come from a later evaluation of the saved epoch-29 checkpoints.}
+\label{tab:fail29}
+\begin{tabular}{lcccc}
+\toprule
+$\lam$ & gate & AURC & E-AURC & AUROC, wrong vs right \\
+\midrule
+0 & 5/5 & 0.623 {\scriptsize $[0.581, 0.665]$} & 0.277 {\scriptsize $[0.248, 0.307]$} & 0.560 {\scriptsize $[0.514, 0.607]$} \\
+2 & 5/5 & 0.804 {\scriptsize $[0.770, 0.837]$} & 0.350 {\scriptsize $[0.312, 0.388]$} & 0.412 {\scriptsize $[0.359, 0.466]$} \\
+$\Delta$ & 5/5 & $+0.181$ {\scriptsize $[0.108, 0.253]$} & $+0.073$ {\scriptsize $[0.052, 0.093]$} & $-0.148$ {\scriptsize $[-0.200, -0.096]$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+

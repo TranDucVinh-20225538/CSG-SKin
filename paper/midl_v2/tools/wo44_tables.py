@@ -66,21 +66,23 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams.update({"font.size": 8, "pdf.fonttype": 42})
-fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.45), sharey=True)
+fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.5))
 lams = sorted(E.lam.unique()); xs = list(range(len(lams)))
 mk = ["o", "s", "^", "D", "v"]
 for ax, cfg in zip(axes, ("five_head", "single_head")):
     sub = E[E.config == cfg].sort_values("lam")
     for (s, n), m in zip(sets, mk):
         ax.plot(xs, sub["auroc_%s_mean" % s].values, marker=m, ms=3.5, lw=1.1, label=n)
-    ax.plot(xs, sub["id_bal_mean"].values, color="k", ls=":", lw=1.2, marker="x", ms=3.5, label="ID bal. acc.")
     ax.axhline(0.5, color="grey", ls="--", lw=0.8)
     ax.set_xticks(xs); ax.set_xticklabels(["%g" % l for l in lams])
-    ax.set_xlabel(r"$\lambda_{adv}$"); ax.set_title("(%s) %s" % ("a" if cfg == "five_head" else "b", CFG[cfg]), fontsize=8)
-    ax.set_ylim(0.3, 0.86)
-axes[0].set_ylabel("Mahalanobis AUROC")
+    ax.set_xlabel(r"$\lambda_{adv}$ (categorical axis)"); ax.set_title("(%s) %s" % ("a" if cfg == "five_head" else "b", CFG[cfg]), fontsize=8)
+    ax.set_ylim(0.3, 0.86); ax.set_ylabel("Mahalanobis AUROC")
+    tw = ax.twinx()
+    tw.plot(xs, sub["id_bal_mean"].values, color="k", ls=":", lw=1.2, marker="x", ms=3.5, label="ID bal. acc. (right axis)")
+    tw.set_ylim(0.45, 0.70); tw.set_ylabel("ID balanced accuracy", fontsize=7); tw.tick_params(labelsize=7)
 h, l = axes[0].get_legend_handles_labels()
-fig.legend(h, l, fontsize=6.5, loc="lower center", ncol=6, frameon=False)
+h2, l2 = tw.get_legend_handles_labels()
+fig.legend(h + h2, l + l2, fontsize=6.5, loc="lower center", ncol=6, frameon=False)
 fig.tight_layout(rect=(0, 0.09, 1, 1))
 fig.savefig(os.path.join(D, "figures", "fig_dose.pdf"))
 
@@ -88,6 +90,7 @@ fig.savefig(os.path.join(D, "figures", "fig_dose.pdf"))
 B = rd("B_single_epoch29_by_model.csv"); B = B[B.subset == "all"]
 EC = rd("D_ece_isic_test_summary.csv"); EC = EC[EC.subset == "all"]
 M = rd("D_melanoma_summary.csv"); M = M[M.subset == "all"]
+P6 = rd("B_pad6_acc_summary.csv"); P6 = P6[P6.subset == "all"]
 cells = [("five_head", "last"), ("single_head", "last"), ("single_head", "epoch29")]
 rows = []
 for cfg, ck in cells:
@@ -97,16 +100,28 @@ for cfg, ck in cells:
         mel = []
         for ds in ("fitzpatrick17k", "sd198", "mednode"):
             m = M[(M.config == cfg) & (M.checkpoint == ck) & (M.dataset == ds) & (M.lam.astype(str) == str(lam))].iloc[0]
-            mel.append("%s {\\scriptsize %s}" % (f3(m.nv09_rate_img_mean5), ci(m.nv09_rate_boot_lo, m.nv09_rate_boot_hi)))
+            mel.append(f3(m.nv09_rate_img_mean5))
         lab = ("%s, %s" % (CFG[cfg], CK[ck])) if j == 0 else ""
         lamlab = ("0$^\\dagger$" if (cfg == "single_head" and ck == "last" and lam == 0) else "%g" % lam)
         rows.append("%s & %s & %d/%d & %s & %s & %s & %s & %s \\\\" % (
             lab, lamlab, int(b.n_gate), int(b.n_total), f3(e.id_ece_isic_test_mean), f3(b.ood_ece_pad_mean),
             f3(b.pad6_acc_mean), f3(b.pad6_bal_acc_mean), " & ".join(mel)))
+    # paired change, lambda 2 minus 0 (same seed)
+    b = B[(B.config == cfg) & (B.checkpoint == ck) & (B.lam.astype(str) == "delta_2-0")].iloc[0]
+    e = EC[(EC.config == cfg) & (EC.checkpoint == ck) & (EC.lam.astype(str) == "delta_2-0")].iloc[0]
+    q = P6[(P6.config == cfg) & (P6.checkpoint == ck) & (P6.lam.astype(str) == "delta_2-0")].iloc[0]
+    trip = [(e.id_ece_isic_test_mean, e.id_ece_isic_test_t_lo, e.id_ece_isic_test_t_hi),
+            (b.ood_ece_pad_mean, b.ood_ece_pad_t_lo, b.ood_ece_pad_t_hi),
+            (q.pad6_acc_mean, q.pad6_acc_t_lo, q.pad6_acc_t_hi), (q.pad6_bal_acc_mean, q.pad6_bal_acc_t_lo, q.pad6_bal_acc_t_hi)]
+    for ds in ("fitzpatrick17k", "sd198", "mednode"):
+        m = M[(M.config == cfg) & (M.checkpoint == ck) & (M.dataset == ds) & (M.lam.astype(str) == "delta_2-0")].iloc[0]
+        trip.append((m.nv09_rate_img_mean5, m.nv09_rate_boot_lo, m.nv09_rate_boot_hi))
+    rows.append(" & $\\Delta$ & & " + " & ".join(sg(t[0]) for t in trip) + " \\\\")
+    rows.append(" & & & " + " & ".join("{\\scriptsize %s}" % ci(t[1], t[2]) for t in trip) + " \\\\")
     rows.append("\\addlinespace[2pt]")
 out["C1"] = r"""\begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Classifier-side measures. ECE: expected calibration error on ISIC test (eight classes) and on PAD held-out (six shared classes). Accuracy and balanced accuracy: zero-shot, six classes, PAD held-out. MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ per run in Fitzpatrick17k, $113$ in SD-198, $70$ in MED-NODE), mean over the five runs, with a $95\%$ bootstrap interval that resamples melanomas (Fitzpatrick17k by near-duplicate cluster, the others by image). Gate: runs of the arm that meet the accuracy gate. $^\dagger$Stored last checkpoints (Section~\ref{sec:model}).}
+\caption{Classifier-side measures, seed means. ECE: expected calibration error on ISIC test (eight classes) and on PAD held-out (six shared classes). Acc.\ and bal.\ acc.: zero-shot six-class accuracy and balanced accuracy on PAD held-out. MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ in Fitzpatrick17k, $113$ in SD-198, $70$ in MED-NODE; the same images in every run). $\Delta$: paired change $\lam=2$ minus $\lam=0$ (same seed); below it, the $95\%$ seed $t$-interval (ECE, accuracy) or a bootstrap interval that resamples melanomas (MEL$\to$NV; Fitzpatrick17k by near-duplicate cluster, the others by image). Gate: runs of the arm that meet the accuracy gate. $^\dagger$Stored last checkpoints (Section~\ref{sec:model}).}
 \label{tab:clin}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccccccc}
@@ -122,8 +137,8 @@ config, ckpt & $\lam$ & gate & ISIC test & PAD & acc. & bal.\ acc. & Fitz17k & S
 
 # ---------- archive / MILK10k AUROC ----------
 A = rd("A_auroc_summary.csv"); A = A[(A.runs == "gate") & (A.checkpoint != "bestval")]
-SETA = [("archive_out", "ISIC Archive, other diagnoses"), ("archive_2019test", "ISIC 2019 challenge test, scars (descriptive)"),
-        ("milk_out", "MILK10k, other diagnoses"), ("milk_in", "MILK10k, ISIC classes")]
+SETA = [("archive_out", "ISIC Archive, other diagnoses ($n=2{,}411$)"), ("archive_2019test", "ISIC 2019 challenge test, scars ($n=314$, descriptive)"),
+        ("milk_out", "MILK10k, other diagnoses ($n=102$)"), ("milk_in", "MILK10k, ISIC classes ($n=4{,}211$)")]
 rows = []
 for s, name in SETA:
     rows.append("\\multicolumn{8}{l}{\\textit{%s}} \\\\" % name)
@@ -136,16 +151,37 @@ for s, name in SETA:
             sg(r2.paired_delta_lam2_lam0), ci(r2.paired_t_lo, r2.paired_t_hi)))
 out["A1"] = r"""\begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Dermoscopic OOD sets. Mahalanobis AUROC against ISIC test (seed mean, pooled bootstrap interval resampling by image), $\lam=2$ seeds whose interval lies below $0.5$, and the paired change $\lam=2$ minus $\lam=0$ with its $t$-interval. Gate: runs meeting the accuracy gate at $\lam=0$ / $\lam=2$; all runs in the table meet it. The scar images of the ISIC~2019 challenge test set come from a source of ISIC~2019 and are shown for description only.}
+\caption{Dermoscopic OOD sets. Mahalanobis AUROC against ISIC test (seed mean and pooled bootstrap interval; ISIC test resampled by lesion, the dermoscopic images by image), $n_{<0.5}$: $\lam=2$ seeds whose own interval lies below $0.5$, and the paired change $\lam=2$ minus $\lam=0$ with its $t$-interval. Gate: runs meeting the accuracy gate at $\lam=0$ / $\lam=2$; all runs in the table meet it. The scar images of the ISIC~2019 challenge test set come from a source of ISIC~2019 and are shown for description only.}
 \label{tab:archive}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
-config, ckpt & gate & $\lam=0$ & $\lam=2$ & $k_{<0.5}$ & $\Delta$ & $\Delta$ interval \\
+config, ckpt & gate & $\lam=0$ & $\lam=2$ & $n_{<0.5}$ & $\Delta$ & $\Delta$ interval \\
 \midrule
 """ + "\n".join(rows).replace("\\multicolumn{8}", "\\multicolumn{7}") + r"""
 \bottomrule
 \end{tabular}}
+\end{table}"""
+
+A0 = A[A.set == "archive_out"]
+rows = []
+for cfg, ck in cells:
+    sub = A0[(A0.config == cfg) & (A0.checkpoint == ck)]
+    r0 = sub[sub.lam == 0].iloc[0]; r2 = sub[sub.lam == 2].iloc[0]
+    rows.append("%s, %s & %d/%d & %s {\\scriptsize %s} & %s {\\scriptsize %s} & %s {\\scriptsize %s} \\\\" % (
+        CFG[cfg], CK[ck], int(r0.n_gate), int(r2.n_gate), f3(r0["mean"]), ci(r0.pooled_ci_lo, r0.pooled_ci_hi),
+        f3(r2["mean"]), ci(r2.pooled_ci_lo, r2.pooled_ci_hi), sg(r2.paired_delta_lam2_lam0), ci(r2.paired_t_lo, r2.paired_t_hi)))
+out["A0"] = r"""\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Mahalanobis AUROC on the $2{,}411$ ISIC Archive dermoscopic images of diagnoses outside the ISIC classes (positive) against ISIC test (negative): seed mean with pooled bootstrap interval, and paired change $\lam=2$ minus $\lam=0$ with its seed $t$-interval. Gate: runs meeting the accuracy gate, $\lam=0$ / $\lam=2$. No $\lam=2$ seed interval lies below $0.5$. More sets: Appendix Table~\ref{tab:archive}.}
+\label{tab:archmain}
+\begin{tabular}{lcccc}
+\toprule
+config, ckpt & gate & $\lam=0$ & $\lam=2$ & $\Delta$ \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
 \end{table}"""
 
 # ---------- mechanism ----------
