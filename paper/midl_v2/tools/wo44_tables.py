@@ -121,7 +121,7 @@ for cfg, ck in cells:
     rows.append("\\addlinespace[2pt]")
 out["C1"] = r"""\begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Classifier-side measures, seed means. ECE: expected calibration error on ISIC test (eight classes) and on PAD held-out (six shared classes). Acc.\ and bal.\ acc.: zero-shot six-class accuracy and balanced accuracy on PAD held-out. MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ in Fitzpatrick17k, $113$ in SD-198, $70$ in MED-NODE; the same images in every run). $\Delta$: paired change $\lam=2$ minus $\lam=0$ (same seed); below it, the $95\%$ seed $t$-interval (ECE, accuracy) or a bootstrap interval that resamples melanomas (MEL$\to$NV; Fitzpatrick17k by near-duplicate cluster, the others by image). Gate: runs of the arm that meet the accuracy gate. $^\dagger$Stored last checkpoints (Section~\ref{sec:model}).}
+\caption{Classifier-side measures, seed means. ECE: expected calibration error on ISIC test (eight classes) and on PAD held-out (six shared classes). Acc.\ and bal.\ acc.: six-class accuracy and balanced accuracy on PAD held-out. MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ in Fitzpatrick17k, $113$ in SD-198, $70$ in MED-NODE; the same images in every run). $\Delta$: paired change $\lam=2$ minus $\lam=0$ (same seed); below it, the $95\%$ seed $t$-interval (ECE, accuracy) or a bootstrap interval that resamples melanomas (MEL$\to$NV; Fitzpatrick17k by near-duplicate cluster, the others by image). Gate: runs of the arm that meet the accuracy gate. $^\dagger$Stored last checkpoints (Section~\ref{sec:model}).}
 \label{tab:clin}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccccccc}
@@ -151,7 +151,7 @@ for s, name in SETA:
             sg(r2.paired_delta_lam2_lam0), ci(r2.paired_t_lo, r2.paired_t_hi)))
 out["A1"] = r"""\begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Dermoscopic OOD sets. Mahalanobis AUROC against ISIC test (seed mean and pooled bootstrap interval; ISIC test resampled by lesion, the dermoscopic images by image), $n_{<0.5}$: $\lam=2$ seeds whose own interval lies below $0.5$, and the paired change $\lam=2$ minus $\lam=0$ with its $t$-interval. Gate: runs meeting the accuracy gate at $\lam=0$ / $\lam=2$; all runs in the table meet it. The scar images of the ISIC~2019 challenge test set come from a source of ISIC~2019 and are shown for description only.}
+\caption{Dermoscopic OOD sets. Mahalanobis AUROC against ISIC test (seed mean and pooled bootstrap interval; ISIC test resampled by lesion, the dermoscopic images by image), $n_{<0.5}$: $\lam=2$ seeds whose own interval lies below $0.5$, and the paired change $\lam=2$ minus $\lam=0$ with its $t$-interval. Gate: runs meeting the accuracy gate at $\lam=0$ / $\lam=2$; all runs in the table meet it. The scar images of the ISIC~2019 challenge test set come from a source of ISIC~2019 and are shown for description only. Within MILK10k, the AUROC of the other diagnoses against the ISIC classes at $\lam=0$ ranges from $0.491$ to $0.593$ over $15$ checkpoints (five-head last, single-head last and epoch 29; five seeds each, from $10$ runs).}
 \label{tab:archive}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}

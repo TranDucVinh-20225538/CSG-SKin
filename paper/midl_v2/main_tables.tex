@@ -22,6 +22,10 @@ single-head & last & 0$^\dagger$ & 5/5 & 0.603 & 0.792 & 0.819 & 0.784 & 0.571 &
  &  & 2 & 5/5 & 0.586 & 0.510 & 0.490 & 0.477 & \textbf{0.372} & 0.501 & 0.652 \\
  & & & & & & {\scriptsize $[0.428, 0.551]$} & {\scriptsize $[0.340, 0.614]$} & {\scriptsize $[0.330, 0.413]$} & {\scriptsize $[0.381, 0.621]$} & {\scriptsize $[0.516, 0.789]$} \\ % ledger-ok:R1-seedt-s07-last-l2-sd198
 \addlinespace[2pt]
+& epoch 29 & 0 & 5/5 & 0.580 & -- & 0.822 & 0.760 & 0.530 & 0.760 & 0.775 \\
+ &  & 2 & 5/5 & 0.584 & -- & 0.514 & 0.521 & 0.344 & 0.532 & 0.666 \\
+ & & & & & & {\scriptsize $[0.457, 0.571]$} & {\scriptsize $[0.406, 0.635]$} & {\scriptsize $[0.294, 0.394]$} & {\scriptsize $[0.424, 0.639]$} & {\scriptsize $[0.547, 0.785]$} \\
+\addlinespace[2pt]
  & best-val & 0 & 5/5 & 0.589 & -- & 0.827 & 0.776 & 0.565 & 0.774 & 0.806 \\
  &  & 2 & 5/5 & 0.582 & -- & 0.522 & 0.569 & \textbf{0.407} & 0.559 & 0.682 \\
  & & & & & & {\scriptsize $[0.471, 0.573]$} & {\scriptsize $[0.484, 0.654]$} & {\scriptsize $[0.261, 0.553]$} & {\scriptsize $[0.486, 0.631]$} & {\scriptsize $[0.522, 0.842]$} \\
@@ -48,7 +52,7 @@ five-head & best-val & 3/5, 2/5 & $-0.307$ & $-0.265$ & $-0.242$ & $-0.298$ & $-
 single-head & last & 5/5, 5/5 & $-0.330$ & $-0.307$ & $-0.199$ & $-0.277$ & $-0.159$ & $-0.017$ \\
  & & & {\scriptsize $[-0.407, -0.252]$} & {\scriptsize $[-0.464, -0.151]$} & {\scriptsize $[-0.261, -0.138]$} & {\scriptsize $[-0.418, -0.136]$} & {\scriptsize $[-0.284, -0.034]$} & {\scriptsize $[-0.044, 0.009]$} \\ % ledger-ok:S7D-id_bal ledger-ok:S7D-scin
 \addlinespace[2pt]
-single-head & epoch 29 & 5/5, 5/5 & $-0.308$ & $-0.239$ & $-0.186$ & $-0.229$ & $-0.109$ & $0.005$ \\
+single-head & epoch 29 & 5/5, 5/5 & $-0.308$ & $-0.239$ & $-0.186$ & $-0.229$ & $-0.109$ & $+0.005$ \\
  & & & {\scriptsize $[-0.366, -0.249]$} & {\scriptsize $[-0.391, -0.087]$} & {\scriptsize $[-0.249, -0.124]$} & {\scriptsize $[-0.363, -0.094]$} & {\scriptsize $[-0.241, 0.022]$} & {\scriptsize $[-0.013, 0.023]$} \\ % ledger-ok:S7DE29-scin
 \addlinespace[2pt]
 single-head & best-val & 5/5, 5/5 & $-0.305$ & $-0.207$ & $-0.158$ & $-0.215$ & $-0.124$ & $-0.008$ \\
@@ -60,25 +64,26 @@ single-head & best-val & 5/5, 5/5 & $-0.305$ & $-0.207$ & $-0.158$ & $-0.215$ & 
 %T3
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Single-head configuration by training epoch (means over five seeds; every run meets the gate at every epoch). $\Delta$: paired change $\lam=2$ minus $\lam=0$ on PAD held-out with $95\%$ $t$-interval. $n_{<0.5}$: $\lam=2$ seeds with AUROC below $0.5$ (unrounded point estimate) on PAD held-out / MED-NODE. Epochs 9--29 are descriptive and were not used to choose any checkpoint. The $\lam=0$ last row uses the stored last checkpoints (Section~\ref{sec:model}).}
+\caption{Single-head configuration by training epoch (means over five seeds; every run meets the gate at every epoch). $\Delta$: paired change $\lam=2$ minus $\lam=0$ on PAD held-out with $95\%$ $t$-interval. $n_{<0.5}$: $\lam=2$ seeds with AUROC below $0.5$ (unrounded point estimate), on PAD held-out and on MED-NODE. Epochs 9--29 are descriptive and were not used to choose any checkpoint. The $\lam=0$ last row uses the stored last checkpoints (Section~\ref{sec:model}).}
 \label{tab:epoch}
-\begin{tabular}{lcccccc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccrr}
 \toprule
-epoch & ID, $\lam$ 0 / 2 & PAD, $\lam$ 0 / 2 & Fitz17k, $\lam$ 0 / 2 & $\Delta$ PAD & $n_{<0.5}$ \\
+epoch & ID, $\lam$ 0 / 2 & PAD, $\lam$ 0 / 2 & Fitz17k, $\lam$ 0 / 2 & $\Delta$ PAD & $n_{<0.5}$ PAD & $n_{<0.5}$ MED \\
 \midrule
-9 & 0.604 / 0.618 & 0.828 / 0.645 & 0.818 / 0.647 & $-0.183$ $[-0.368, 0.002]$ & 1 / 4 \\
-19 & 0.586 / 0.594 & 0.831 / 0.529 & 0.791 / 0.562 & $-0.302$ $[-0.482, -0.121]$ & 3 / 4 \\
-29 & 0.580 / 0.584 & 0.822 / 0.514 & 0.760 / 0.521 & $-0.308$ $[-0.366, -0.249]$ & 1 / 5 \\
-last & 0.603 / 0.586 & 0.819 / 0.490 & 0.784 / 0.477 & $-0.330$ $[-0.407, -0.252]$ & 2 / 5 \\
-best-val & 0.589 / 0.582 & 0.827 / 0.522 & 0.776 / 0.569 & $-0.305$ $[-0.367, -0.244]$ & 1 / 3 \\
+9 & 0.604 / 0.618 & 0.828 / 0.645 & 0.818 / 0.647 & $-0.183$ $[-0.368, 0.002]$ & 1 & 4 \\
+19 & 0.586 / 0.594 & 0.831 / 0.529 & 0.791 / 0.562 & $-0.302$ $[-0.482, -0.121]$ & 3 & 4 \\
+29 & 0.580 / 0.584 & 0.822 / 0.514 & 0.760 / 0.521 & $-0.308$ $[-0.366, -0.249]$ & 1 & 5 \\
+last & 0.603 / 0.586 & 0.819 / 0.490 & 0.784 / 0.477 & $-0.330$ $[-0.407, -0.252]$ & 2 & 5 \\
+best-val & 0.589 / 0.582 & 0.827 / 0.522 & 0.776 / 0.569 & $-0.305$ $[-0.367, -0.244]$ & 1 & 3 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 %T4
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Calibration, confident melanoma errors and acceptance (last checkpoint). ECE and bal.\ acc: expected calibration error and zero-shot balanced accuracy on PAD held-out (six shared classes; bal.\ acc not computed for the single-head configuration). MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ per run in Fitzpatrick17k, $113$ in SD-198); mean of the five per-run rates, with a $95\%$ percentile interval from resampling them (five-head rows only) and the range of the per-run rates below. MEL acc.: share of melanomas accepted at the threshold that keeps $95\%$ of ISIC \emph{validation} images. PAD acc.: share of PAD held-out images accepted at the threshold that keeps $95\%$ of ISIC \emph{test} images.}
+\caption{Calibration, confident melanoma errors and acceptance (last checkpoint). ECE and bal.\ acc: expected calibration error and balanced accuracy on PAD held-out (six shared classes; bal.\ acc not computed for the single-head configuration). MEL$\to$NV: share of melanomas predicted nevus with confidence above $0.9$ ($83$ per run in Fitzpatrick17k, $113$ in SD-198); mean of the five per-run rates, with a $95\%$ percentile interval from resampling them (five-head rows only) and the range of the per-run rates below. MEL acc.: share of melanomas accepted at the threshold that keeps $95\%$ of ISIC \emph{validation} images. PAD acc.: share of PAD held-out images accepted at the threshold that keeps $95\%$ of ISIC \emph{test} images.}
 \label{tab:clin}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccccccc}

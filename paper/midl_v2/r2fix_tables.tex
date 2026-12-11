@@ -1,0 +1,100 @@
+%H1
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Failure detection on PAD held-out ($716$ images per run; Mahalanobis score, lower is kept first). Wrong: the highest of the six PAD classes differs from the label; wrong all: share of all images that are wrong. AURC and E-AURC (excess over the best possible ranking): lower is better. Mis.\ AUROC: AUROC of the score for detecting a wrong image (chance $0.5$). Accepted: share of images at or below the threshold that keeps $95\%$ of ISIC validation images. Wrong acc.: share of accepted images that are wrong. Conf.\ wrong acc.: share of accepted images that are wrong with a maximum softmax probability over the eight classes above $0.9$. Seed means; rows $\Delta$: paired change $\lam=2$ minus $\lam=0$ with a $t$-interval over the five seed differences. $^\ddagger$Means over the runs that meet the gate (three at $\lam=0$, two at $\lam=2$), computed from the per-run values; no interval and no paired change are given for this checkpoint.}
+\label{tab:fail}
+\resizebox{\textwidth}{!}{\begin{tabular}{llcccccccc}
+\toprule
+config & $\lam$ & gate & wrong all & AURC & E-AURC & mis.\ AUROC & accepted & wrong acc. & conf.\ wrong acc. \\
+\midrule
+five-head, last & 0 & 5/5 & 0.762 & 0.681 & 0.260 & 0.545 & 0.930 & 0.763 & 0.034 \\
+ & 2 & 5/5 & 0.777 & 0.801 & 0.358 & 0.465 & 0.961 & 0.778 & 0.659 \\
+ & $\Delta$ & & & $+0.120$ [0.069, 0.171] & $+0.098$ [0.029, 0.167] & $-0.080$ [-0.167, 0.008] & $+0.031$ [-0.024, 0.086] & $+0.014$ [-0.033, 0.061] & $+0.625$ [0.598, 0.651] \\
+\midrule
+single-head, last & 0 & 5/5 & 0.697 & 0.615 & 0.280 & 0.571 & 0.883 & 0.693 & 0.038 \\
+ & 2 & 5/5 & 0.777 & 0.812 & 0.369 & 0.409 & 0.978 & 0.779 & 0.271 \\
+ & $\Delta$ & & & $+0.197$ [0.124, 0.269] & $+0.089$ [0.069, 0.110] & $-0.162$ [-0.223, -0.100] & $+0.095$ [-0.005, 0.195] & $+0.086$ [0.047, 0.125] & $+0.232$ [0.150, 0.314] \\
+\midrule
+five-head, best-val$^\ddagger$ & 0 & 3/5 & 0.802 & 0.718 & 0.236 & 0.583 & 0.852 & 0.795 & 0.011 \\
+ & 2 & 2/5 & 0.765 & 0.759 & 0.331 & 0.492 & 0.941 & 0.771 & 0.274 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+%H2
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Share of images accepted by the Mahalanobis monitor at the threshold that keeps $95\%$ of ISIC validation images (seed means). For an OOD set this share is the false-positive rate at $95\%$ of the source retained. Rows $\Delta$: paired change $\lam=2$ minus $\lam=0$ with a $t$-interval over the five seed differences. $^\ddagger$Means over the runs that meet the gate (three at $\lam=0$, two at $\lam=2$), computed from the per-run values; no interval and no paired change are given for this checkpoint.}
+\label{tab:accept}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccccc}
+\toprule
+config & $\lam$ & gate & ISIC test & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
+\midrule
+five-head, last & 0 & 5/5 & 0.947 & 0.930 & 0.942 & 0.991 & 0.945 & 0.918 \\
+ & 2 & 5/5 & 0.946 & 0.961 & 0.968 & 0.999 & 0.978 & 0.954 \\
+ & $\Delta$ & & $-0.001$ [-0.008, 0.006] & $+0.031$ [-0.024, 0.086] & $+0.025$ [0.011, 0.040] & $+0.008$ [-0.003, 0.019] & $+0.033$ [0.009, 0.057] & $+0.036$ [0.007, 0.066] \\
+\midrule
+single-head, last & 0 & 5/5 & 0.949 & 0.883 & 0.873 & 0.965 & 0.881 & 0.840 \\
+ & 2 & 5/5 & 0.949 & 0.978 & 0.949 & 0.985 & 0.952 & 0.834 \\
+ & $\Delta$ & & $+0.001$ [-0.006, 0.008] & $+0.095$ [-0.005, 0.195] & $+0.076$ [0.026, 0.126] & $+0.020$ [-0.029, 0.069] & $+0.071$ [0.023, 0.120] & $-0.007$ [-0.135, 0.122] \\
+\midrule
+five-head, best-val$^\ddagger$ & 0 & 3/5 & 0.947 & 0.852 & 0.795 & 0.978 & 0.759 & 0.674 \\
+ & 2 & 2/5 & 0.950 & 0.941 & 0.951 & 0.997 & 0.966 & 0.937 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+%H3
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Mahalanobis AUROC on the images of Fitzpatrick17k and SD-198 inside (in) and outside (out) the ISIC classes (Table~\ref{tab:map}; negative set: ISIC test). Fitzpatrick17k: 586 in, 3,241 out, 60 ambiguous; SD-198: 525 in, 5,950 out, 109 ambiguous. Seed means; in brackets the number of the five seeds whose own bootstrap interval lies below $0.5$; bold: pooled interval below $0.5$ and at least three seed intervals below $0.5$. SD-198 is resampled by image, so its intervals are optimistic. Rows $\Delta$: paired change $\lam=2$ minus $\lam=0$ with a $t$-interval over the five seed differences. $^\ddagger$Means over the runs that meet the gate (three at $\lam=0$, two at $\lam=2$), computed from the per-run values; no interval and no paired change are given for this checkpoint.}
+\label{tab:split}
+\resizebox{\textwidth}{!}{\begin{tabular}{llccccc}
+\toprule
+config & $\lam$ & gate & Fitz17k in & Fitz17k out & SD-198 in & SD-198 out \\
+\midrule
+five-head, last & 0 & 5/5 & 0.764 (0) & 0.727 (0) & 0.740 (0) & 0.726 (0) \\
+ & 2 & 5/5 & 0.504 (0) & \textbf{0.426 (4)} & \textbf{0.380 (5)} & \textbf{0.418 (5)} \\
+ & $\Delta$ & & $-0.259$ [-0.278, -0.241] & $-0.301$ [-0.347, -0.254] & $-0.359$ [-0.420, -0.298] & $-0.308$ [-0.345, -0.270] \\
+\midrule
+single-head, last & 0 & 5/5 & 0.795 (0) & 0.783 (0) & 0.754 (0) & 0.781 (0) \\
+ & 2 & 5/5 & 0.519 (1) & 0.470 (2) & 0.489 (1) & 0.503 (1) \\
+ & $\Delta$ & & $-0.276$ [-0.413, -0.139] & $-0.313$ [-0.472, -0.153] & $-0.264$ [-0.373, -0.156] & $-0.278$ [-0.422, -0.134] \\
+\midrule
+five-head, best-val$^\ddagger$ & 0 & 3/5 & 0.827 & 0.823 & 0.819 & 0.828 \\
+ & 2 & 2/5 & 0.624 & 0.514 & 0.490 & 0.498 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+%H4
+ & epoch 29 & 0 & 5/5 & 0.580 & -- & 0.822 & 0.760 & 0.530 & 0.760 & 0.775 \\
+ &  & 2 & 5/5 & 0.584 & -- & 0.514 & 0.521 & 0.344 & 0.532 & 0.666 \\
+ & & & & & & {\scriptsize $[0.457, 0.571]$} & {\scriptsize $[0.406, 0.635]$} & {\scriptsize $[0.294, 0.394]$} & {\scriptsize $[0.424, 0.639]$} & {\scriptsize $[0.547, 0.785]$} \\
+
+%A0
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Mahalanobis AUROC on dermoscopic sets (positive) against ISIC test (negative): seed mean at $\lam=0$ and paired change $\Delta$ ($\lam=2$ minus $\lam=0$, same seed) with its $95\%$ $t$-interval over seeds. All 30 runs in the table meet the accuracy gate. No $\lam=2$ pooled interval lies below $0.5$. $^\dagger$Scar images of the ISIC~2019 challenge test set, which come from one of the sources of ISIC~2019; description only. $^\ddagger$Images of the ISIC classes, so a control for site and acquisition, not semantic OOD. Values at $\lam=2$ and pooled intervals: Appendix Table~\ref{tab:archive}.}
+\label{tab:archmain}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{2}{c}{five-head, last} & \multicolumn{2}{c}{single-head, last} & \multicolumn{2}{c}{single-head, epoch 29} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+set & $n$ & $\lam=0$ & $\Delta$ & $\lam=0$ & $\Delta$ & $\lam=0$ & $\Delta$ \\
+\midrule
+ISIC Archive, other diagnoses & 2{,}411 & 0.719 & $-0.089$ [-0.136, -0.041] & 0.767 & $-0.150$ [-0.226, -0.074] & 0.775 & $-0.117$ [-0.230, -0.003] \\
+ISIC 2019 challenge test, scars$^\dagger$ & 314 & 0.775 & $+0.004$ [-0.017, 0.026] & 0.802 & $-0.048$ [-0.073, -0.023] & 0.802 & $-0.021$ [-0.045, 0.004] \\
+MILK10k, other diagnoses & 102 & 0.754 & $-0.031$ [-0.067, 0.004] & 0.778 & $-0.096$ [-0.133, -0.059] & 0.784 & $-0.074$ [-0.133, -0.015] \\
+MILK10k, ISIC classes$^\ddagger$ & 4{,}211 & 0.727 & $-0.013$ [-0.036, 0.011] & 0.746 & $-0.072$ [-0.096, -0.049] & 0.746 & $-0.025$ [-0.050, 0.000] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%OVI
+0.491 0.593
+

@@ -130,7 +130,7 @@ $\lam$ & seed & epoch & ID bal.\ acc & PAD held-out & Fitz17k & MED-NODE & SD-19
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Share of melanomas predicted nevus with confidence above $0.9$, ECE and zero-shot balanced accuracy on PAD held-out, per seed (zero-shot balanced accuracy was not computed for the single-head configuration). Melanomas: $83$ (Fitzpatrick17k) and $113$ (SD-198) per run.}
+\caption{Share of melanomas predicted nevus with confidence above $0.9$, ECE and balanced accuracy on PAD held-out, per seed (balanced accuracy was not computed for the single-head configuration). Melanomas: $83$ (Fitzpatrick17k) and $113$ (SD-198) per run.}
 \label{tab:clinseed}
 \begin{tabular}{llrcccccc}
 \toprule
@@ -221,11 +221,11 @@ C10 & bank, constant floor & 64 & B & 0.522 & 0.589 \\
 config & checkpoint & PAD held-out & Fitz17k & MED-NODE & SD-198 & SCIN \\
 \midrule
 five-head & last & [0.407, 0.454] (5)$^{*}$ & [0.424, 0.451] (4)$^{*}$ & [0.305, 0.361] (5)$^{*}$ & [0.402, 0.426] (5)$^{*}$ & [0.494, 0.519] (1) \\
- & best-val & [0.520, 0.567] (0) & [0.557, 0.585] (1) & [0.391, 0.444] (4)$^{*}$ & [0.521, 0.548] (1) & [0.551, 0.577] (1) \\
+ & best-val$^{\S}$ & [0.520, 0.567] (0) & [0.557, 0.585] (1) & [0.391, 0.444] (4) & [0.521, 0.548] (1) & [0.551, 0.577] (1) \\
 single-head & last & [0.470, 0.509] (1) & [0.464, 0.489] (2) & [0.349, 0.397] (5)$^{*}$ & [0.490, 0.513] (1) & [0.642, 0.663] (0) \\
  & best-val & [0.503, 0.541] (1) & [0.556, 0.582] (0) & [0.386, 0.429] (3)$^{*}$ & [0.545, 0.571] (1) & [0.671, 0.693] (0) \\
 \bottomrule
-\multicolumn{7}{l}{\scriptsize $^{*}$ inverted under Rule A.}\\
+\multicolumn{7}{l}{\scriptsize $^{*}$ inverted by the inversion rule. $^{\S}$All five runs, of which three ($\lam=0$) and two ($\lam=2$) meet the gate; the rule is not applied.}\\
 \end{tabular}}
 \end{table}
 
